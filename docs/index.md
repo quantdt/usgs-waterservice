@@ -78,6 +78,7 @@ The two periods are in the past, and USGS approved all the values in them. So US
 | [Migration guide](migration-guide.md) | The runbook: nine steps to migrate a script, the new requests and fields, the problems to look for, and a checklist |
 | [Keys and data](security.md) | How the project keeps the API key safe, and the checks on each push |
 | [How to run it](running.md) | How to run the tests, make a capture and make these pages, and the settings on GitHub |
+| [How to deploy it](deploy.md) | The live deployment, how to deploy a copy or use a different web server, and the demo on the QDT website |
 
 ## License
 

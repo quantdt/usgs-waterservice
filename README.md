@@ -8,7 +8,7 @@ USGS made and tested the new APIs, but [users must migrate their own code](https
 
 **Status:** QDT saved the old WaterServices outputs on December 28, 2026. It saved them on QDT's computer, and again with [GitHub Actions](https://github.com/quantdt/usgs-waterservice/actions/runs/52221686880). The two sets of data are identical. The migrated scripts, the comparison report, the weekly scheduled check, the migration runbook, the DCAT-US metadata record and the Docker image are complete.
 
-**Documentation:** [docs/](docs/index.md). The documentation is also on the web at <https://quantdt.github.io/usgs-waterservice/>.
+**Documentation:** [docs/](docs/index.md). The documentation is also on the web at <https://quantdt.github.io/usgs-waterservice/>. QDT lists this demo on the [Demos page](https://www.quantdt.com/demos/) of its website. To deploy the demo, refer to [`docs/deploy.md`](docs/deploy.md).
 
 ## Contents
 

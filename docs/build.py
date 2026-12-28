@@ -33,6 +33,7 @@ PAGES = [
     ("migration-guide.md", "Migration guide"),
     ("security.md", "Keys and data"),
     ("running.md", "How to run it"),
+    ("deploy.md", "How to deploy it"),
 ]
 
 PAGE = """<!DOCTYPE html>

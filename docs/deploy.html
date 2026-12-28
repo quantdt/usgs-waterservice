@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to deploy it | USGS WaterServices migration, with proof</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header>
+<p class="site"><a href="index.html">USGS WaterServices migration, with proof</a></p>
+<nav aria-label="Documentation">
+<ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="how-it-works.html">How it works</a></li>
+<li><a href="evidence.html">The saved evidence</a></li>
+<li><a href="legacy-scripts.html">Legacy scripts</a></li>
+<li><a href="migrated-scripts.html">Migrated scripts</a></li>
+<li><a href="comparison.html">Comparison report</a></li>
+<li><a href="check.html">Scheduled check</a></li>
+<li><a href="findings.html">Results</a></li>
+<li><a href="migration-guide.html">Migration guide</a></li>
+<li><a href="security.html">Keys and data</a></li>
+<li><a href="running.html">How to run it</a></li>
+<li><a href="deploy.html" aria-current="page">How to deploy it</a></li>
+</ul>
+</nav>
+</header>
+<main id="main">
+<h1 id="how-to-deploy-it">How to deploy it</h1>
+<p>This demo does not need a server. GitHub Pages serves the documentation site, and GitHub Actions runs the capture, the tests and the weekly check. This page tells how the live deployment operates, how to deploy a copy, and how to put the site on a different web server.</p>
+<h2 id="the-live-deployment">The live deployment</h2>
+<table>
+<thead>
+<tr>
+<th scope="col">Item</th>
+<th scope="col">Address</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Documentation site</td>
+<td><a href="https://quantdt.github.io/usgs-waterservice/">https://quantdt.github.io/usgs-waterservice/</a></td>
+</tr>
+<tr>
+<td>Source code</td>
+<td><a href="https://github.com/quantdt/usgs-waterservice">https://github.com/quantdt/usgs-waterservice</a></td>
+</tr>
+<tr>
+<td>Demos page on the QDT website</td>
+<td><a href="https://www.quantdt.com/demos/">https://www.quantdt.com/demos/</a></td>
+</tr>
+</tbody>
+</table>
+<p>Each push to <code>master</code> starts the <strong>Site</strong> workflow. The workflow makes the HTML pages from <code>docs/</code>, and it examines their accessibility and scans them for keys. If all the checks pass, it publishes the pages to GitHub Pages. If a check fails, the workflow stops, and the live site does not change.</p>
+<p>To deploy the site without a push, do these steps:</p>
+<ol>
+<li>On GitHub, open the repository and select <strong>Actions</strong>.</li>
+<li>Select <strong>Site</strong>, and then select <strong>Run workflow</strong> on the <code>master</code> branch.</li>
+<li>When the run is complete, open the documentation site and examine the changes.</li>
+</ol>
+<p>The <strong>Scheduled check</strong> workflow also publishes the site after each weekly check.</p>
+<h2 id="deploy-a-copy-in-a-different-github-account">Deploy a copy in a different GitHub account</h2>
+<p>An agency or a partner can deploy a copy of the demo in its own GitHub account. The copy keeps the saved captures, so the comparison and the weekly check operate after WaterServices stops.</p>
+<blockquote>
+<p><strong>CAUTION:</strong> Do not put an API key in a file in the repository. The repository is public, and each person who can see a key can use it.</p>
+</blockquote>
+<ol>
+<li>Make a copy of the repository on GitHub, for example with <strong>Fork</strong> or <strong>Use this template</strong>.</li>
+<li>In <strong>Settings → General → Default branch</strong>, make sure that the default branch is <code>master</code>.</li>
+<li>In <strong>Settings → Pages</strong>, set the source to <strong>GitHub Actions</strong>.</li>
+<li>In <strong>Settings → Environments</strong>, make an environment with the name <code>data</code>.</li>
+<li>In the <code>data</code> environment, add <code>master</code> to the deployment branches.</li>
+<li>In the <code>data</code> environment, add the secret <code>USGS_API_KEY</code> with your Water Data API key.</li>
+<li>In <strong>Settings → Environments → <code>github-pages</code></strong>, make sure that <code>master</code> can deploy.</li>
+<li>Change the addresses and the contact in the files that the next table shows.</li>
+<li>Push the changes to <code>master</code>, and make sure that each workflow is successful.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th scope="col">File</th>
+<th scope="col">What to change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>docs/build.py</code></td>
+<td><code>REPO_URL</code> and <code>repo_name</code>: the address and the name of your repository</td>
+</tr>
+<tr>
+<td><code>metadata/build_dcat.py</code></td>
+<td><code>REPO</code>, <code>RAW</code>, <code>SITE</code> and <code>CONTACT</code>: your addresses and your contact</td>
+</tr>
+<tr>
+<td><code>capture/capture.py</code>, <code>migrated/waterdata.py</code></td>
+<td>The <code>User-Agent</code> text that the programs send with each request</td>
+</tr>
+<tr>
+<td><code>.github/workflows/capture.yml</code>, <code>.github/workflows/check.yml</code></td>
+<td>The <code>user.name</code> and <code>user.email</code> of the commits that the workflows make</td>
+</tr>
+</tbody>
+</table>
+<p>After you change <code>metadata/build_dcat.py</code>, run <code>python -m metadata.build_dcat</code> to make the metadata record again. After you change <code>docs/build.py</code>, run <code>python docs/build.py</code> to make the HTML pages again.</p>
+<h2 id="deploy-the-site-on-a-different-web-server">Deploy the site on a different web server</h2>
+<p>The documentation site is a set of static files. Each web server that can serve static files can serve it. To make the files, run this command:</p>
+<pre><code>python docs/build.py --out _site
+</code></pre>
+<p>Then copy the contents of the <code>_site</code> folder to the web server. The pages use relative links, so they operate in each folder.</p>
+<p>For example, cloud.gov can serve static files with its static file buildpack:</p>
+<pre><code>cf push usgs-waterservice-docs -p _site -b staticfile_buildpack
+</code></pre>
+<p>QDT did not test the deployment on cloud.gov.</p>
+<h2 id="run-the-weekly-check-on-a-different-computer">Run the weekly check on a different computer</h2>
+<p>You can run the check on a computer that you control, for example with Docker and a scheduler. This command runs the check with the live APIs:</p>
+<pre><code>docker run --rm -e USGS_API_KEY usgs-waterservice python -m compare.check
+</code></pre>
+<p>The command shows the result, and it stops with an error if the check fails. It does not commit a result. To keep a record of the results, use the <strong>Scheduled check</strong> workflow on GitHub. Refer to <a href="running.html">How to run it</a> to make the image.</p>
+<h2 id="the-demo-on-the-qdt-website">The demo on the QDT website</h2>
+<p>QDT shows this demo on the <a href="https://www.quantdt.com/demos/">Demos page</a> of its website. That page gives the problem, the NAICS codes and the PSC code, and the links to the live demo and the source code. It also gives the results, the standards, the data and the technology. When the demo changes, QDT also changes that page.</p>
+</main>
+<footer>
+<p>Built by Quantitative Data Technologies (QDT) with public USGS data. Not affiliated with or endorsed by the U.S. Geological Survey.</p>
+<p>The source of this page is <a href="https://github.com/quantdt/usgs-waterservice/blob/master/docs/deploy.md"><code>docs/deploy.md</code></a>. The code is in <a href="https://github.com/quantdt/usgs-waterservice">quantdt/usgs-waterservice</a>, with the Apache License 2.0.</p>
+</footer>
+</body>
+</html>
