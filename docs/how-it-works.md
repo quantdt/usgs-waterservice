@@ -63,6 +63,7 @@ usgs-waterservice/
 
 | Workflow | When it runs | What it does |
 | --- | --- | --- |
+| Tests | Every push and pull request | Runs the offline tests: checksums, legacy outputs rebuilt from saved responses, every legacy/migrated difference explained, and the published report and HTML up to date |
 | Secret scan | Every push and pull request, and weekly | Scans the whole git history for API keys with gitleaks |
 | SBOM | Every push to `master`, and each release | Writes a software bill of materials |
 | Site | Every push to `master` | Builds these pages, checks their accessibility and scans them for keys, then publishes them to GitHub Pages |
