@@ -11,4 +11,18 @@ A check passes only if both hold. Each result is committed to this repository, s
 
 ## Latest result
 
-No scheduled check has run yet.
+**Passed.** Checked at 2026-12-28T04:35:14Z ([run log](https://github.com/quantdt/usgs-waterservice/actions/runs/52225170737)), against capture `2026-12-28-actions`.
+
+| Script | Rows | Same as the saved new-system output | Differences from the legacy output | Unexplained |
+| --- | --- | --- | --- | --- |
+| `daily_flow.py` | 30 | yes | 0 | 0 |
+| `continuous.py` | 180 | yes | 12 | 0 |
+| `site_info.py` | 3 | yes | 12 | 0 |
+
+The live outputs of the latest run are in [`checks/latest/`](../checks/latest/).
+
+## History
+
+| Checked at | Result | Same as saved | Differences | Explained | Unexplained | Run |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-28T04:35:14Z | pass | yes | 24 | 24 | 0 | [log](https://github.com/quantdt/usgs-waterservice/actions/runs/52225170737) |

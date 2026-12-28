@@ -1,0 +1,33 @@
+{
+  "checked_at": "2026-12-28T04:35:14Z",
+  "status": "pass",
+  "reference_capture": "2026-12-28-actions",
+  "run": "https://github.com/quantdt/usgs-waterservice/actions/runs/52225170737",
+  "live_matches_saved": true,
+  "differences": 24,
+  "explained": 24,
+  "unexplained": 0,
+  "scripts": [
+    {
+      "script": "daily_flow",
+      "rows": 30,
+      "matches_saved": true,
+      "differences": 0,
+      "unexplained": []
+    },
+    {
+      "script": "continuous",
+      "rows": 180,
+      "matches_saved": true,
+      "differences": 12,
+      "unexplained": []
+    },
+    {
+      "script": "site_info",
+      "rows": 3,
+      "matches_saved": true,
+      "differences": 12,
+      "unexplained": []
+    }
+  ]
+}
