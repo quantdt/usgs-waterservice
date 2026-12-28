@@ -26,8 +26,10 @@ PAGES = [
     ("how-it-works.md", "How it works"),
     ("evidence.md", "The saved evidence"),
     ("legacy-scripts.md", "Legacy scripts"),
-    ("migration-guide.md", "Migration guide"),
+    ("migrated-scripts.md", "Migrated scripts"),
+    ("comparison.md", "Comparison report"),
     ("findings.md", "Findings"),
+    ("migration-guide.md", "Migration guide"),
     ("security.md", "Keys and data"),
     ("running.md", "Running it"),
 ]

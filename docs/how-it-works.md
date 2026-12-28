@@ -8,8 +8,8 @@
 | Capture tool | [`capture/capture.py`](../capture/capture.py) | Calls both the old and the new service for the same gages and periods, saves every response exactly as received, records how each was obtained, and runs the legacy scripts on the saved responses. |
 | Saved captures | [`captures/`](../captures/) | One folder per capture. These files are the evidence; they are never edited. See [The saved evidence](evidence.md). |
 | Tests | [`tests/`](../tests/) | Prove, with no network access, that every saved file is intact and that the legacy outputs rebuild exactly from the saved responses. |
-| Migrated scripts | `migrated/` *(next)* | The same three scripts, rewritten for the USGS Water Data APIs. |
-| Comparison | *(in progress)* | Compares legacy and migrated results value by value, and explains every difference. |
+| Migrated scripts | [`migrated/`](../migrated/) | The same three scripts, rewritten for the USGS Water Data APIs, writing the same output files. See [Migrated scripts](migrated-scripts.md). |
+| Comparison | [`compare/compare.py`](../compare/compare.py) | Compares legacy and migrated results value by value, explains every difference with a written rule, and generates the [Comparison report](comparison.md). Any unexplained difference fails the tests. |
 | Scheduled check | *(planned)* | A GitHub Actions job that regularly reruns the migrated scripts and compares them with the saved legacy outputs, so the proof keeps working after WaterServices is gone. |
 | Documentation | [`docs/`](../docs/) | These pages, in Markdown and HTML. |
 
@@ -38,6 +38,13 @@ usgs-waterservice/
 │   ├── daily_flow.py       /dv: annual streamflow summary
 │   ├── continuous.py       /iv: daily peaks from 15-minute readings
 │   └── site_info.py        /site: gage descriptions
+├── migrated/               the same scripts on the Water Data APIs
+│   ├── waterdata.py        shared client: key header, retries, paging
+│   ├── daily_flow.py
+│   ├── continuous.py
+│   └── site_info.py
+├── compare/
+│   └── compare.py          compares and explains; writes docs/comparison.md
 ├── capture/
 │   └── capture.py          saves old and new responses on the same day
 ├── captures/
@@ -46,7 +53,7 @@ usgs-waterservice/
 │       ├── outputs/legacy/ legacy script results
 │       ├── manifest.json   how each file was obtained
 │       └── SHA256SUMS      checksums, in the standard format
-├── tests/                  offline checks on every capture
+├── tests/                  offline checks: captures, comparison, docs
 ├── docs/                   this documentation (Markdown, and HTML built from it)
 ├── .github/workflows/      secret scan, SBOM, documentation site
 └── requirements.txt        pinned Python packages

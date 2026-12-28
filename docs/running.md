@@ -35,6 +35,24 @@ Against the live service, which works only until February 22, 2027:
 .venv/Scripts/python -m legacy.continuous --out continuous_daily_summary.csv
 ```
 
+## Run a migrated script
+
+From the saved capture, or live against the Water Data APIs:
+
+```
+.venv/Scripts/python -m migrated.continuous --raw-dir captures/2026-12-28-actions/raw --out continuous_daily_summary.csv
+.venv/Scripts/python -m migrated.continuous --out continuous_daily_summary.csv
+```
+
+## Run the comparison
+
+```
+.venv/Scripts/python -m compare.compare
+.venv/Scripts/python -m compare.compare --markdown docs/comparison.md
+```
+
+The first prints a one-line summary; it exits with an error if any difference is unexplained. The second regenerates the [Comparison report](comparison.md); rebuild the HTML afterwards. Add `--capture captures/<name>` to compare another capture, and `--json FILE` for the full results.
+
 ## Make a capture
 
 ```

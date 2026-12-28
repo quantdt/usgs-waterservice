@@ -16,8 +16,10 @@
 <li><a href="how-it-works.html">How it works</a></li>
 <li><a href="evidence.html">The saved evidence</a></li>
 <li><a href="legacy-scripts.html">Legacy scripts</a></li>
-<li><a href="migration-guide.html">Migration guide</a></li>
+<li><a href="migrated-scripts.html">Migrated scripts</a></li>
+<li><a href="comparison.html">Comparison report</a></li>
 <li><a href="findings.html">Findings</a></li>
+<li><a href="migration-guide.html">Migration guide</a></li>
 <li><a href="security.html">Keys and data</a></li>
 <li><a href="running.html" aria-current="page">Running it</a></li>
 </ul>
@@ -44,6 +46,16 @@ python -m venv .venv
 <p>Against the live service, which works only until February 22, 2027:</p>
 <pre><code>.venv/Scripts/python -m legacy.continuous --out continuous_daily_summary.csv
 </code></pre>
+<h2 id="run-a-migrated-script">Run a migrated script</h2>
+<p>From the saved capture, or live against the Water Data APIs:</p>
+<pre><code>.venv/Scripts/python -m migrated.continuous --raw-dir captures/2026-12-28-actions/raw --out continuous_daily_summary.csv
+.venv/Scripts/python -m migrated.continuous --out continuous_daily_summary.csv
+</code></pre>
+<h2 id="run-the-comparison">Run the comparison</h2>
+<pre><code>.venv/Scripts/python -m compare.compare
+.venv/Scripts/python -m compare.compare --markdown docs/comparison.md
+</code></pre>
+<p>The first prints a one-line summary; it exits with an error if any difference is unexplained. The second regenerates the <a href="comparison.html">Comparison report</a>; rebuild the HTML afterwards. Add <code>--capture captures/&lt;name&gt;</code> to compare another capture, and <code>--json FILE</code> for the full results.</p>
 <h2 id="make-a-capture">Make a capture</h2>
 <pre><code>.venv/Scripts/python -m capture.capture --label local
 </code></pre>

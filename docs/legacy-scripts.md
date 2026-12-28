@@ -11,7 +11,7 @@ Each script was changed in one way for the showcase: `--raw-in FILE` reads a sav
 | `parse(raw)` | Turns the raw response into one row per value |
 | `summarize(rows)` | Produces the script's output table |
 
-All three ask for the same three gages: 01631000, 02037500 and 01668000.
+All three ask for the same three gages: 01631000, 02037500 and 01668000. Their replacements are described in [Migrated scripts](migrated-scripts.md).
 
 ## `daily_flow.py`: annual streamflow from daily values (`/dv`)
 

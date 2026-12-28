@@ -16,8 +16,10 @@
 <li><a href="how-it-works.html">How it works</a></li>
 <li><a href="evidence.html">The saved evidence</a></li>
 <li><a href="legacy-scripts.html">Legacy scripts</a></li>
-<li><a href="migration-guide.html">Migration guide</a></li>
+<li><a href="migrated-scripts.html">Migrated scripts</a></li>
+<li><a href="comparison.html">Comparison report</a></li>
 <li><a href="findings.html" aria-current="page">Findings</a></li>
+<li><a href="migration-guide.html">Migration guide</a></li>
 <li><a href="security.html">Keys and data</a></li>
 <li><a href="running.html">Running it</a></li>
 </ul>
@@ -25,7 +27,7 @@
 </header>
 <main id="main">
 <h1 id="findings">Findings</h1>
-<p>These are early findings from captures <code>2026-12-28-local</code> and <code>2026-12-28-actions</code>, made on December 28, 2026. They come from a first comparison of the saved responses. The full comparison report, with code that anyone can rerun, will replace this page.</p>
+<p>These findings come from captures <code>2026-12-28-local</code> and <code>2026-12-28-actions</code>, made on December 28, 2026. Every number here is produced by code in the <a href="comparison.html">Comparison report</a>, which anyone can rerun from the saved files. This page explains what the numbers mean.</p>
 <h2 id="summary">Summary</h2>
 <table>
 <thead>
@@ -55,6 +57,7 @@
 </tbody>
 </table>
 <p><strong>Every value WaterServices returned has an identical value in the new API</strong>, for the same gage, parameter and day or moment. The differences are in how data is requested and described, not in the data.</p>
+<p>At the level of the scripts' outputs, the migrated scripts differ from the legacy scripts in <strong>24 places, and every one is explained</strong>: 12 come from the one-hour window shift below, and 12 from how gage descriptions are written (extra decimal places, a datum the new API does not give, and a leading space). The daily flow summary is identical.</p>
 <h2 id="1-the-old-continuous-service-returned-readings-one-hour-early">1. The old continuous service returned readings one hour early</h2>
 <p>The legacy script asks WaterServices for April 1, 2024 00:00 to April 30 23:59 Eastern Daylight Time. WaterServices returned readings from <strong>March 31 23:00 to April 30 22:45 EDT</strong>: one hour earlier at both ends. Every reading in all 6 series carries the correct <code>-04:00</code> offset, so each reading's own time is right; it is the window that moved.</p>
 <p>Each series holds 2,876 to 2,878 readings rather than the 2,880 of thirty full days, because of a few short gaps that both systems share: 2 missing readings at 01631000 on April 10, 2 at 01668000 on April 9, and 4 at 02037500 on April 24.</p>
@@ -102,7 +105,7 @@
 <h2 id="5-gage-descriptions-changed-shape">5. Gage descriptions changed shape</h2>
 <p>The new monitoring-location record renames every field, gives coordinates longitude first, returns numbers instead of text, and gives a 12-digit watershed code where WaterServices gave 8 digits. Details are in the <a href="migration-guide.html">Migration guide</a>.</p>
 <h2 id="how-these-were-checked">How these were checked</h2>
-<p>Old and new values were matched on gage and date (daily) or on gage, parameter and the exact moment in UTC (continuous), and compared as numbers. The comparison code will be added with the migrated scripts, so these figures can be reproduced from the saved files.</p>
+<p>Old and new values were matched on gage and date (daily) or on gage, parameter and the exact moment in UTC (continuous), and compared as numbers. Script outputs were matched row by row and field by field. The code is in <a href="https://github.com/quantdt/usgs-waterservice/blob/master/compare/compare.py"><code>compare/compare.py</code></a>; the tests fail if any difference lacks an explanation, or if the published report is out of date.</p>
 </main>
 <footer>
 <p>Built by Quantitative Data Technologies (QDT) with public USGS data. Not affiliated with or endorsed by the U.S. Geological Survey.</p>

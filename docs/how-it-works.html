@@ -16,8 +16,10 @@
 <li><a href="how-it-works.html" aria-current="page">How it works</a></li>
 <li><a href="evidence.html">The saved evidence</a></li>
 <li><a href="legacy-scripts.html">Legacy scripts</a></li>
-<li><a href="migration-guide.html">Migration guide</a></li>
+<li><a href="migrated-scripts.html">Migrated scripts</a></li>
+<li><a href="comparison.html">Comparison report</a></li>
 <li><a href="findings.html">Findings</a></li>
+<li><a href="migration-guide.html">Migration guide</a></li>
 <li><a href="security.html">Keys and data</a></li>
 <li><a href="running.html">Running it</a></li>
 </ul>
@@ -57,13 +59,13 @@
 </tr>
 <tr>
 <td>Migrated scripts</td>
-<td><code>migrated/</code> <em>(next)</em></td>
-<td>The same three scripts, rewritten for the USGS Water Data APIs.</td>
+<td><a href="https://github.com/quantdt/usgs-waterservice/tree/master/migrated"><code>migrated/</code></a></td>
+<td>The same three scripts, rewritten for the USGS Water Data APIs, writing the same output files. See <a href="migrated-scripts.html">Migrated scripts</a>.</td>
 </tr>
 <tr>
 <td>Comparison</td>
-<td><em>(in progress)</em></td>
-<td>Compares legacy and migrated results value by value, and explains every difference.</td>
+<td><a href="https://github.com/quantdt/usgs-waterservice/blob/master/compare/compare.py"><code>compare/compare.py</code></a></td>
+<td>Compares legacy and migrated results value by value, explains every difference with a written rule, and generates the <a href="comparison.html">Comparison report</a>. Any unexplained difference fails the tests.</td>
 </tr>
 <tr>
 <td>Scheduled check</td>
@@ -100,6 +102,13 @@
 │   ├── daily_flow.py       /dv: annual streamflow summary
 │   ├── continuous.py       /iv: daily peaks from 15-minute readings
 │   └── site_info.py        /site: gage descriptions
+├── migrated/               the same scripts on the Water Data APIs
+│   ├── waterdata.py        shared client: key header, retries, paging
+│   ├── daily_flow.py
+│   ├── continuous.py
+│   └── site_info.py
+├── compare/
+│   └── compare.py          compares and explains; writes docs/comparison.md
 ├── capture/
 │   └── capture.py          saves old and new responses on the same day
 ├── captures/
@@ -108,7 +117,7 @@
 │       ├── outputs/legacy/ legacy script results
 │       ├── manifest.json   how each file was obtained
 │       └── SHA256SUMS      checksums, in the standard format
-├── tests/                  offline checks on every capture
+├── tests/                  offline checks: captures, comparison, docs
 ├── docs/                   this documentation (Markdown, and HTML built from it)
 ├── .github/workflows/      secret scan, SBOM, documentation site
 └── requirements.txt        pinned Python packages

@@ -1,6 +1,6 @@
 # Migration guide (draft)
 
-This is a draft of the reusable runbook for moving WaterServices code to the USGS Water Data APIs. It covers the three services this project uses (`/dv`, `/iv` and `/site`). Everything marked *observed* was seen in this project's saved responses (capture `2026-12-28-local`); the rest follows the [USGS migration guide](https://api.waterdata.usgs.gov/docs/ogcapi/migration/). It will be finished alongside the migrated scripts.
+This is a draft of the reusable runbook for moving WaterServices code to the USGS Water Data APIs. It covers the three services this project uses (`/dv`, `/iv` and `/site`). Everything marked *observed* was seen in this project's saved responses (capture `2026-12-28-local`); the rest follows the [USGS migration guide](https://api.waterdata.usgs.gov/docs/ogcapi/migration/). The [migrated scripts](migrated-scripts.md) are worked examples of every step, and the [comparison report](comparison.md) shows the result.
 
 ## Services
 

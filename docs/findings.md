@@ -1,6 +1,6 @@
 # Findings
 
-These are early findings from captures `2026-12-28-local` and `2026-12-28-actions`, made on December 28, 2026. They come from a first comparison of the saved responses. The full comparison report, with code that anyone can rerun, will replace this page.
+These findings come from captures `2026-12-28-local` and `2026-12-28-actions`, made on December 28, 2026. Every number here is produced by code in the [Comparison report](comparison.md), which anyone can rerun from the saved files. This page explains what the numbers mean.
 
 ## Summary
 
@@ -10,6 +10,8 @@ These are early findings from captures `2026-12-28-local` and `2026-12-28-action
 | 15-minute discharge and gage height, 3 gages, April 2024 | 17,264 | 17,264 | 17,264 | None in the values; the old service returned a window one hour early (below) |
 
 **Every value WaterServices returned has an identical value in the new API**, for the same gage, parameter and day or moment. The differences are in how data is requested and described, not in the data.
+
+At the level of the scripts' outputs, the migrated scripts differ from the legacy scripts in **24 places, and every one is explained**: 12 come from the one-hour window shift below, and 12 from how gage descriptions are written (extra decimal places, a datum the new API does not give, and a leading space). The daily flow summary is identical.
 
 ## 1. The old continuous service returned readings one hour early
 
@@ -53,4 +55,4 @@ The new monitoring-location record renames every field, gives coordinates longit
 
 ## How these were checked
 
-Old and new values were matched on gage and date (daily) or on gage, parameter and the exact moment in UTC (continuous), and compared as numbers. The comparison code will be added with the migrated scripts, so these figures can be reproduced from the saved files.
+Old and new values were matched on gage and date (daily) or on gage, parameter and the exact moment in UTC (continuous), and compared as numbers. Script outputs were matched row by row and field by field. The code is in [`compare/compare.py`](../compare/compare.py); the tests fail if any difference lacks an explanation, or if the published report is out of date.
