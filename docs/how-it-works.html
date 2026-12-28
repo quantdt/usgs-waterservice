@@ -18,6 +18,7 @@
 <li><a href="legacy-scripts.html">Legacy scripts</a></li>
 <li><a href="migrated-scripts.html">Migrated scripts</a></li>
 <li><a href="comparison.html">Comparison report</a></li>
+<li><a href="check.html">Scheduled check</a></li>
 <li><a href="findings.html">Findings</a></li>
 <li><a href="migration-guide.html">Migration guide</a></li>
 <li><a href="security.html">Keys and data</a></li>
@@ -69,8 +70,8 @@
 </tr>
 <tr>
 <td>Scheduled check</td>
-<td><em>(planned)</em></td>
-<td>A GitHub Actions job that regularly reruns the migrated scripts and compares them with the saved legacy outputs, so the proof keeps working after WaterServices is gone.</td>
+<td><a href="https://github.com/quantdt/usgs-waterservice/blob/master/compare/check.py"><code>compare/check.py</code></a>, <a href="https://github.com/quantdt/usgs-waterservice/tree/master/checks"><code>checks/</code></a></td>
+<td>Every Monday, a GitHub Actions job reruns the migrated scripts against the live APIs, compares them with the saved legacy outputs, commits the result to <code>checks/</code>, and publishes the <a href="check.html">Scheduled check</a> page, so the proof keeps working after WaterServices is gone.</td>
 </tr>
 <tr>
 <td>Documentation</td>
@@ -108,7 +109,9 @@
 │   ├── continuous.py
 │   └── site_info.py
 ├── compare/
-│   └── compare.py          compares and explains; writes docs/comparison.md
+│   ├── compare.py          compares and explains; writes docs/comparison.md
+│   └── check.py            the weekly live check; writes docs/check.md
+├── checks/                 results of the weekly check: latest.json, latest/, history.csv
 ├── capture/
 │   └── capture.py          saves old and new responses on the same day
 ├── captures/
@@ -156,6 +159,11 @@
 <td>Capture</td>
 <td>By hand only</td>
 <td>Makes an official capture on GitHub's servers, so the public run log is independent evidence of when and how the data was saved</td>
+</tr>
+<tr>
+<td>Scheduled check</td>
+<td>Every Monday, or by hand</td>
+<td>Reruns the migrated scripts against the live APIs, compares them with the saved legacy outputs, commits the result, and starts the Site workflow to publish it. The run fails if the check fails</td>
 </tr>
 </tbody>
 </table>

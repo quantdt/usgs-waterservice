@@ -10,7 +10,7 @@
 | Tests | [`tests/`](../tests/) | Prove, with no network access, that every saved file is intact and that the legacy outputs rebuild exactly from the saved responses. |
 | Migrated scripts | [`migrated/`](../migrated/) | The same three scripts, rewritten for the USGS Water Data APIs, writing the same output files. See [Migrated scripts](migrated-scripts.md). |
 | Comparison | [`compare/compare.py`](../compare/compare.py) | Compares legacy and migrated results value by value, explains every difference with a written rule, and generates the [Comparison report](comparison.md). Any unexplained difference fails the tests. |
-| Scheduled check | *(planned)* | A GitHub Actions job that regularly reruns the migrated scripts and compares them with the saved legacy outputs, so the proof keeps working after WaterServices is gone. |
+| Scheduled check | [`compare/check.py`](../compare/check.py), [`checks/`](../checks/) | Every Monday, a GitHub Actions job reruns the migrated scripts against the live APIs, compares them with the saved legacy outputs, commits the result to `checks/`, and publishes the [Scheduled check](check.md) page, so the proof keeps working after WaterServices is gone. |
 | Documentation | [`docs/`](../docs/) | These pages, in Markdown and HTML. |
 
 ## How data flows
@@ -44,7 +44,9 @@ usgs-waterservice/
 │   ├── continuous.py
 │   └── site_info.py
 ├── compare/
-│   └── compare.py          compares and explains; writes docs/comparison.md
+│   ├── compare.py          compares and explains; writes docs/comparison.md
+│   └── check.py            the weekly live check; writes docs/check.md
+├── checks/                 results of the weekly check: latest.json, latest/, history.csv
 ├── capture/
 │   └── capture.py          saves old and new responses on the same day
 ├── captures/
@@ -68,5 +70,6 @@ usgs-waterservice/
 | SBOM | Every push to `master`, and each release | Writes a software bill of materials |
 | Site | Every push to `master` | Builds these pages, checks their accessibility and scans them for keys, then publishes them to GitHub Pages |
 | Capture | By hand only | Makes an official capture on GitHub's servers, so the public run log is independent evidence of when and how the data was saved |
+| Scheduled check | Every Monday, or by hand | Reruns the migrated scripts against the live APIs, compares them with the saved legacy outputs, commits the result, and starts the Site workflow to publish it. The run fails if the check fails |
 
 The shared steps come from QDT's [showcase template](https://github.com/quantdt/showcase-template).

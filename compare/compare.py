@@ -144,9 +144,12 @@ def compare_continuous_values(capture: Path) -> dict:
 # --- Output level ------------------------------------------------------------
 
 
-def compare_daily_output(capture: Path) -> dict:
+def compare_daily_output(capture: Path, migrated: pd.DataFrame | None = None) -> dict:
+    """Compare the saved legacy output with a migrated output (by default, one computed from the saved responses)."""
     old = legacy_output(capture, "daily_flow_summary.csv")
-    new = as_text(migrated_daily.summarize(migrated_daily.parse(migrated_daily.load_saved(capture / "raw"))))
+    if migrated is None:
+        migrated = migrated_daily.summarize(migrated_daily.parse(migrated_daily.load_saved(capture / "raw")))
+    new = as_text(migrated)
     diffs = []
     merged = old.merge(new, on=["site_no", "water_year"], how="outer", suffixes=("_old", "_new"), indicator="side")
     for row in merged.itertuples():
@@ -161,9 +164,12 @@ def compare_daily_output(capture: Path) -> dict:
     return {"script": "daily_flow", "rows_legacy": len(old), "rows_migrated": len(new), "differences": diffs}
 
 
-def compare_continuous_output(capture: Path) -> dict:
+def compare_continuous_output(capture: Path, migrated: pd.DataFrame | None = None) -> dict:
+    """Compare the saved legacy output with a migrated output (by default, one computed from the saved responses)."""
     old = legacy_output(capture, "continuous_daily_summary.csv")
-    new = as_text(migrated_continuous.summarize(migrated_continuous.parse(migrated_continuous.load_saved(capture / "raw"))))
+    if migrated is None:
+        migrated = migrated_continuous.summarize(migrated_continuous.parse(migrated_continuous.load_saved(capture / "raw")))
+    new = as_text(migrated)
     day_before = (migrated_continuous.START_LOCAL - timedelta(days=1)).strftime("%Y-%m-%d")
     last_day = migrated_continuous.END_LOCAL.strftime("%Y-%m-%d")
     keys = ["site_no", "parameter_cd", "date"]
@@ -197,9 +203,12 @@ def decimals(text: str) -> int:
     return len(text.split(".")[1]) if "." in text else 0
 
 
-def compare_site_output(capture: Path) -> dict:
+def compare_site_output(capture: Path, migrated: pd.DataFrame | None = None) -> dict:
+    """Compare the saved legacy output with a migrated output (by default, one computed from the saved responses)."""
     old = legacy_output(capture, "site_info.csv")
-    new = as_text(migrated_site.summarize(migrated_site.parse(migrated_site.load_saved(capture / "raw"))))
+    if migrated is None:
+        migrated = migrated_site.summarize(migrated_site.parse(migrated_site.load_saved(capture / "raw")))
+    new = as_text(migrated)
     merged = old.merge(new, on="site_no", how="outer", suffixes=("_old", "_new"), indicator="side")
     diffs = []
     for row in merged.itertuples():

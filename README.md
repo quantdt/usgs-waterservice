@@ -6,7 +6,7 @@ A worked example of moving code off the USGS WaterServices APIs, which USGS shut
 
 USGS built and tested the new APIs, but [users must migrate their own code](https://waterdata.usgs.gov/blog/api-waterservices-decom). The migration is more than a URL change: fields are renamed, times are in UTC, and each observation is its own record. A migrated script can run without errors and still give different numbers. This repository shows that user-side work, and the evidence that the numbers still agree.
 
-**Status:** the old WaterServices outputs are saved (December 28, 2026), on QDT's computer and again by [GitHub Actions](https://github.com/quantdt/usgs-waterservice/actions/runs/52221686880), with identical data. The migrated scripts and the comparison report are done; the scheduled check is next, and the runbook is in draft.
+**Status:** the old WaterServices outputs are saved (December 28, 2026), on QDT's computer and again by [GitHub Actions](https://github.com/quantdt/usgs-waterservice/actions/runs/52221686880), with identical data. The migrated scripts, the comparison report and the weekly scheduled check are done; the runbook is in draft.
 
 **Documentation:** [docs/](docs/index.md), also published at <https://quantdt.github.io/usgs-waterservice/>.
 
@@ -17,6 +17,7 @@ USGS built and tested the new APIs, but [users must migrate their own code](http
 | `legacy/` | Three legacy scripts that call WaterServices: daily values (`daily_flow.py`, `/dv`), continuous 15-minute readings (`continuous.py`, `/iv`), and gage descriptions (`site_info.py`, `/site`). QDT wrote them to represent typical analyst code; they are not USGS code. |
 | `migrated/` | The same three scripts on the USGS Water Data APIs, writing the same output files. |
 | `compare/compare.py` | Compares legacy and migrated results value by value, explains every difference with a written rule, and generates [docs/comparison.md](docs/comparison.md). |
+| `compare/check.py`, `checks/` | The weekly scheduled check: reruns the migrated scripts against the live APIs, compares them with the saved legacy outputs, and records each result in `checks/`. |
 | `capture/capture.py` | Saves the old and new systems' responses on the same day, with request URLs, times, response headers and SHA-256 checksums, then runs each legacy script on its saved response. |
 | `captures/<date>-<where>/` | Each saved capture: `raw/` responses, `outputs/legacy/` script results, `manifest.json` and `SHA256SUMS`. These files are the evidence and are never edited. |
 | `tests/` | Checks that every saved file matches its checksum, that the legacy outputs rebuild from the saved responses with no network access, and that the HTML docs match their Markdown. |

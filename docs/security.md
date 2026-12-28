@@ -13,7 +13,7 @@ This repository is public, so its code, history, workflow logs and workflow arti
 ## Who can use the key
 
 - Only workflows running from the `master` branch can use the `data` environment.
-- Only the capture job names `USGS_API_KEY`. The site, SBOM and secret-scan jobs get no keys.
+- Only the Capture and Scheduled check jobs name `USGS_API_KEY`. The site, tests, SBOM and secret-scan jobs get no keys.
 - Workflows started by pull requests never receive secrets.
 - Every third-party action is pinned to a full commit ID, so a hijacked action version cannot run with access to the key.
 
@@ -22,7 +22,7 @@ This repository is public, so its code, history, workflow logs and workflow arti
 | Check | When | What it catches |
 | --- | --- | --- |
 | gitleaks, full history | Every push and pull request, and weekly | Keys committed anywhere in the history. `.gitleaks.toml` adds rules for federal data API keys, keys in URLs, and keys in `X-Api-Key` headers |
-| Leak check on a capture | In the capture job, before anything is committed | The exact value of `USGS_API_KEY`, as is or URL-encoded, in any saved file |
+| Leak check on a capture or check result | In the Capture and Scheduled check jobs, before anything is committed | The exact value of `USGS_API_KEY`, as is or URL-encoded, in any saved file |
 | gitleaks, built site | Before the documentation site is published | Anything that looks like a key in the published pages |
 | Tests | Locally and in CI | A saved URL containing a key |
 

@@ -1,0 +1,87 @@
+# Scheduled check (deliverable 5): every Monday, rerun the migrated scripts
+# against the live USGS Water Data APIs, compare with the legacy outputs saved
+# before WaterServices shut down, commit the result to master, and publish it
+# on the documentation site. The run fails if the check fails, after the
+# result has been recorded.
+
+name: Scheduled check
+
+on:
+  schedule:
+    - cron: "17 7 * * 1" # Mondays at 07:17 UTC
+  workflow_dispatch:
+
+concurrency:
+  group: check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    environment: data # holds USGS_API_KEY; usable only from master
+    permissions:
+      contents: write # to commit the result
+      actions: write # to start the Site workflow, which publishes it
+    steps:
+      # Credentials stay on disk in this job only, because it pushes the result.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install packages
+        run: python -m pip install -r requirements.txt
+
+      - name: Run the check against the live APIs
+        id: check
+        env:
+          USGS_API_KEY: ${{ secrets.USGS_API_KEY }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set +e
+          python -m compare.check --record --markdown docs/check.md --run-url "$RUN_URL"
+          code=$?
+          set -e
+          if [ "$code" -eq 0 ]; then echo "status=pass" >> "$GITHUB_OUTPUT"; else echo "status=fail" >> "$GITHUB_OUTPUT"; fi
+          test -f checks/latest.json # a crash, unlike a failed check, records nothing
+
+      - name: Check the result files for the key's value
+        uses: quantdt/showcase-template/.github/actions/leak-check@main
+        with:
+          paths: checks docs/check.md
+          env-names: USGS_API_KEY
+        env:
+          USGS_API_KEY: ${{ secrets.USGS_API_KEY }}
+
+      - name: Rebuild the HTML docs
+        run: python docs/build.py
+
+      - name: Run the tests
+        run: python -m pytest
+
+      - name: Commit the result to master
+        env:
+          STATUS: ${{ steps.check.outputs.status }}
+        run: |
+          git config user.name "Quantitative Data Technologies"
+          git config user.email "31096766+quantdt@users.noreply.github.com"
+          git add checks docs/check.md docs/check.html
+          git commit -m "Scheduled check $(date -u +%F): $STATUS" \
+            -m "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          git pull --rebase origin master
+          git push origin HEAD:master
+
+      # Pushes made with this job's token do not start other workflows, so
+      # start the Site workflow explicitly to publish the new result.
+      - name: Publish the result
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run site.yml --ref master
+
+      - name: Fail if the check failed
+        if: steps.check.outputs.status != 'pass'
+        run: |
+          echo "::error::The scheduled check failed. See docs/check.md and checks/latest.json."
+          exit 1

@@ -53,6 +53,15 @@ From the saved capture, or live against the Water Data APIs:
 
 The first prints a one-line summary; it exits with an error if any difference is unexplained. The second regenerates the [Comparison report](comparison.md); rebuild the HTML afterwards. Add `--capture captures/<name>` to compare another capture, and `--json FILE` for the full results.
 
+## Run the scheduled check
+
+```
+.venv/Scripts/python -m compare.check
+.venv/Scripts/python -m compare.check --offline
+```
+
+The first runs the migrated scripts against the live APIs and compares them with the saved legacy outputs; the second does a dry run on the saved responses, with no network. Neither records anything unless you add `--record`; recorded results normally come only from GitHub Actions. Add `--system-certs` on a network that inspects secure connections.
+
 ## Make a capture
 
 ```
@@ -85,6 +94,7 @@ This rewrites `docs/*.html`. Commit the Markdown and HTML together; a test fails
 | Workflow | How to run it |
 | --- | --- |
 | Capture | **Actions → Capture → Run workflow**, on `master`. It makes a capture on GitHub's servers with the API key, checks it for the key's value, runs the tests, and commits it to `master` |
+| Scheduled check | Runs every Monday at 07:17 UTC, or by hand: **Actions → Scheduled check → Run workflow**. Commits the result to `checks/` and republishes these pages. GitHub pauses scheduled workflows in a public repository after 60 days without activity; if that happens, re-enable it on the Actions tab |
 | Site | Runs on every push to `master`, or by hand. Publishes these pages at `https://quantdt.github.io/usgs-waterservice/` |
 | Secret scan, SBOM | Run on their own; see [How it works](how-it-works.md) |
 

@@ -28,6 +28,7 @@ PAGES = [
     ("legacy-scripts.md", "Legacy scripts"),
     ("migrated-scripts.md", "Migrated scripts"),
     ("comparison.md", "Comparison report"),
+    ("check.md", "Scheduled check"),
     ("findings.md", "Findings"),
     ("migration-guide.md", "Migration guide"),
     ("security.md", "Keys and data"),
