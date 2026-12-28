@@ -28,3 +28,9 @@ def test_no_relative_link_points_at_a_markdown_file(tmp_path):
     for built in docs_build.build(tmp_path):
         text = built.read_text(encoding="utf-8")
         assert not re.search(r'href="(?!https?://)[^"]*\.md(#[^"]*)?"', text), built.name
+
+
+def test_python_examples_in_the_docs_compile():
+    for page in DOCS.glob("*.md"):
+        for n, block in enumerate(re.findall(r"```python\n(.*?)```", page.read_text(encoding="utf-8"), re.S)):
+            compile(block, f"{page.name} example {n + 1}", "exec")

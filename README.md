@@ -6,7 +6,7 @@ This repository is a worked example. It moves code from the USGS WaterServices A
 
 USGS made and tested the new APIs, but [users must migrate their own code](https://waterdata.usgs.gov/blog/api-waterservices-decom). The migration is more than a change to a URL. The new APIs use different field names and give times in UTC. Each observation is a separate record. A migrated script can run without errors and still give different numbers. This repository shows the work that a user must do, and the evidence that the numbers are the same.
 
-**Status:** QDT saved the old WaterServices outputs on December 28, 2026. It saved them on QDT's computer, and again with [GitHub Actions](https://github.com/quantdt/usgs-waterservice/actions/runs/52221686880). The two sets of data are identical. The migrated scripts, the comparison report and the weekly scheduled check are complete. The runbook is a draft.
+**Status:** QDT saved the old WaterServices outputs on December 28, 2026. It saved them on QDT's computer, and again with [GitHub Actions](https://github.com/quantdt/usgs-waterservice/actions/runs/52221686880). The two sets of data are identical. The migrated scripts, the comparison report, the weekly scheduled check and the migration runbook are complete.
 
 **Documentation:** [docs/](docs/index.md). The documentation is also on the web at <https://quantdt.github.io/usgs-waterservice/>.
 

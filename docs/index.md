@@ -32,7 +32,7 @@ The migration is more than a change to a URL. The [USGS migration guide](https:/
 1. **It saves the outputs of the old system before the system stops.** Three typical legacy scripts use WaterServices. The project saves each response with its URL, time and SHA-256 checksum. Refer to [The saved evidence](evidence.md).
 2. **It migrates the scripts** to the new APIs, and the outputs stay the same. Refer to [Migrated scripts](migrated-scripts.md).
 3. **It compares the old results with the new results.** It counts the values that agree, and it explains each difference. This is the main deliverable. Refer to the [Comparison report](comparison.md), and to [Results](findings.md) for what it shows.
-4. **It gives a migration runbook** that other persons can use again. The [Migration guide](migration-guide.md) is a draft.
+4. **It gives a migration runbook** that other persons can use again. Refer to the [Migration guide](migration-guide.md).
 5. **It keeps the proof correct after the shutdown.** Each week, a check runs the migrated scripts with the live APIs. It compares their outputs with the saved legacy outputs. Refer to [Scheduled check](check.md).
 
 ## Status
@@ -44,7 +44,7 @@ The migration is more than a change to a URL. The [USGS migration guide](https:/
 | Old outputs and new outputs saved with GitHub Actions | Complete: capture `2026-12-28-actions` ([run log](https://github.com/quantdt/usgs-waterservice/actions/runs/52221686880)) |
 | Migrated scripts | Complete |
 | Comparison report | Complete: all the values agree, and each of the 24 differences in the outputs has an explanation |
-| Migration runbook | Draft |
+| Migration runbook | Complete: the [Migration guide](migration-guide.md) |
 | Scheduled check | Complete: it runs each Monday. The results are on the [Scheduled check](check.md) page |
 
 ## Gages and periods
@@ -73,7 +73,7 @@ The two periods are in the past, and USGS approved all the values in them. So US
 | [Comparison report](comparison.md) | A page that a program makes: each value and each difference in the outputs, with its explanation |
 | [Scheduled check](check.md) | A page that a program makes: the latest weekly check and the history of the checks |
 | [Results](findings.md) | What the comparison found, and why it is important |
-| [Migration guide](migration-guide.md) | A draft runbook: how the WaterServices requests and fields agree with the new APIs, and the problems to look for |
+| [Migration guide](migration-guide.md) | The runbook: nine steps to migrate a script, the new requests and fields, the problems to look for, and a checklist |
 | [Keys and data](security.md) | How the project keeps the API key safe, and the checks on each push |
 | [How to run it](running.md) | How to run the tests, make a capture and make these pages, and the settings on GitHub |
 
