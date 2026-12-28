@@ -37,7 +37,7 @@ PAGE = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} | {site}</title>
+<title>{full_title}</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -91,8 +91,9 @@ def render(md_name: str) -> str:
         + f">{html.escape(label)}</a></li>"
         for name, label in PAGES
     )
+    full_title = title if title == SITE_NAME else f"{title} | {SITE_NAME}"
     return PAGE.format(
-        title=html.escape(title),
+        full_title=html.escape(full_title),
         site=html.escape(SITE_NAME),
         nav=nav,
         body=body.strip(),
