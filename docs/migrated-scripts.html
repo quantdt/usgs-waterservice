@@ -3,38 +3,74 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <title>Migrated scripts | USGS WaterServices migration, with proof</title>
+<meta name="description" content="The three scripts in migrated/ do the same work as the legacy scripts, but they use the USGS Water Data APIs and not WaterServices. Each script writes the same output file, so the programs that...">
+<link rel="preload" href="fonts/PublicSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/PublicSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
-<header>
-<p class="site"><a href="index.html">USGS WaterServices migration, with proof</a></p>
-<nav aria-label="Documentation">
-<ul>
-<li><a href="index.html">Overview</a></li>
-<li><a href="how-it-works.html">How it works</a></li>
-<li><a href="evidence.html">The saved evidence</a></li>
-<li><a href="legacy-scripts.html">Legacy scripts</a></li>
-<li><a href="migrated-scripts.html" aria-current="page">Migrated scripts</a></li>
-<li><a href="comparison.html">Comparison report</a></li>
-<li><a href="check.html">Scheduled check</a></li>
-<li><a href="findings.html">Results</a></li>
-<li><a href="migration-guide.html">Migration guide</a></li>
-<li><a href="security.html">Keys and data</a></li>
-<li><a href="running.html">How to run it</a></li>
-<li><a href="deploy.html">How to deploy it</a></li>
-</ul>
-</nav>
+<section class="site-notice" aria-label="About this site">
+<div class="container"><p>Quantitative Data Technologies (QDT) made this demonstration with public data. This site is not a website of the United States government.</p></div>
+</section>
+<header class="site-header">
+<div class="container header-row">
+<p class="site-name"><a href="index.html">USGS WaterServices migration</a></p>
+<p class="header-link"><a href="https://github.com/quantdt/usgs-waterservice">Source code on GitHub</a></p>
+</div>
 </header>
 <main id="main">
+<div class="hero">
+<div class="container">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Overview</a></li><li><span aria-current="page">Migrated scripts</span></li></ol></nav>
 <h1 id="migrated-scripts">Migrated scripts</h1>
-<p>The three scripts in <a href="https://github.com/quantdt/usgs-waterservice/tree/master/migrated"><code>migrated/</code></a> do the same work as the <a href="legacy-scripts.html">legacy scripts</a>, but they use the USGS Water Data APIs and not WaterServices. Each script writes the same output file, so the programs that use the files continue to operate. The <a href="comparison.html">comparison report</a> compares their outputs with the saved legacy outputs, and it explains each difference.</p>
+<p class="lead">The three scripts in <a href="https://github.com/quantdt/usgs-waterservice/tree/master/migrated"><code>migrated/</code></a> do the same work as the <a href="legacy-scripts.html">legacy scripts</a>, but they use the USGS Water Data APIs and not WaterServices. Each script writes the same output file, so the programs that use the files continue to operate. The <a href="comparison.html">comparison report</a> compares their outputs with the saved legacy outputs, and it explains each difference.</p>
+</div>
+</div>
+<div class="container page-body layout">
+<nav class="sidenav" aria-label="Pages">
+<details class="sidenav-box" open>
+<summary>Pages in this site</summary>
+<p class="sidenav-group" id="pages-1">Overview</p>
+<ul aria-labelledby="pages-1">
+<li><a href="index.html">Overview</a></li>
+<li><a href="findings.html">Results</a></li>
+</ul>
+<p class="sidenav-group" id="pages-2">The proof</p>
+<ul aria-labelledby="pages-2">
+<li><a href="how-it-works.html">How it works</a></li>
+<li><a href="evidence.html">The saved evidence</a></li>
+<li><a href="comparison.html">Comparison report</a></li>
+<li><a href="check.html">Scheduled check</a></li>
+</ul>
+<p class="sidenav-group" id="pages-3">The scripts</p>
+<ul aria-labelledby="pages-3">
+<li><a href="legacy-scripts.html">Legacy scripts</a></li>
+<li><a href="migrated-scripts.html" aria-current="page">Migrated scripts</a></li>
+</ul>
+<p class="sidenav-group" id="pages-4">Use the project</p>
+<ul aria-labelledby="pages-4">
+<li><a href="migration-guide.html">Migration guide</a></li>
+<li><a href="running.html">How to run it</a></li>
+<li><a href="deploy.html">How to deploy it</a></li>
+<li><a href="security.html">Keys and data</a></li>
+</ul>
+</details>
+</nav>
+<div class="content">
+<div class="card intro">
 <p>Each migrated script keeps the summary rules of the legacy script. It changes only how it asks for the data and how it reads the data. The migrated scripts can use the live APIs or a saved capture, as the legacy scripts can:</p>
 <pre><code>python -m migrated.daily_flow --out daily_flow_summary.csv
 python -m migrated.daily_flow --raw-dir captures/2026-12-28-actions/raw --out daily_flow_summary.csv
 </code></pre>
-<h2 id="the-shared-client-waterdatapy">The shared client: <code>waterdata.py</code></h2>
+</div>
+<div class="toolbar"><button type="button" class="link-button js-toggle-all" hidden>Open all sections</button></div>
+<section class="card section" data-open="false">
+<h2 class="section-title" id="the-shared-client-waterdatapy">The shared client: <code>waterdata.py</code></h2>
+<div class="section-body" id="the-shared-client-waterdatapy--content">
 <p><a href="https://github.com/quantdt/usgs-waterservice/blob/master/migrated/waterdata.py"><code>migrated/waterdata.py</code></a> contains the functions that the three scripts need for the new APIs:</p>
 <ul>
 <li><strong>The API key.</strong> It reads the key from the <code>USGS_API_KEY</code> environment variable and sends it in the <code>X-Api-Key</code> header. It never puts the key in a URL.</li>
@@ -42,9 +78,13 @@ python -m migrated.daily_flow --raw-dir captures/2026-12-28-actions/raw --out da
 <li><strong>Pages.</strong> It asks for a maximum of 10,000 records on each page. It follows the <code>next</code> link of each response until there is no <code>next</code> link.</li>
 <li><strong>Saved responses.</strong> <code>saved_pages()</code> reads the <code>raw/</code> files of a capture in the sequence of their names. So the scripts operate the same way without a network connection.</li>
 </ul>
-<h2 id="daily_flowpy-annual-streamflow-from-daily-values"><code>daily_flow.py</code>: annual streamflow from daily values</h2>
+</div>
+</section>
+<section class="card section" data-open="false">
+<h2 class="section-title" id="daily_flowpy-annual-streamflow-from-daily-values"><code>daily_flow.py</code>: annual streamflow from daily values</h2>
+<div class="section-body" id="daily_flowpy-annual-streamflow-from-daily-values--content">
 <p><strong>Requests:</strong> one request for each gage, to <code>collections/daily/items</code>:</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th scope="col">Parameter</th>
@@ -69,7 +109,7 @@ python -m migrated.daily_flow --raw-dir captures/2026-12-28-actions/raw --out da
 <td><code>2014-10-01/2024-09-30</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Changes from the legacy script:</strong></p>
 <ul>
 <li>It sends one request for each gage, not one request for the three gages.</li>
@@ -78,7 +118,11 @@ python -m migrated.daily_flow --raw-dir captures/2026-12-28-actions/raw --out da
 <li>The status "approved" comes from <code>approval_status</code>, and not from the qualifier code <code>A</code>.</li>
 </ul>
 <p><strong>Result:</strong> the output is identical to the legacy output, in all 30 rows.</p>
-<h2 id="continuouspy-daily-peaks-from-15-minute-readings"><code>continuous.py</code>: daily peaks from 15-minute readings</h2>
+</div>
+</section>
+<section class="card section" data-open="false">
+<h2 class="section-title" id="continuouspy-daily-peaks-from-15-minute-readings"><code>continuous.py</code>: daily peaks from 15-minute readings</h2>
+<div class="section-body" id="continuouspy-daily-peaks-from-15-minute-readings--content">
 <p><strong>Requests:</strong> one request for each gage and parameter (discharge <code>00060</code> and gage height <code>00065</code>), to <code>collections/continuous/items</code>. The <code>time</code> parameter is the requested window in UTC: <code>2024-04-01T04:00:00Z/2024-05-01T03:59:00Z</code>.</p>
 <p><strong>Changes from the legacy script:</strong></p>
 <ul>
@@ -86,10 +130,14 @@ python -m migrated.daily_flow --raw-dir captures/2026-12-28-actions/raw --out da
 <li><strong>The script uses exactly the requested window</strong>, April 1 00:00 to April 30 23:59 Eastern time. WaterServices sent that window one hour early. So the legacy output has a March 31 row, and only 92 readings on April 30. The migrated output has no March 31 row, and 96 readings on April 30. The highest reading and the lowest reading of each day are the same in the two outputs.</li>
 <li><strong>Series identifiers.</strong> WaterServices used a numeric method ID as the name of each series. The new API uses a <code>time_series_id</code>. So the migrated output has a <code>time_series_id</code> column in place of the method ID.</li>
 </ul>
-<h2 id="site_infopy-gage-descriptions"><code>site_info.py</code>: gage descriptions</h2>
+</div>
+</section>
+<section class="card section" data-open="false">
+<h2 class="section-title" id="site_infopy-gage-descriptions"><code>site_info.py</code>: gage descriptions</h2>
+<div class="section-body" id="site_infopy-gage-descriptions--content">
 <p><strong>Requests:</strong> one request for each gage, to <code>collections/monitoring-locations/items/USGS-&lt;gage&gt;</code>.</p>
 <p><strong>Changes from the legacy script:</strong> each field has a new name. The script gives each field its WaterServices name again. So the reports that use the output can read it with no changes:</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th scope="col">Output column</th>
@@ -144,18 +192,31 @@ python -m migrated.daily_flow --raw-dir captures/2026-12-28-actions/raw --out da
 <td></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Result:</strong> the values agree. The differences are the extra decimal places in the coordinates, the empty coordinate datum, and the space before the old altitude. The <a href="comparison.html">comparison report</a> explains each difference.</p>
-<h2 id="decisions">Decisions</h2>
+</div>
+</section>
+<section class="card section" data-open="false">
+<h2 class="section-title" id="decisions">Decisions</h2>
+<div class="section-body" id="decisions--content">
 <ul>
 <li><strong>No new dependencies.</strong> The scripts use <code>requests</code> and pandas directly, so you can see each request in the code. The USGS <code>dataretrieval</code> package uses the same APIs, and you can also use it.</li>
 <li><strong>The same output files.</strong> The users of the files must change only where they get the files.</li>
 <li><strong>Correct the old problem, and do not copy it.</strong> The migrated script for 15-minute readings asks for the window that the legacy script intended. It also uses exactly that window. The comparison explains the one-hour difference, and the migrated script does not copy it.</li>
 </ul>
+</div>
+</section>
+</div>
+</div>
 </main>
-<footer>
+<footer class="site-footer">
+<div class="footer-top"><div class="container"><a href="#main">Return to top</a></div></div>
+<div class="container footer-body">
+<p class="footer-name">Quantitative Data Technologies, LLC</p>
 <p>Built by Quantitative Data Technologies (QDT) with public USGS data. Not affiliated with or endorsed by the U.S. Geological Survey.</p>
-<p>The source of this page is <a href="https://github.com/quantdt/usgs-waterservice/blob/master/docs/migrated-scripts.md"><code>docs/migrated-scripts.md</code></a>. The code is in <a href="https://github.com/quantdt/usgs-waterservice">quantdt/usgs-waterservice</a>, with the Apache License 2.0.</p>
+<p>The source of this page is <a href="https://github.com/quantdt/usgs-waterservice/blob/master/docs/migrated-scripts.md"><code>docs/migrated-scripts.md</code></a>. The code is in <a href="https://github.com/quantdt/usgs-waterservice">quantdt/usgs-waterservice</a>, with the Apache License 2.0. The font is Public Sans, with the SIL Open Font License 1.1.</p>
+</div>
 </footer>
+<script src="site.js"></script>
 </body>
 </html>

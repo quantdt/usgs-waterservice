@@ -3,37 +3,73 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <title>Comparison report | USGS WaterServices migration, with proof</title>
+<meta name="description" content="The program compare/compare.py makes this page from capture 2026-12-28-actions. GitHub Actions made this capture at 2026-12-28T04:07:06Z. Do not change this page. To make it again, run python -m...">
+<link rel="preload" href="fonts/PublicSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/PublicSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
-<header>
-<p class="site"><a href="index.html">USGS WaterServices migration, with proof</a></p>
-<nav aria-label="Documentation">
-<ul>
-<li><a href="index.html">Overview</a></li>
-<li><a href="how-it-works.html">How it works</a></li>
-<li><a href="evidence.html">The saved evidence</a></li>
-<li><a href="legacy-scripts.html">Legacy scripts</a></li>
-<li><a href="migrated-scripts.html">Migrated scripts</a></li>
-<li><a href="comparison.html" aria-current="page">Comparison report</a></li>
-<li><a href="check.html">Scheduled check</a></li>
-<li><a href="findings.html">Results</a></li>
-<li><a href="migration-guide.html">Migration guide</a></li>
-<li><a href="security.html">Keys and data</a></li>
-<li><a href="running.html">How to run it</a></li>
-<li><a href="deploy.html">How to deploy it</a></li>
-</ul>
-</nav>
+<section class="site-notice" aria-label="About this site">
+<div class="container"><p>Quantitative Data Technologies (QDT) made this demonstration with public data. This site is not a website of the United States government.</p></div>
+</section>
+<header class="site-header">
+<div class="container header-row">
+<p class="site-name"><a href="index.html">USGS WaterServices migration</a></p>
+<p class="header-link"><a href="https://github.com/quantdt/usgs-waterservice">Source code on GitHub</a></p>
+</div>
 </header>
 <main id="main">
+<div class="hero">
+<div class="container">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Overview</a></li><li><span aria-current="page">Comparison report</span></li></ol></nav>
 <h1 id="comparison-report">Comparison report</h1>
-<p>The program <a href="https://github.com/quantdt/usgs-waterservice/blob/master/compare/compare.py"><code>compare/compare.py</code></a> makes this page from capture <code>2026-12-28-actions</code>. <a href="https://github.com/quantdt/usgs-waterservice/actions/runs/52221686880">GitHub Actions</a> made this capture at 2026-12-28T04:07:06Z. Do not change this page. To make it again, run <code>python -m compare.compare --markdown docs/comparison.md</code>.</p>
+<p class="lead">The program <a href="https://github.com/quantdt/usgs-waterservice/blob/master/compare/compare.py"><code>compare/compare.py</code></a> makes this page from capture <code>2026-12-28-actions</code>. <a href="https://github.com/quantdt/usgs-waterservice/actions/runs/52221686880">GitHub Actions</a> made this capture at 2026-12-28T04:07:06Z. Do not change this page. To make it again, run <code>python -m compare.compare --markdown docs/comparison.md</code>.</p>
+</div>
+</div>
+<div class="container page-body layout">
+<nav class="sidenav" aria-label="Pages">
+<details class="sidenav-box" open>
+<summary>Pages in this site</summary>
+<p class="sidenav-group" id="pages-1">Overview</p>
+<ul aria-labelledby="pages-1">
+<li><a href="index.html">Overview</a></li>
+<li><a href="findings.html">Results</a></li>
+</ul>
+<p class="sidenav-group" id="pages-2">The proof</p>
+<ul aria-labelledby="pages-2">
+<li><a href="how-it-works.html">How it works</a></li>
+<li><a href="evidence.html">The saved evidence</a></li>
+<li><a href="comparison.html" aria-current="page">Comparison report</a></li>
+<li><a href="check.html">Scheduled check</a></li>
+</ul>
+<p class="sidenav-group" id="pages-3">The scripts</p>
+<ul aria-labelledby="pages-3">
+<li><a href="legacy-scripts.html">Legacy scripts</a></li>
+<li><a href="migrated-scripts.html">Migrated scripts</a></li>
+</ul>
+<p class="sidenav-group" id="pages-4">Use the project</p>
+<ul aria-labelledby="pages-4">
+<li><a href="migration-guide.html">Migration guide</a></li>
+<li><a href="running.html">How to run it</a></li>
+<li><a href="deploy.html">How to deploy it</a></li>
+<li><a href="security.html">Keys and data</a></li>
+</ul>
+</details>
+</nav>
+<div class="content">
+<div class="card intro">
 <p><strong>There is an explanation for each of the 24 differences between the legacy outputs and the migrated outputs.</strong></p>
-<h2 id="values">Values</h2>
+</div>
+<div class="toolbar"><button type="button" class="link-button js-toggle-all" hidden>Open all sections</button></div>
+<section class="card section" data-open="true">
+<h2 class="section-title" id="values">Values</h2>
+<div class="section-body" id="values--content">
 <p>This table compares each value that WaterServices sent with the value in the Water Data API response. QDT saved the two responses on the same day.</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th scope="col">Data</th>
@@ -59,13 +95,13 @@
 <td>0</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <ul>
 <li>Daily values that only WaterServices has: 0. Daily values that only the new API has: 0.</li>
 <li>The request for 15-minute readings was for April 1, 2024 00:00 to April 30 23:59 EDT (2024-04-01T04:00Z to 2024-05-01T03:59Z). WaterServices sent readings from 2024-03-31T23:00:00.000-04:00 to 2024-04-30T22:45:00.000-04:00. 24 of its readings are outside the requested window. 24 readings in the window are not in its response.</li>
 </ul>
 <h3 id="data-quality-flags-daily-values">Data-quality flags (daily values)</h3>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th scope="col">Flag</th>
@@ -90,7 +126,7 @@
 <td>2</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The new API flags these days. WaterServices showed them only as approved:</p>
 <ul>
 <li>01631000 on 2017-01-11: <code>ICE</code></li>
@@ -98,9 +134,13 @@
 </ul>
 <h3 id="gaps-in-the-15-minute-data">Gaps in the 15-minute data</h3>
 <p>In the requested window, the new API does not have 16 of the expected 15-minute readings in the 6 series. WaterServices also does not have these readings. So these are gaps in the data, and not differences between the two systems.</p>
-<h2 id="script-outputs">Script outputs</h2>
+</div>
+</section>
+<section class="card section" data-open="false">
+<h2 class="section-title" id="script-outputs">Script outputs</h2>
+<div class="section-body" id="script-outputs--content">
 <p>This table compares the saved output of each legacy script with the output of the migrated script. The migrated script used the saved Water Data API responses.</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th scope="col">Script</th>
@@ -137,12 +177,16 @@
 <td>0</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <ul>
 <li>The comparison does not compare the series identifiers. WaterServices gives a numeric <code>method_id</code>, and the new API gives a <code>time_series_id</code>.</li>
 </ul>
-<h2 id="all-differences">All differences</h2>
-<table>
+</div>
+</section>
+<section class="card section" data-open="false">
+<h2 class="section-title" id="all-differences">All differences</h2>
+<div class="section-body" id="all-differences--content">
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th scope="col">Output</th>
@@ -347,8 +391,12 @@
 <td><code>whitespace</code></td>
 </tr>
 </tbody>
-</table>
-<h2 id="explanations">Explanations</h2>
+</table></div>
+</div>
+</section>
+<section class="card section" data-open="false">
+<h2 class="section-title" id="explanations">Explanations</h2>
+<div class="section-body" id="explanations--content">
 <ul>
 <li><code>coordinate_precision</code>: The new API gives more decimal places. If you round the new value to the decimal places that WaterServices gave, the two values are equal.</li>
 <li><code>datum_not_provided</code>: The new API does not give a datum for its coordinates. So the migrated output does not give a value for <code>dec_coord_datum_cd</code>. It does not guess a value.</li>
@@ -356,14 +404,27 @@
 <li><code>window_end_early</code>: WaterServices stopped at 22:45 EDT on April 30. That is one hour before the end of the request, 23:59. So the legacy output does not have a maximum of 4 readings from that day. The migrated output has them.</li>
 <li><code>window_start_early</code>: WaterServices sent readings from 23:00 EDT on March 31. That is one hour before the start of the request, April 1 at 00:00. So the legacy output has a row for March 31. The migrated output uses the requested window, so it correctly has no row for that day.</li>
 </ul>
-<h2 id="how-to-make-this-page-again">How to make this page again</h2>
+</div>
+</section>
+<section class="card section" data-open="false">
+<h2 class="section-title" id="how-to-make-this-page-again">How to make this page again</h2>
+<div class="section-body" id="how-to-make-this-page-again--content">
 <pre><code>python -m compare.compare --markdown docs/comparison.md
 </code></pre>
 <p>The program does not need a network connection. The tests fail if a difference does not have an explanation. They also fail if this page is not current.</p>
+</div>
+</section>
+</div>
+</div>
 </main>
-<footer>
+<footer class="site-footer">
+<div class="footer-top"><div class="container"><a href="#main">Return to top</a></div></div>
+<div class="container footer-body">
+<p class="footer-name">Quantitative Data Technologies, LLC</p>
 <p>Built by Quantitative Data Technologies (QDT) with public USGS data. Not affiliated with or endorsed by the U.S. Geological Survey.</p>
-<p>The source of this page is <a href="https://github.com/quantdt/usgs-waterservice/blob/master/docs/comparison.md"><code>docs/comparison.md</code></a>. The code is in <a href="https://github.com/quantdt/usgs-waterservice">quantdt/usgs-waterservice</a>, with the Apache License 2.0.</p>
+<p>The source of this page is <a href="https://github.com/quantdt/usgs-waterservice/blob/master/docs/comparison.md"><code>docs/comparison.md</code></a>. The code is in <a href="https://github.com/quantdt/usgs-waterservice">quantdt/usgs-waterservice</a>, with the Apache License 2.0. The font is Public Sans, with the SIL Open Font License 1.1.</p>
+</div>
 </footer>
+<script src="site.js"></script>
 </body>
 </html>

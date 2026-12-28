@@ -64,6 +64,9 @@ usgs-waterservice/
 │   └── schema/             copy of the GSA DCAT-US 3.0 JSON Schema
 ├── tests/                  offline checks: captures, comparison, docs, metadata
 ├── docs/                   this documentation (Markdown, and HTML built from it)
+│   ├── build.py            makes the HTML pages and their layout
+│   ├── style.css, site.js  the styles, and the sections that open and close
+│   └── fonts/              Public Sans, from USWDS
 ├── .github/workflows/      tests, secret scan, SBOM, docs style, Docker image, site, capture, check
 ├── Dockerfile              runs the project the same way on each computer
 ├── STYLE.md                the STE writing rules

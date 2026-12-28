@@ -3,35 +3,67 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <title>Legacy scripts | USGS WaterServices migration, with proof</title>
+<meta name="description" content="The three scripts in legacy/ are examples of the code that agencies, consultants and researchers wrote for WaterServices. Each script makes a request from some query parameters, reads the...">
+<link rel="preload" href="fonts/PublicSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/PublicSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
-<header>
-<p class="site"><a href="index.html">USGS WaterServices migration, with proof</a></p>
-<nav aria-label="Documentation">
-<ul>
-<li><a href="index.html">Overview</a></li>
-<li><a href="how-it-works.html">How it works</a></li>
-<li><a href="evidence.html">The saved evidence</a></li>
-<li><a href="legacy-scripts.html" aria-current="page">Legacy scripts</a></li>
-<li><a href="migrated-scripts.html">Migrated scripts</a></li>
-<li><a href="comparison.html">Comparison report</a></li>
-<li><a href="check.html">Scheduled check</a></li>
-<li><a href="findings.html">Results</a></li>
-<li><a href="migration-guide.html">Migration guide</a></li>
-<li><a href="security.html">Keys and data</a></li>
-<li><a href="running.html">How to run it</a></li>
-<li><a href="deploy.html">How to deploy it</a></li>
-</ul>
-</nav>
+<section class="site-notice" aria-label="About this site">
+<div class="container"><p>Quantitative Data Technologies (QDT) made this demonstration with public data. This site is not a website of the United States government.</p></div>
+</section>
+<header class="site-header">
+<div class="container header-row">
+<p class="site-name"><a href="index.html">USGS WaterServices migration</a></p>
+<p class="header-link"><a href="https://github.com/quantdt/usgs-waterservice">Source code on GitHub</a></p>
+</div>
 </header>
 <main id="main">
+<div class="hero">
+<div class="container">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Overview</a></li><li><span aria-current="page">Legacy scripts</span></li></ol></nav>
 <h1 id="legacy-scripts">Legacy scripts</h1>
-<p>The three scripts in <a href="https://github.com/quantdt/usgs-waterservice/tree/master/legacy"><code>legacy/</code></a> are examples of the code that agencies, consultants and researchers wrote for WaterServices. Each script makes a request from some query parameters, reads the response, and writes a summary to a CSV file. <strong>QDT wrote these scripts for this project. They are not USGS code.</strong></p>
+<p class="lead">The three scripts in <a href="https://github.com/quantdt/usgs-waterservice/tree/master/legacy"><code>legacy/</code></a> are examples of the code that agencies, consultants and researchers wrote for WaterServices. Each script makes a request from some query parameters, reads the response, and writes a summary to a CSV file. <strong>QDT wrote these scripts for this project. They are not USGS code.</strong></p>
+</div>
+</div>
+<div class="container page-body layout">
+<nav class="sidenav" aria-label="Pages">
+<details class="sidenav-box" open>
+<summary>Pages in this site</summary>
+<p class="sidenav-group" id="pages-1">Overview</p>
+<ul aria-labelledby="pages-1">
+<li><a href="index.html">Overview</a></li>
+<li><a href="findings.html">Results</a></li>
+</ul>
+<p class="sidenav-group" id="pages-2">The proof</p>
+<ul aria-labelledby="pages-2">
+<li><a href="how-it-works.html">How it works</a></li>
+<li><a href="evidence.html">The saved evidence</a></li>
+<li><a href="comparison.html">Comparison report</a></li>
+<li><a href="check.html">Scheduled check</a></li>
+</ul>
+<p class="sidenav-group" id="pages-3">The scripts</p>
+<ul aria-labelledby="pages-3">
+<li><a href="legacy-scripts.html" aria-current="page">Legacy scripts</a></li>
+<li><a href="migrated-scripts.html">Migrated scripts</a></li>
+</ul>
+<p class="sidenav-group" id="pages-4">Use the project</p>
+<ul aria-labelledby="pages-4">
+<li><a href="migration-guide.html">Migration guide</a></li>
+<li><a href="running.html">How to run it</a></li>
+<li><a href="deploy.html">How to deploy it</a></li>
+<li><a href="security.html">Keys and data</a></li>
+</ul>
+</details>
+</nav>
+<div class="content">
+<div class="card intro">
 <p>QDT made one change to each script for the showcase. With <code>--raw-in FILE</code>, the script reads a saved response and does not send a request to the service. So the script continues to run after February 22, 2027. Each script has the same steps, and the capture tool and the tests use these steps directly:</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th scope="col">Step</th>
@@ -56,11 +88,15 @@
 <td>Makes the output table of the script</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The three scripts ask for the same three gages: 01631000, 02037500 and 01668000. <a href="migrated-scripts.html">Migrated scripts</a> describes the scripts that replace them.</p>
-<h2 id="daily_flowpy-annual-streamflow-from-daily-values-dv"><code>daily_flow.py</code>: annual streamflow from daily values (<code>/dv</code>)</h2>
+</div>
+<div class="toolbar"><button type="button" class="link-button js-toggle-all" hidden>Open all sections</button></div>
+<section class="card section" data-open="false">
+<h2 class="section-title" id="daily_flowpy-annual-streamflow-from-daily-values-dv"><code>daily_flow.py</code>: annual streamflow from daily values (<code>/dv</code>)</h2>
+<div class="section-body" id="daily_flowpy-annual-streamflow-from-daily-values-dv--content">
 <p><strong>Request:</strong> <code>https://waterservices.usgs.gov/nwis/dv/</code> with these parameters:</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th scope="col">Parameter</th>
@@ -100,10 +136,10 @@
 <td>Active gages and inactive gages</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>How the script reads the response:</strong> for each time series, the gage number comes from <code>sourceInfo.siteCode</code>. The date comes from the first 10 characters of the <code>dateTime</code> of each value, and the script changes the value to a number. The <code>noDataValue</code> of the series (−999999) becomes an empty value. The script keeps the qualifier codes (<code>A</code> for approved, <code>e</code> for estimated).</p>
 <p><strong>Output</strong> (<code>daily_flow_summary.csv</code>), one row for each gage and water year:</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th scope="col">Column</th>
@@ -140,10 +176,14 @@
 <td>The percentage of days with the qualifier <code>A</code></td>
 </tr>
 </tbody>
-</table>
-<h2 id="continuouspy-daily-peaks-from-15-minute-readings-iv"><code>continuous.py</code>: daily peaks from 15-minute readings (<code>/iv</code>)</h2>
+</table></div>
+</div>
+</section>
+<section class="card section" data-open="false">
+<h2 class="section-title" id="continuouspy-daily-peaks-from-15-minute-readings-iv"><code>continuous.py</code>: daily peaks from 15-minute readings (<code>/iv</code>)</h2>
+<div class="section-body" id="continuouspy-daily-peaks-from-15-minute-readings-iv--content">
 <p><strong>Request:</strong> <code>https://waterservices.usgs.gov/nwis/iv/</code> with these parameters:</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th scope="col">Parameter</th>
@@ -183,10 +223,10 @@
 <td>Active gages and inactive gages</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>How the script reads the response:</strong> it makes one row for each reading. The row keeps the gage, the parameter, the method ID, the value and the qualifiers. It also keeps the <code>dateTime</code> exactly as the response gives it: local time with a UTC offset, for example <code>2024-04-01T00:00:00.000-04:00</code>.</p>
 <p><strong>Output</strong> (<code>continuous_daily_summary.csv</code>), one row for each gage, parameter, method and day:</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th scope="col">Column</th>
@@ -211,13 +251,17 @@
 <td>The highest reading and the lowest reading on that day</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Known behavior:</strong> WaterServices sent readings from March 31 23:00 to April 30 22:45 EDT. That is one hour earlier than the request. So the output has a March 31 row with 4 readings, and an April 30 row with 92 readings. The project keeps this output as it is, because the legacy script made it. Refer to <a href="findings.html">Results</a>.</p>
-<h2 id="site_infopy-gage-descriptions-site"><code>site_info.py</code>: gage descriptions (<code>/site</code>)</h2>
+</div>
+</section>
+<section class="card section" data-open="false">
+<h2 class="section-title" id="site_infopy-gage-descriptions-site"><code>site_info.py</code>: gage descriptions (<code>/site</code>)</h2>
+<div class="section-body" id="site_infopy-gage-descriptions-site--content">
 <p><strong>Request:</strong> <code>https://waterservices.usgs.gov/nwis/site/</code> with <code>format=rdb</code>, <code>sites=01631000,02037500,01668000</code>, <code>siteOutput=expanded</code> and <code>siteStatus=all</code>.</p>
 <p><strong>How the script reads the response:</strong> RDB is tab-separated text. A line that starts with <code>#</code> is a comment. The first line after the comments has the column names. The next line gives the width and type of each column, and the script does not use it. The script keeps all values as text, exactly as the response gives them.</p>
 <p><strong>Output</strong> (<code>site_info.csv</code>), one row for each gage, with the WaterServices field names:</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th scope="col">Column</th>
@@ -272,18 +316,31 @@
 <td><code>NAVD88</code></td>
 </tr>
 </tbody>
-</table>
-<h2 id="how-to-run-a-legacy-script">How to run a legacy script</h2>
+</table></div>
+</div>
+</section>
+<section class="card section" data-open="false">
+<h2 class="section-title" id="how-to-run-a-legacy-script">How to run a legacy script</h2>
+<div class="section-body" id="how-to-run-a-legacy-script--content">
 <p>While WaterServices operates, run this command:</p>
 <pre><code>python -m legacy.daily_flow --out daily_flow_summary.csv
 </code></pre>
 <p>At any time, you can run the script from a saved response:</p>
 <pre><code>python -m legacy.daily_flow --raw-in captures/2026-12-28-local/raw/legacy_dv.json --out daily_flow_summary.csv
 </code></pre>
+</div>
+</section>
+</div>
+</div>
 </main>
-<footer>
+<footer class="site-footer">
+<div class="footer-top"><div class="container"><a href="#main">Return to top</a></div></div>
+<div class="container footer-body">
+<p class="footer-name">Quantitative Data Technologies, LLC</p>
 <p>Built by Quantitative Data Technologies (QDT) with public USGS data. Not affiliated with or endorsed by the U.S. Geological Survey.</p>
-<p>The source of this page is <a href="https://github.com/quantdt/usgs-waterservice/blob/master/docs/legacy-scripts.md"><code>docs/legacy-scripts.md</code></a>. The code is in <a href="https://github.com/quantdt/usgs-waterservice">quantdt/usgs-waterservice</a>, with the Apache License 2.0.</p>
+<p>The source of this page is <a href="https://github.com/quantdt/usgs-waterservice/blob/master/docs/legacy-scripts.md"><code>docs/legacy-scripts.md</code></a>. The code is in <a href="https://github.com/quantdt/usgs-waterservice">quantdt/usgs-waterservice</a>, with the Apache License 2.0. The font is Public Sans, with the SIL Open Font License 1.1.</p>
+</div>
 </footer>
+<script src="site.js"></script>
 </body>
 </html>

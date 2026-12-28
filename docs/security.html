@@ -3,34 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <title>How to keep keys and data safe | USGS WaterServices migration, with proof</title>
+<meta name="description" content="This repository is public. So each person can read its code, history, workflow logs and workflow artifacts. The repository uses one secret, a USGS Water Data API key. This key must never be in...">
+<link rel="preload" href="fonts/PublicSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/PublicSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
-<header>
-<p class="site"><a href="index.html">USGS WaterServices migration, with proof</a></p>
-<nav aria-label="Documentation">
-<ul>
-<li><a href="index.html">Overview</a></li>
-<li><a href="how-it-works.html">How it works</a></li>
-<li><a href="evidence.html">The saved evidence</a></li>
-<li><a href="legacy-scripts.html">Legacy scripts</a></li>
-<li><a href="migrated-scripts.html">Migrated scripts</a></li>
-<li><a href="comparison.html">Comparison report</a></li>
-<li><a href="check.html">Scheduled check</a></li>
-<li><a href="findings.html">Results</a></li>
-<li><a href="migration-guide.html">Migration guide</a></li>
-<li><a href="security.html" aria-current="page">Keys and data</a></li>
-<li><a href="running.html">How to run it</a></li>
-<li><a href="deploy.html">How to deploy it</a></li>
-</ul>
-</nav>
+<section class="site-notice" aria-label="About this site">
+<div class="container"><p>Quantitative Data Technologies (QDT) made this demonstration with public data. This site is not a website of the United States government.</p></div>
+</section>
+<header class="site-header">
+<div class="container header-row">
+<p class="site-name"><a href="index.html">USGS WaterServices migration</a></p>
+<p class="header-link"><a href="https://github.com/quantdt/usgs-waterservice">Source code on GitHub</a></p>
+</div>
 </header>
 <main id="main">
+<div class="hero">
+<div class="container">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Overview</a></li><li><span aria-current="page">Keys and data</span></li></ol></nav>
 <h1 id="how-to-keep-keys-and-data-safe">How to keep keys and data safe</h1>
-<p>This repository is public. So each person can read its code, history, workflow logs and workflow artifacts. The repository uses one secret, a USGS Water Data API key. This key must never be in these items.</p>
-<h2 id="the-api-key">The API key</h2>
+<p class="lead">This repository is public. So each person can read its code, history, workflow logs and workflow artifacts. The repository uses one secret, a USGS Water Data API key. This key must never be in these items.</p>
+</div>
+</div>
+<div class="container page-body layout">
+<nav class="sidenav" aria-label="Pages">
+<details class="sidenav-box" open>
+<summary>Pages in this site</summary>
+<p class="sidenav-group" id="pages-1">Overview</p>
+<ul aria-labelledby="pages-1">
+<li><a href="index.html">Overview</a></li>
+<li><a href="findings.html">Results</a></li>
+</ul>
+<p class="sidenav-group" id="pages-2">The proof</p>
+<ul aria-labelledby="pages-2">
+<li><a href="how-it-works.html">How it works</a></li>
+<li><a href="evidence.html">The saved evidence</a></li>
+<li><a href="comparison.html">Comparison report</a></li>
+<li><a href="check.html">Scheduled check</a></li>
+</ul>
+<p class="sidenav-group" id="pages-3">The scripts</p>
+<ul aria-labelledby="pages-3">
+<li><a href="legacy-scripts.html">Legacy scripts</a></li>
+<li><a href="migrated-scripts.html">Migrated scripts</a></li>
+</ul>
+<p class="sidenav-group" id="pages-4">Use the project</p>
+<ul aria-labelledby="pages-4">
+<li><a href="migration-guide.html">Migration guide</a></li>
+<li><a href="running.html">How to run it</a></li>
+<li><a href="deploy.html">How to deploy it</a></li>
+<li><a href="security.html" aria-current="page">Keys and data</a></li>
+</ul>
+</details>
+</nav>
+<div class="content">
+<div class="toolbar"><button type="button" class="link-button js-toggle-all" hidden>Open all sections</button></div>
+<section class="card section" data-open="true">
+<h2 class="section-title" id="the-api-key">The API key</h2>
+<div class="section-body" id="the-api-key--content">
 <ul>
 <li><strong>Its purpose:</strong> the key gives a higher limit for the number of requests to the Water Data APIs each hour. The APIs also operate without a key, and WaterServices never needs a key.</li>
 <li><strong>Its location:</strong> the environment secret <code>USGS_API_KEY</code>, in the <code>data</code> environment of this repository on GitHub. The key is not in other locations. On the computer of a developer, you can put the key in a <code>.env</code> file. Git does not keep this file. <code>.env.example</code> gives the name of the key without a value.</li>
@@ -39,15 +73,23 @@
 <li><strong>An extra protection:</strong> the capture tool has a function, <code>redact()</code>. Before the tool shows or saves a URL, this function replaces the value of an <code>api_key</code>, <code>apikey</code> or <code>key</code> URL parameter with <code>REDACTED</code>. This protects the key if a person puts it in a URL by mistake.</li>
 <li><strong>In a Docker image:</strong> the file <code>.dockerignore</code> keeps <code>.env</code> out of the image. To give the key to a container, use <code>docker run -e USGS_API_KEY</code> without a value. The <strong>Docker image</strong> workflow makes sure that the image does not contain <code>.env</code>.</li>
 </ul>
-<h2 id="who-can-use-the-key">Who can use the key</h2>
+</div>
+</section>
+<section class="card section" data-open="false">
+<h2 class="section-title" id="who-can-use-the-key">Who can use the key</h2>
+<div class="section-body" id="who-can-use-the-key--content">
 <ul>
 <li>Only workflows that run from the <code>master</code> branch can use the <code>data</code> environment.</li>
 <li>Only the Capture job and the Scheduled check job use <code>USGS_API_KEY</code>. The site, tests, SBOM and secret scan jobs get no keys.</li>
 <li>A workflow that a pull request starts never gets secrets.</li>
 <li>Each third-party action has a full commit ID. So if a person changes a version of an action, that version cannot run with the key.</li>
 </ul>
-<h2 id="checks-on-each-change">Checks on each change</h2>
-<table>
+</div>
+</section>
+<section class="card section" data-open="false">
+<h2 class="section-title" id="checks-on-each-change">Checks on each change</h2>
+<div class="section-body" id="checks-on-each-change--content">
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th scope="col">Check</th>
@@ -77,20 +119,37 @@
 <td>A saved URL that contains a key</td>
 </tr>
 </tbody>
-</table>
-<h2 id="if-a-person-sees-the-key">If a person sees the key</h2>
+</table></div>
+</div>
+</section>
+<section class="card section" data-open="false">
+<h2 class="section-title" id="if-a-person-sees-the-key">If a person sees the key</h2>
+<div class="section-body" id="if-a-person-sees-the-key--content">
 <ol>
 <li>Ask for a new key at <a href="https://api.waterdata.usgs.gov/signup/">api.waterdata.usgs.gov/signup</a>. Then think of the old key as public.</li>
 <li>Replace <code>USGS_API_KEY</code> in the <code>data</code> environment.</li>
 <li>Find the cause and correct it before the next capture or the next check.</li>
 </ol>
 <p>If you write the git history again, GitHub still keeps the old commits and the cache. So a new history does not remove a key that a person pushed. A new key makes the old key safe.</p>
-<h2 id="the-data">The data</h2>
+</div>
+</section>
+<section class="card section" data-open="false">
+<h2 class="section-title" id="the-data">The data</h2>
+<div class="section-body" id="the-data--content">
 <p>All the data in this repository is public USGS data, and it is in the public domain. The project does not ask for, keep or show personal data.</p>
+</div>
+</section>
+</div>
+</div>
 </main>
-<footer>
+<footer class="site-footer">
+<div class="footer-top"><div class="container"><a href="#main">Return to top</a></div></div>
+<div class="container footer-body">
+<p class="footer-name">Quantitative Data Technologies, LLC</p>
 <p>Built by Quantitative Data Technologies (QDT) with public USGS data. Not affiliated with or endorsed by the U.S. Geological Survey.</p>
-<p>The source of this page is <a href="https://github.com/quantdt/usgs-waterservice/blob/master/docs/security.md"><code>docs/security.md</code></a>. The code is in <a href="https://github.com/quantdt/usgs-waterservice">quantdt/usgs-waterservice</a>, with the Apache License 2.0.</p>
+<p>The source of this page is <a href="https://github.com/quantdt/usgs-waterservice/blob/master/docs/security.md"><code>docs/security.md</code></a>. The code is in <a href="https://github.com/quantdt/usgs-waterservice">quantdt/usgs-waterservice</a>, with the Apache License 2.0. The font is Public Sans, with the SIL Open Font License 1.1.</p>
+</div>
 </footer>
+<script src="site.js"></script>
 </body>
 </html>

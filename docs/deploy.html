@@ -3,35 +3,69 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <title>How to deploy it | USGS WaterServices migration, with proof</title>
+<meta name="description" content="This demo does not need a server. GitHub Pages serves the documentation site, and GitHub Actions runs the capture, the tests and the weekly check. This page tells how the live deployment operates,...">
+<link rel="preload" href="fonts/PublicSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/PublicSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
-<header>
-<p class="site"><a href="index.html">USGS WaterServices migration, with proof</a></p>
-<nav aria-label="Documentation">
-<ul>
-<li><a href="index.html">Overview</a></li>
-<li><a href="how-it-works.html">How it works</a></li>
-<li><a href="evidence.html">The saved evidence</a></li>
-<li><a href="legacy-scripts.html">Legacy scripts</a></li>
-<li><a href="migrated-scripts.html">Migrated scripts</a></li>
-<li><a href="comparison.html">Comparison report</a></li>
-<li><a href="check.html">Scheduled check</a></li>
-<li><a href="findings.html">Results</a></li>
-<li><a href="migration-guide.html">Migration guide</a></li>
-<li><a href="security.html">Keys and data</a></li>
-<li><a href="running.html">How to run it</a></li>
-<li><a href="deploy.html" aria-current="page">How to deploy it</a></li>
-</ul>
-</nav>
+<section class="site-notice" aria-label="About this site">
+<div class="container"><p>Quantitative Data Technologies (QDT) made this demonstration with public data. This site is not a website of the United States government.</p></div>
+</section>
+<header class="site-header">
+<div class="container header-row">
+<p class="site-name"><a href="index.html">USGS WaterServices migration</a></p>
+<p class="header-link"><a href="https://github.com/quantdt/usgs-waterservice">Source code on GitHub</a></p>
+</div>
 </header>
 <main id="main">
+<div class="hero">
+<div class="container">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Overview</a></li><li><span aria-current="page">How to deploy it</span></li></ol></nav>
 <h1 id="how-to-deploy-it">How to deploy it</h1>
-<p>This demo does not need a server. GitHub Pages serves the documentation site, and GitHub Actions runs the capture, the tests and the weekly check. This page tells how the live deployment operates, how to deploy a copy, and how to put the site on a different web server.</p>
-<h2 id="the-live-deployment">The live deployment</h2>
-<table>
+<p class="lead">This demo does not need a server. GitHub Pages serves the documentation site, and GitHub Actions runs the capture, the tests and the weekly check. This page tells how the live deployment operates, how to deploy a copy, and how to put the site on a different web server.</p>
+</div>
+</div>
+<div class="container page-body layout">
+<nav class="sidenav" aria-label="Pages">
+<details class="sidenav-box" open>
+<summary>Pages in this site</summary>
+<p class="sidenav-group" id="pages-1">Overview</p>
+<ul aria-labelledby="pages-1">
+<li><a href="index.html">Overview</a></li>
+<li><a href="findings.html">Results</a></li>
+</ul>
+<p class="sidenav-group" id="pages-2">The proof</p>
+<ul aria-labelledby="pages-2">
+<li><a href="how-it-works.html">How it works</a></li>
+<li><a href="evidence.html">The saved evidence</a></li>
+<li><a href="comparison.html">Comparison report</a></li>
+<li><a href="check.html">Scheduled check</a></li>
+</ul>
+<p class="sidenav-group" id="pages-3">The scripts</p>
+<ul aria-labelledby="pages-3">
+<li><a href="legacy-scripts.html">Legacy scripts</a></li>
+<li><a href="migrated-scripts.html">Migrated scripts</a></li>
+</ul>
+<p class="sidenav-group" id="pages-4">Use the project</p>
+<ul aria-labelledby="pages-4">
+<li><a href="migration-guide.html">Migration guide</a></li>
+<li><a href="running.html">How to run it</a></li>
+<li><a href="deploy.html" aria-current="page">How to deploy it</a></li>
+<li><a href="security.html">Keys and data</a></li>
+</ul>
+</details>
+</nav>
+<div class="content">
+<div class="toolbar"><button type="button" class="link-button js-toggle-all" hidden>Open all sections</button></div>
+<section class="card section" data-open="true">
+<h2 class="section-title" id="the-live-deployment">The live deployment</h2>
+<div class="section-body" id="the-live-deployment--content">
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th scope="col">Item</th>
@@ -52,7 +86,7 @@
 <td><a href="https://www.quantdt.com/demos/">https://www.quantdt.com/demos/</a></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Each push to <code>master</code> starts the <strong>Site</strong> workflow. The workflow makes the HTML pages from <code>docs/</code>, and it examines their accessibility and scans them for keys. If all the checks pass, it publishes the pages to GitHub Pages. If a check fails, the workflow stops, and the live site does not change.</p>
 <p>To deploy the site without a push, do these steps:</p>
 <ol>
@@ -61,9 +95,13 @@
 <li>When the run is complete, open the documentation site and examine the changes.</li>
 </ol>
 <p>The <strong>Scheduled check</strong> workflow also publishes the site after each weekly check.</p>
-<h2 id="deploy-a-copy-in-a-different-github-account">Deploy a copy in a different GitHub account</h2>
+</div>
+</section>
+<section class="card section" data-open="false">
+<h2 class="section-title" id="deploy-a-copy-in-a-different-github-account">Deploy a copy in a different GitHub account</h2>
+<div class="section-body" id="deploy-a-copy-in-a-different-github-account--content">
 <p>An agency or a partner can deploy a copy of the demo in its own GitHub account. The copy keeps the saved captures, so the comparison and the weekly check operate after WaterServices stops.</p>
-<blockquote>
+<blockquote class="alert alert-warning">
 <p><strong>CAUTION:</strong> Do not put an API key in a file in the repository. The repository is public, and each person who can see a key can use it.</p>
 </blockquote>
 <ol>
@@ -77,7 +115,7 @@
 <li>Change the addresses and the contact in the files that the next table shows.</li>
 <li>Push the changes to <code>master</code>, and make sure that each workflow is successful.</li>
 </ol>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th scope="col">File</th>
@@ -102,9 +140,13 @@
 <td>The <code>user.name</code> and <code>user.email</code> of the commits that the workflows make</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>After you change <code>metadata/build_dcat.py</code>, run <code>python -m metadata.build_dcat</code> to make the metadata record again. After you change <code>docs/build.py</code>, run <code>python docs/build.py</code> to make the HTML pages again.</p>
-<h2 id="deploy-the-site-on-a-different-web-server">Deploy the site on a different web server</h2>
+</div>
+</section>
+<section class="card section" data-open="false">
+<h2 class="section-title" id="deploy-the-site-on-a-different-web-server">Deploy the site on a different web server</h2>
+<div class="section-body" id="deploy-the-site-on-a-different-web-server--content">
 <p>The documentation site is a set of static files. Each web server that can serve static files can serve it. To make the files, run this command:</p>
 <pre><code>python docs/build.py --out _site
 </code></pre>
@@ -113,17 +155,34 @@
 <pre><code>cf push usgs-waterservice-docs -p _site -b staticfile_buildpack
 </code></pre>
 <p>QDT did not test the deployment on cloud.gov.</p>
-<h2 id="run-the-weekly-check-on-a-different-computer">Run the weekly check on a different computer</h2>
+</div>
+</section>
+<section class="card section" data-open="false">
+<h2 class="section-title" id="run-the-weekly-check-on-a-different-computer">Run the weekly check on a different computer</h2>
+<div class="section-body" id="run-the-weekly-check-on-a-different-computer--content">
 <p>You can run the check on a computer that you control, for example with Docker and a scheduler. This command runs the check with the live APIs:</p>
 <pre><code>docker run --rm -e USGS_API_KEY usgs-waterservice python -m compare.check
 </code></pre>
 <p>The command shows the result, and it stops with an error if the check fails. It does not commit a result. To keep a record of the results, use the <strong>Scheduled check</strong> workflow on GitHub. Refer to <a href="running.html">How to run it</a> to make the image.</p>
-<h2 id="the-demo-on-the-qdt-website">The demo on the QDT website</h2>
+</div>
+</section>
+<section class="card section" data-open="false">
+<h2 class="section-title" id="the-demo-on-the-qdt-website">The demo on the QDT website</h2>
+<div class="section-body" id="the-demo-on-the-qdt-website--content">
 <p>QDT shows this demo on the <a href="https://www.quantdt.com/demos/">Demos page</a> of its website. That page gives the problem, the NAICS codes and the PSC code, and the links to the live demo and the source code. It also gives the results, the standards, the data and the technology. When the demo changes, QDT also changes that page.</p>
+</div>
+</section>
+</div>
+</div>
 </main>
-<footer>
+<footer class="site-footer">
+<div class="footer-top"><div class="container"><a href="#main">Return to top</a></div></div>
+<div class="container footer-body">
+<p class="footer-name">Quantitative Data Technologies, LLC</p>
 <p>Built by Quantitative Data Technologies (QDT) with public USGS data. Not affiliated with or endorsed by the U.S. Geological Survey.</p>
-<p>The source of this page is <a href="https://github.com/quantdt/usgs-waterservice/blob/master/docs/deploy.md"><code>docs/deploy.md</code></a>. The code is in <a href="https://github.com/quantdt/usgs-waterservice">quantdt/usgs-waterservice</a>, with the Apache License 2.0.</p>
+<p>The source of this page is <a href="https://github.com/quantdt/usgs-waterservice/blob/master/docs/deploy.md"><code>docs/deploy.md</code></a>. The code is in <a href="https://github.com/quantdt/usgs-waterservice">quantdt/usgs-waterservice</a>, with the Apache License 2.0. The font is Public Sans, with the SIL Open Font License 1.1.</p>
+</div>
 </footer>
+<script src="site.js"></script>
 </body>
 </html>

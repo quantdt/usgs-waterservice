@@ -3,34 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <title>How it works | USGS WaterServices migration, with proof</title>
+<meta name="description" content="">
+<link rel="preload" href="fonts/PublicSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/PublicSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
-<header>
-<p class="site"><a href="index.html">USGS WaterServices migration, with proof</a></p>
-<nav aria-label="Documentation">
-<ul>
-<li><a href="index.html">Overview</a></li>
-<li><a href="how-it-works.html" aria-current="page">How it works</a></li>
-<li><a href="evidence.html">The saved evidence</a></li>
-<li><a href="legacy-scripts.html">Legacy scripts</a></li>
-<li><a href="migrated-scripts.html">Migrated scripts</a></li>
-<li><a href="comparison.html">Comparison report</a></li>
-<li><a href="check.html">Scheduled check</a></li>
-<li><a href="findings.html">Results</a></li>
-<li><a href="migration-guide.html">Migration guide</a></li>
-<li><a href="security.html">Keys and data</a></li>
-<li><a href="running.html">How to run it</a></li>
-<li><a href="deploy.html">How to deploy it</a></li>
-</ul>
-</nav>
+<section class="site-notice" aria-label="About this site">
+<div class="container"><p>Quantitative Data Technologies (QDT) made this demonstration with public data. This site is not a website of the United States government.</p></div>
+</section>
+<header class="site-header">
+<div class="container header-row">
+<p class="site-name"><a href="index.html">USGS WaterServices migration</a></p>
+<p class="header-link"><a href="https://github.com/quantdt/usgs-waterservice">Source code on GitHub</a></p>
+</div>
 </header>
 <main id="main">
+<div class="hero">
+<div class="container">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Overview</a></li><li><span aria-current="page">How it works</span></li></ol></nav>
 <h1 id="how-it-works">How it works</h1>
-<h2 id="the-parts">The parts</h2>
-<table>
+</div>
+</div>
+<div class="container page-body layout">
+<nav class="sidenav" aria-label="Pages">
+<details class="sidenav-box" open>
+<summary>Pages in this site</summary>
+<p class="sidenav-group" id="pages-1">Overview</p>
+<ul aria-labelledby="pages-1">
+<li><a href="index.html">Overview</a></li>
+<li><a href="findings.html">Results</a></li>
+</ul>
+<p class="sidenav-group" id="pages-2">The proof</p>
+<ul aria-labelledby="pages-2">
+<li><a href="how-it-works.html" aria-current="page">How it works</a></li>
+<li><a href="evidence.html">The saved evidence</a></li>
+<li><a href="comparison.html">Comparison report</a></li>
+<li><a href="check.html">Scheduled check</a></li>
+</ul>
+<p class="sidenav-group" id="pages-3">The scripts</p>
+<ul aria-labelledby="pages-3">
+<li><a href="legacy-scripts.html">Legacy scripts</a></li>
+<li><a href="migrated-scripts.html">Migrated scripts</a></li>
+</ul>
+<p class="sidenav-group" id="pages-4">Use the project</p>
+<ul aria-labelledby="pages-4">
+<li><a href="migration-guide.html">Migration guide</a></li>
+<li><a href="running.html">How to run it</a></li>
+<li><a href="deploy.html">How to deploy it</a></li>
+<li><a href="security.html">Keys and data</a></li>
+</ul>
+</details>
+</nav>
+<div class="content">
+<div class="toolbar"><button type="button" class="link-button js-toggle-all" hidden>Open all sections</button></div>
+<section class="card section" data-open="true">
+<h2 class="section-title" id="the-parts">The parts</h2>
+<div class="section-body" id="the-parts--content">
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th scope="col">Part</th>
@@ -90,8 +124,12 @@
 <td>These pages, in Markdown and HTML.</td>
 </tr>
 </tbody>
-</table>
-<h2 id="how-the-data-moves">How the data moves</h2>
+</table></div>
+</div>
+</section>
+<section class="card section" data-open="false">
+<h2 class="section-title" id="how-the-data-moves">How the data moves</h2>
+<div class="section-body" id="how-the-data-moves--content">
 <ol>
 <li><strong>The capture tool saves the data while the two systems operate.</strong> On one day, it sends the three legacy requests to WaterServices. It sends the equivalent requests to the new Water Data APIs.</li>
 <li><strong>The tool writes each response body to the disk, byte for byte.</strong> In <code>manifest.json</code>, it keeps the URL, time, selected headers, size and SHA-256 checksum.</li>
@@ -100,7 +138,11 @@
 <li><strong>The migrated scripts read the data from the new system.</strong> Then the comparison puts each old value next to its new equivalent. It shows where the values agree and where they are different.</li>
 <li><strong>The scheduled check continues each week.</strong> After the shutdown, it runs the migrated scripts with the live new APIs. It compares their outputs with the saved legacy outputs.</li>
 </ol>
-<h2 id="design-rules">Design rules</h2>
+</div>
+</section>
+<section class="card section" data-open="false">
+<h2 class="section-title" id="design-rules">Design rules</h2>
+<div class="section-body" id="design-rules--content">
 <ul>
 <li><strong>Nobody changes the evidence.</strong> The tool writes a capture folder one time. A new capture goes into a new folder.</li>
 <li><strong>Keep each byte.</strong> The file <code>.gitattributes</code> tells Git not to change the line endings in <code>captures/</code>. A change to one byte makes the checksums incorrect.</li>
@@ -109,7 +151,11 @@
 <li><strong>No key on the disk.</strong> The API key goes only in a request header. No program writes it to a file. Refer to <a href="security.html">Keys and data</a>.</li>
 <li><strong>Small and polite.</strong> The capture sends three requests to the old service and twelve requests to the new service. WaterServices is already slower for all users. The capture does not add more load than it must.</li>
 </ul>
-<h2 id="repository-layout">Repository layout</h2>
+</div>
+</section>
+<section class="card section" data-open="false">
+<h2 class="section-title" id="repository-layout">Repository layout</h2>
+<div class="section-body" id="repository-layout--content">
 <pre><code>usgs-waterservice/
 ├── legacy/                 the three WaterServices scripts
 │   ├── daily_flow.py       /dv: annual streamflow summary
@@ -138,13 +184,20 @@
 │   └── schema/             copy of the GSA DCAT-US 3.0 JSON Schema
 ├── tests/                  offline checks: captures, comparison, docs, metadata
 ├── docs/                   this documentation (Markdown, and HTML built from it)
+│   ├── build.py            makes the HTML pages and their layout
+│   ├── style.css, site.js  the styles, and the sections that open and close
+│   └── fonts/              Public Sans, from USWDS
 ├── .github/workflows/      tests, secret scan, SBOM, docs style, Docker image, site, capture, check
 ├── Dockerfile              runs the project the same way on each computer
 ├── STYLE.md                the STE writing rules
 └── requirements.txt        pinned Python packages
 </code></pre>
-<h2 id="github-actions-workflows">GitHub Actions workflows</h2>
-<table>
+</div>
+</section>
+<section class="card section" data-open="false">
+<h2 class="section-title" id="github-actions-workflows">GitHub Actions workflows</h2>
+<div class="section-body" id="github-actions-workflows--content">
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th scope="col">Workflow</th>
@@ -194,12 +247,21 @@
 <td>Runs the migrated scripts again with the live APIs, and compares their outputs with the saved legacy outputs. It commits the result, and starts the Site workflow to publish it. If the check fails, the run fails.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The shared steps come from the QDT <a href="https://github.com/quantdt/showcase-template">showcase template</a>.</p>
+</div>
+</section>
+</div>
+</div>
 </main>
-<footer>
+<footer class="site-footer">
+<div class="footer-top"><div class="container"><a href="#main">Return to top</a></div></div>
+<div class="container footer-body">
+<p class="footer-name">Quantitative Data Technologies, LLC</p>
 <p>Built by Quantitative Data Technologies (QDT) with public USGS data. Not affiliated with or endorsed by the U.S. Geological Survey.</p>
-<p>The source of this page is <a href="https://github.com/quantdt/usgs-waterservice/blob/master/docs/how-it-works.md"><code>docs/how-it-works.md</code></a>. The code is in <a href="https://github.com/quantdt/usgs-waterservice">quantdt/usgs-waterservice</a>, with the Apache License 2.0.</p>
+<p>The source of this page is <a href="https://github.com/quantdt/usgs-waterservice/blob/master/docs/how-it-works.md"><code>docs/how-it-works.md</code></a>. The code is in <a href="https://github.com/quantdt/usgs-waterservice">quantdt/usgs-waterservice</a>, with the Apache License 2.0. The font is Public Sans, with the SIL Open Font License 1.1.</p>
+</div>
 </footer>
+<script src="site.js"></script>
 </body>
 </html>

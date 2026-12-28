@@ -67,7 +67,8 @@ jobs:
         run: |
           git config user.name "Quantitative Data Technologies"
           git config user.email "31096766+quantdt@users.noreply.github.com"
-          git add checks docs/check.md docs/check.html
+          # The overview page shows the result of the latest check, so it changes too.
+          git add checks docs/check.md docs/check.html docs/index.html
           git commit -m "Scheduled check $(date -u +%F): $STATUS" \
             -m "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           git pull --rebase origin master

@@ -3,40 +3,76 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <title>Migration guide | USGS WaterServices migration, with proof</title>
+<meta name="description" content="This runbook tells how to move code from USGS WaterServices to the USGS Water Data APIs. You can use it again for your own scripts. It covers the three services that this project uses: daily...">
+<link rel="preload" href="fonts/PublicSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/PublicSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
-<header>
-<p class="site"><a href="index.html">USGS WaterServices migration, with proof</a></p>
-<nav aria-label="Documentation">
-<ul>
-<li><a href="index.html">Overview</a></li>
-<li><a href="how-it-works.html">How it works</a></li>
-<li><a href="evidence.html">The saved evidence</a></li>
-<li><a href="legacy-scripts.html">Legacy scripts</a></li>
-<li><a href="migrated-scripts.html">Migrated scripts</a></li>
-<li><a href="comparison.html">Comparison report</a></li>
-<li><a href="check.html">Scheduled check</a></li>
-<li><a href="findings.html">Results</a></li>
-<li><a href="migration-guide.html" aria-current="page">Migration guide</a></li>
-<li><a href="security.html">Keys and data</a></li>
-<li><a href="running.html">How to run it</a></li>
-<li><a href="deploy.html">How to deploy it</a></li>
-</ul>
-</nav>
+<section class="site-notice" aria-label="About this site">
+<div class="container"><p>Quantitative Data Technologies (QDT) made this demonstration with public data. This site is not a website of the United States government.</p></div>
+</section>
+<header class="site-header">
+<div class="container header-row">
+<p class="site-name"><a href="index.html">USGS WaterServices migration</a></p>
+<p class="header-link"><a href="https://github.com/quantdt/usgs-waterservice">Source code on GitHub</a></p>
+</div>
 </header>
 <main id="main">
+<div class="hero">
+<div class="container">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Overview</a></li><li><span aria-current="page">Migration guide</span></li></ol></nav>
 <h1 id="migration-guide">Migration guide</h1>
-<p>This runbook tells how to move code from USGS WaterServices to the USGS Water Data APIs. You can use it again for your own scripts. It covers the three services that this project uses: daily values (<code>/dv</code>), instantaneous values (<code>/iv</code>) and site data (<code>/site</code>).</p>
+<p class="lead">This runbook tells how to move code from USGS WaterServices to the USGS Water Data APIs. You can use it again for your own scripts. It covers the three services that this project uses: daily values (<code>/dv</code>), instantaneous values (<code>/iv</code>) and site data (<code>/site</code>).</p>
+</div>
+</div>
+<div class="container page-body layout">
+<nav class="sidenav" aria-label="Pages">
+<details class="sidenav-box" open>
+<summary>Pages in this site</summary>
+<p class="sidenav-group" id="pages-1">Overview</p>
+<ul aria-labelledby="pages-1">
+<li><a href="index.html">Overview</a></li>
+<li><a href="findings.html">Results</a></li>
+</ul>
+<p class="sidenav-group" id="pages-2">The proof</p>
+<ul aria-labelledby="pages-2">
+<li><a href="how-it-works.html">How it works</a></li>
+<li><a href="evidence.html">The saved evidence</a></li>
+<li><a href="comparison.html">Comparison report</a></li>
+<li><a href="check.html">Scheduled check</a></li>
+</ul>
+<p class="sidenav-group" id="pages-3">The scripts</p>
+<ul aria-labelledby="pages-3">
+<li><a href="legacy-scripts.html">Legacy scripts</a></li>
+<li><a href="migrated-scripts.html">Migrated scripts</a></li>
+</ul>
+<p class="sidenav-group" id="pages-4">Use the project</p>
+<ul aria-labelledby="pages-4">
+<li><a href="migration-guide.html" aria-current="page">Migration guide</a></li>
+<li><a href="running.html">How to run it</a></li>
+<li><a href="deploy.html">How to deploy it</a></li>
+<li><a href="security.html">Keys and data</a></li>
+</ul>
+</details>
+</nav>
+<div class="content">
+<div class="card intro">
 <p>The mark <em>(observed)</em> shows information that the saved responses of this project contain (capture <code>2026-12-28-local</code>). The other information comes from the <a href="https://api.waterdata.usgs.gov/docs/ogcapi/migration/">USGS migration guide</a> and from the documentation of the USGS packages. The <a href="migrated-scripts.html">migrated scripts</a> are worked examples of each step, and the <a href="comparison.html">comparison report</a> shows the result.</p>
-<blockquote>
+<blockquote class="alert alert-warning">
 <p><strong>CAUTION:</strong> Save the old outputs before WaterServices stops on February 22, 2027. After that date, nobody can get them again, and you cannot prove that the migrated code gives the same results.</p>
 </blockquote>
-<h2 id="before-you-start">Before you start</h2>
+</div>
+<div class="toolbar"><button type="button" class="link-button js-toggle-all" hidden>Open all sections</button></div>
+<section class="card section" data-open="false">
+<h2 class="section-title" id="before-you-start">Before you start</h2>
+<div class="section-body" id="before-you-start--content">
 <p>USGS makes WaterServices slower in steps before it stops the service. The <a href="index.html">Overview</a> gives the full schedule. These dates are the most important:</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th scope="col">Date</th>
@@ -61,9 +97,13 @@
 <td>Shutdown</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Do steps 1 and 2 first, because they need WaterServices. You can do steps 3 to 9 after the shutdown, because they use the saved outputs.</p>
-<h2 id="step-1-find-the-code-that-uses-waterservices">Step 1: Find the code that uses WaterServices</h2>
+</div>
+</section>
+<section class="card section" data-open="false">
+<h2 class="section-title" id="step-1-find-the-code-that-uses-waterservices">Step 1: Find the code that uses WaterServices</h2>
+<div class="section-body" id="step-1-find-the-code-that-uses-waterservices--content">
 <ol>
 <li>Search your code for the WaterServices address and for the old functions of the USGS packages.</li>
 <li>Make a list of each script, the service that it uses, and the people who use its output.</li>
@@ -72,7 +112,7 @@
 <pre><code>grep -rnE &quot;waterservices\.usgs\.gov|readNWIS|dataretrieval(\.| import )nwis&quot; .
 </code></pre>
 <p><strong>If your code uses a USGS package</strong>, these are the replacements:</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th scope="col">Package</th>
@@ -102,9 +142,13 @@
 <td>The <code>waterdata</code> module: <code>get_daily</code>, <code>get_continuous</code>, <code>get_monitoring_locations</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The R functions come from the <a href="https://water.code-pages.usgs.gov/dataRetrieval/articles/Status.html">dataRetrieval status page</a>. For Python, version 1.5.0 of <code>dataretrieval</code> (December 2, 2026) removed the <code>nwis</code> module. If your code imports <code>nwis</code> from that version, the import fails with a message that gives the replacement. Older versions of the package still use WaterServices, so they stop operation on February 22, 2027.</p>
-<h2 id="step-2-save-the-old-outputs">Step 2: Save the old outputs</h2>
+</div>
+</section>
+<section class="card section" data-open="false">
+<h2 class="section-title" id="step-2-save-the-old-outputs">Step 2: Save the old outputs</h2>
+<div class="section-body" id="step-2-save-the-old-outputs--content">
 <ol>
 <li>Select a past period that has only approved data. USGS does not change approved data.</li>
 <li>Run each old script, and save its raw responses and its results.</li>
@@ -113,16 +157,24 @@
 <li>Commit the files to a repository. Then the commit history shows when you saved them.</li>
 </ol>
 <p><a href="evidence.html">The saved evidence</a> tells how this project does these steps. The tool <a href="https://github.com/quantdt/usgs-waterservice/blob/master/capture/capture.py"><code>capture/capture.py</code></a> is an example that you can copy.</p>
-<h2 id="step-3-get-an-api-key">Step 3: Get an API key</h2>
+</div>
+</section>
+<section class="card section" data-open="false">
+<h2 class="section-title" id="step-3-get-an-api-key">Step 3: Get an API key</h2>
+<div class="section-body" id="step-3-get-an-api-key--content">
 <p>The new APIs operate without a key, but with a lower limit for each hour. A free key from <a href="https://api.waterdata.usgs.gov/signup/">api.waterdata.usgs.gov/signup</a> gives a higher limit. With the key of this project, the API gave a limit of 1,000 requests each hour <em>(observed)</em>.</p>
 <ol>
 <li>Send the key in the <code>X-Api-Key</code> header (<a href="https://api.waterdata.usgs.gov/docs/ogcapi/keys/">USGS</a>).</li>
 <li>Do not send the key in the <code>api_key</code> query parameter. Then the key is not in a URL, a log or a saved file.</li>
 <li>Keep the key in a secret store, for example a GitHub Actions secret. Refer to <a href="security.html">Keys and data</a>.</li>
 </ol>
-<h2 id="step-4-change-the-requests">Step 4: Change the requests</h2>
+</div>
+</section>
+<section class="card section" data-open="false">
+<h2 class="section-title" id="step-4-change-the-requests">Step 4: Change the requests</h2>
+<div class="section-body" id="step-4-change-the-requests--content">
 <p>Use these tables to find the new address and the new parameters for each request.</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th scope="col">WaterServices</th>
@@ -143,8 +195,8 @@
 <td><code>https://api.waterdata.usgs.gov/ogcapi/v1/collections/monitoring-locations/items/USGS-&lt;gage&gt;</code></td>
 </tr>
 </tbody>
-</table>
-<table>
+</table></div>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th scope="col">WaterServices</th>
@@ -184,11 +236,15 @@
 <td>The number of records on each page</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>One query can get a maximum of three years of continuous data (<a href="https://api.waterdata.usgs.gov/docs/ogcapi/migration/">USGS migration guide</a>). For a longer period, send one query for each part of the period.</p>
-<h2 id="step-5-change-how-the-code-reads-the-responses">Step 5: Change how the code reads the responses</h2>
+</div>
+</section>
+<section class="card section" data-open="false">
+<h2 class="section-title" id="step-5-change-how-the-code-reads-the-responses">Step 5: Change how the code reads the responses</h2>
+<div class="section-body" id="step-5-change-how-the-code-reads-the-responses--content">
 <p>The format of the response changes from WaterML-JSON or RDB to GeoJSON. A GeoJSON response is a <code>FeatureCollection</code>. Each item in its <code>features</code> holds one value or one monitoring location. The fields of the item are in <code>properties</code>.</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th scope="col">Topic</th>
@@ -238,7 +294,7 @@
 <td>A <code>qualifier</code> list of words, for example <code>ESTIMATED</code>, <code>ICE</code>, <code>EQUIP</code>, <code>MAINT</code> and <code>FORCEINTERPOLATION</code>, or <code>null</code> <em>(observed)</em></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Do these steps for each script:</p>
 <ol>
 <li><strong>Get all the pages.</strong> Follow the <code>next</code> links until there are no more links.</li>
@@ -288,9 +344,13 @@ times = pd.to_datetime([f[&quot;properties&quot;][&quot;time&quot;] for f in rea
 local_dates = times.tz_convert(&quot;America/New_York&quot;).strftime(&quot;%Y-%m-%d&quot;)
 </code></pre>
 <p>The file <a href="https://github.com/quantdt/usgs-waterservice/blob/master/migrated/waterdata.py"><code>migrated/waterdata.py</code></a> adds retries for rate limits and server errors.</p>
-<h2 id="step-6-change-the-gage-description-fields">Step 6: Change the gage description fields</h2>
+</div>
+</section>
+<section class="card section" data-open="false">
+<h2 class="section-title" id="step-6-change-the-gage-description-fields">Step 6: Change the gage description fields</h2>
+<div class="section-body" id="step-6-change-the-gage-description-fields--content">
 <p>The new monitoring-location record has a new name for each field. This table shows the <code>/site</code> fields that <code>legacy/site_info.py</code> uses, and their equivalents <em>(observed for 01631000)</em>:</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th scope="col">WaterServices field</th>
@@ -372,9 +432,13 @@ local_dates = times.tz_convert(&quot;America/New_York&quot;).strftime(&quot;%Y-%
 <td>The record also gives <code>vertical_datum_name</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>If other programs read your output, keep the old column names. Write the new values into the old columns, as <a href="https://github.com/quantdt/usgs-waterservice/blob/master/migrated/site_info.py"><code>migrated/site_info.py</code></a> does. Then the other programs do not have to change.</p>
-<h2 id="step-7-compare-and-explain-each-difference">Step 7: Compare and explain each difference</h2>
+</div>
+</section>
+<section class="card section" data-open="false">
+<h2 class="section-title" id="step-7-compare-and-explain-each-difference">Step 7: Compare and explain each difference</h2>
+<div class="section-body" id="step-7-compare-and-explain-each-difference--content">
 <ol>
 <li>Run the migrated script on the saved responses of the new API.</li>
 <li>Compare its output with the saved legacy output, value by value and field by field.</li>
@@ -388,17 +452,29 @@ local_dates = times.tz_convert(&quot;America/New_York&quot;).strftime(&quot;%Y-%
 <li>Each person can run the comparison again from the saved files.</li>
 </ul>
 <p>The <a href="comparison.html">comparison report</a> of this project meets these conditions. It found 24 differences, and each has an explanation. The program <a href="https://github.com/quantdt/usgs-waterservice/blob/master/compare/compare.py"><code>compare/compare.py</code></a> makes the report.</p>
-<h2 id="step-8-use-the-new-code">Step 8: Use the new code</h2>
+</div>
+</section>
+<section class="card section" data-open="false">
+<h2 class="section-title" id="step-8-use-the-new-code">Step 8: Use the new code</h2>
+<div class="section-body" id="step-8-use-the-new-code--content">
 <ol>
 <li>Replace the old script with the migrated script in each process that uses it.</li>
 <li>Tell the people who use the output about each difference and its explanation.</li>
 <li>Keep the saved legacy outputs and the comparison in the repository. They are the proof that the results did not change.</li>
 </ol>
-<h2 id="step-9-keep-the-proof-correct">Step 9: Keep the proof correct</h2>
+</div>
+</section>
+<section class="card section" data-open="false">
+<h2 class="section-title" id="step-9-keep-the-proof-correct">Step 9: Keep the proof correct</h2>
+<div class="section-body" id="step-9-keep-the-proof-correct--content">
 <p>After the shutdown, the saved legacy outputs are the only reference. Run the migrated scripts again at regular intervals, and compare them with the saved outputs. If the live data changes, USGS changed the data or the API, and you must examine the change.</p>
 <p>The <a href="check.html">Scheduled check</a> of this project does this each Monday with GitHub Actions. The program <a href="https://github.com/quantdt/usgs-waterservice/blob/master/compare/check.py"><code>compare/check.py</code></a> does the check.</p>
-<h2 id="problems-that-this-project-found">Problems that this project found</h2>
-<table>
+</div>
+</section>
+<section class="card section" data-open="false">
+<h2 class="section-title" id="problems-that-this-project-found">Problems that this project found</h2>
+<div class="section-body" id="problems-that-this-project-found--content">
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th scope="col">Problem</th>
@@ -439,8 +515,12 @@ local_dates = times.tz_convert(&quot;America/New_York&quot;).strftime(&quot;%Y-%
 <td>Do not use <code>original_horizontal_datum</code> in its place. Leave the field empty, or ask USGS</td>
 </tr>
 </tbody>
-</table>
-<h2 id="checklist">Checklist</h2>
+</table></div>
+</div>
+</section>
+<section class="card section" data-open="false">
+<h2 class="section-title" id="checklist">Checklist</h2>
+<div class="section-body" id="checklist--content">
 <ul>
 <li>[ ] I made a list of each script that uses WaterServices.</li>
 <li>[ ] I saved the old raw responses and outputs, with checksums, before February 22, 2027.</li>
@@ -455,10 +535,19 @@ local_dates = times.tz_convert(&quot;America/New_York&quot;).strftime(&quot;%Y-%
 <li>[ ] A test fails if a difference has no explanation.</li>
 <li>[ ] A scheduled check compares the live results with the saved outputs.</li>
 </ul>
+</div>
+</section>
+</div>
+</div>
 </main>
-<footer>
+<footer class="site-footer">
+<div class="footer-top"><div class="container"><a href="#main">Return to top</a></div></div>
+<div class="container footer-body">
+<p class="footer-name">Quantitative Data Technologies, LLC</p>
 <p>Built by Quantitative Data Technologies (QDT) with public USGS data. Not affiliated with or endorsed by the U.S. Geological Survey.</p>
-<p>The source of this page is <a href="https://github.com/quantdt/usgs-waterservice/blob/master/docs/migration-guide.md"><code>docs/migration-guide.md</code></a>. The code is in <a href="https://github.com/quantdt/usgs-waterservice">quantdt/usgs-waterservice</a>, with the Apache License 2.0.</p>
+<p>The source of this page is <a href="https://github.com/quantdt/usgs-waterservice/blob/master/docs/migration-guide.md"><code>docs/migration-guide.md</code></a>. The code is in <a href="https://github.com/quantdt/usgs-waterservice">quantdt/usgs-waterservice</a>, with the Apache License 2.0. The font is Public Sans, with the SIL Open Font License 1.1.</p>
+</div>
 </footer>
+<script src="site.js"></script>
 </body>
 </html>

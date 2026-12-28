@@ -110,7 +110,13 @@ The program `docs/build.py` makes the HTML pages from the Markdown pages in `doc
 .venv/Scripts/python docs/build.py
 ```
 
-This command writes `docs/*.html` again. Commit the Markdown and the HTML together. If the HTML is not current, a test fails. To make a copy for publication in a different location, add `--out FOLDER`.
+This command writes `docs/*.html` again. Commit the Markdown and the HTML together. If the HTML is not current, a test fails. To make a copy for publication in a different location, add `--out FOLDER`. The copy also gets `style.css`, `site.js` and the fonts in `docs/fonts/`.
+
+The program adds the layout to the text of the Markdown pages:
+
+- **The overview page** shows the main result first: the schedule of the shutdown, four key figures and the sections in tabs. The program calculates the key figures from the reference capture and from `checks/latest.json`. So the figures always agree with the evidence, and a test makes sure of this.
+- **The other pages** have a list of the pages on the left. Each `##` section is a card that opens and closes. The list `PAGES` in `docs/build.py` gives the number of sections that are open at the start.
+- **Without JavaScript,** all the sections and all the tabs are open. A link to a part of a closed section opens that section.
 
 ## Examine the text
 

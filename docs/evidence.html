@@ -3,36 +3,70 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <title>The saved evidence | USGS WaterServices migration, with proof</title>
+<meta name="description" content="The comparison between the old system and the new system needs a correct record of the answers from the old system. After February 22, 2027, nobody can send a request to WaterServices. Then the...">
+<link rel="preload" href="fonts/PublicSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/PublicSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
-<header>
-<p class="site"><a href="index.html">USGS WaterServices migration, with proof</a></p>
-<nav aria-label="Documentation">
-<ul>
-<li><a href="index.html">Overview</a></li>
-<li><a href="how-it-works.html">How it works</a></li>
-<li><a href="evidence.html" aria-current="page">The saved evidence</a></li>
-<li><a href="legacy-scripts.html">Legacy scripts</a></li>
-<li><a href="migrated-scripts.html">Migrated scripts</a></li>
-<li><a href="comparison.html">Comparison report</a></li>
-<li><a href="check.html">Scheduled check</a></li>
-<li><a href="findings.html">Results</a></li>
-<li><a href="migration-guide.html">Migration guide</a></li>
-<li><a href="security.html">Keys and data</a></li>
-<li><a href="running.html">How to run it</a></li>
-<li><a href="deploy.html">How to deploy it</a></li>
-</ul>
-</nav>
+<section class="site-notice" aria-label="About this site">
+<div class="container"><p>Quantitative Data Technologies (QDT) made this demonstration with public data. This site is not a website of the United States government.</p></div>
+</section>
+<header class="site-header">
+<div class="container header-row">
+<p class="site-name"><a href="index.html">USGS WaterServices migration</a></p>
+<p class="header-link"><a href="https://github.com/quantdt/usgs-waterservice">Source code on GitHub</a></p>
+</div>
 </header>
 <main id="main">
+<div class="hero">
+<div class="container">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Overview</a></li><li><span aria-current="page">The saved evidence</span></li></ol></nav>
 <h1 id="the-saved-evidence">The saved evidence</h1>
-<p>The comparison between the old system and the new system needs a correct record of the answers from the old system. After February 22, 2027, nobody can send a request to WaterServices. Then the saved responses are the only proof of what it sent. This page tells what the project saves, how it keeps the files safe, and how each person can examine them.</p>
-<h2 id="what-a-capture-contains">What a capture contains</h2>
+<p class="lead">The comparison between the old system and the new system needs a correct record of the answers from the old system. After February 22, 2027, nobody can send a request to WaterServices. Then the saved responses are the only proof of what it sent. This page tells what the project saves, how it keeps the files safe, and how each person can examine them.</p>
+</div>
+</div>
+<div class="container page-body layout">
+<nav class="sidenav" aria-label="Pages">
+<details class="sidenav-box" open>
+<summary>Pages in this site</summary>
+<p class="sidenav-group" id="pages-1">Overview</p>
+<ul aria-labelledby="pages-1">
+<li><a href="index.html">Overview</a></li>
+<li><a href="findings.html">Results</a></li>
+</ul>
+<p class="sidenav-group" id="pages-2">The proof</p>
+<ul aria-labelledby="pages-2">
+<li><a href="how-it-works.html">How it works</a></li>
+<li><a href="evidence.html" aria-current="page">The saved evidence</a></li>
+<li><a href="comparison.html">Comparison report</a></li>
+<li><a href="check.html">Scheduled check</a></li>
+</ul>
+<p class="sidenav-group" id="pages-3">The scripts</p>
+<ul aria-labelledby="pages-3">
+<li><a href="legacy-scripts.html">Legacy scripts</a></li>
+<li><a href="migrated-scripts.html">Migrated scripts</a></li>
+</ul>
+<p class="sidenav-group" id="pages-4">Use the project</p>
+<ul aria-labelledby="pages-4">
+<li><a href="migration-guide.html">Migration guide</a></li>
+<li><a href="running.html">How to run it</a></li>
+<li><a href="deploy.html">How to deploy it</a></li>
+<li><a href="security.html">Keys and data</a></li>
+</ul>
+</details>
+</nav>
+<div class="content">
+<div class="toolbar"><button type="button" class="link-button js-toggle-all" hidden>Open all sections</button></div>
+<section class="card section" data-open="true">
+<h2 class="section-title" id="what-a-capture-contains">What a capture contains</h2>
+<div class="section-body" id="what-a-capture-contains--content">
 <p>Each capture is a folder in <code>captures/</code>. The name of the folder gives the UTC date of the capture and where it ran, for example <code>captures/2026-12-28-local/</code>.</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th scope="col">Item</th>
@@ -77,9 +111,9 @@
 <td>The SHA-256 checksum of each file, in the format that <code>sha256sum -c</code> reads</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>There are two captures. Each capture has 15 responses (3 from WaterServices, 12 from the Water Data APIs) and 3 legacy outputs:</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th scope="col">Capture</th>
@@ -102,8 +136,12 @@
 <td>Used. The new API gave a limit of 1,000 requests each hour</td>
 </tr>
 </tbody>
-</table>
-<h2 id="the-manifest">The manifest</h2>
+</table></div>
+</div>
+</section>
+<section class="card section" data-open="false">
+<h2 class="section-title" id="the-manifest">The manifest</h2>
+<div class="section-body" id="the-manifest--content">
 <p>For the full capture, <code>manifest.json</code> keeps a record of:</p>
 <ul>
 <li>The time when the capture started and stopped, in UTC.</li>
@@ -111,7 +149,7 @@
 <li>The gages and the periods of the requests.</li>
 </ul>
 <p>For each saved response, it keeps these fields:</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th scope="col">Field</th>
@@ -156,9 +194,13 @@
 <td>The size and the checksum of the body, exactly as the tool got it</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>For each legacy output, the manifest gives the script that made it, the saved response that it used, the number of rows and the checksum.</p>
-<h2 id="how-the-project-keeps-the-evidence-safe">How the project keeps the evidence safe</h2>
+</div>
+</section>
+<section class="card section" data-open="false">
+<h2 class="section-title" id="how-the-project-keeps-the-evidence-safe">How the project keeps the evidence safe</h2>
+<div class="section-body" id="how-the-project-keeps-the-evidence-safe--content">
 <ul>
 <li><strong>Checksums</strong> for each file, in two places (<code>manifest.json</code> and <code>SHA256SUMS</code>).</li>
 <li><strong>Git keeps each byte.</strong> The file <code>.gitattributes</code> marks <code>captures/**</code> as <code>-text</code>. So Git does not change the line endings in the saved responses.</li>
@@ -166,7 +208,11 @@
 <li><strong>Independent runs.</strong> A GitHub Actions capture has a public run log with its own times. This log is separate from the computers of QDT.</li>
 <li><strong>Tests on each change.</strong> <code>tests/test_captures.py</code> calculates each checksum again. It also makes each legacy output again from the saved responses.</li>
 </ul>
-<h2 id="how-to-examine-a-capture">How to examine a capture</h2>
+</div>
+</section>
+<section class="card section" data-open="false">
+<h2 class="section-title" id="how-to-examine-a-capture">How to examine a capture</h2>
+<div class="section-body" id="how-to-examine-a-capture--content">
 <p>You do not need a network connection. Go to the repository folder, and run these commands:</p>
 <pre><code>cd captures/2026-12-28-local
 sha256sum -c SHA256SUMS
@@ -175,9 +221,13 @@ sha256sum -c SHA256SUMS
 <pre><code>python -m pytest
 </code></pre>
 <p>To examine a file directly from GitHub, download it from <code>https://raw.githubusercontent.com/quantdt/usgs-waterservice/master/captures/2026-12-28-local/&lt;file&gt;</code>. Then compare its SHA-256 checksum with the manifest.</p>
-<h2 id="repeatability">Repeatability</h2>
+</div>
+</section>
+<section class="card section" data-open="false">
+<h2 class="section-title" id="repeatability">Repeatability</h2>
+<div class="section-body" id="repeatability--content">
 <p>QDT made the two captures 20 minutes apart, on two different computers. The two systems sent <strong>identical data</strong> to the two captures, and the legacy outputs have identical checksums. Each difference between the files is a time stamp or the name of a server:</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th scope="col">Response</th>
@@ -198,22 +248,39 @@ sha256sum -c SHA256SUMS
 <td>The <code>timeStamp</code> field of each page. Each record was identical</td>
 </tr>
 </tbody>
-</table>
-<h2 id="the-metadata-record">The metadata record</h2>
+</table></div>
+</div>
+</section>
+<section class="card section" data-open="false">
+<h2 class="section-title" id="the-metadata-record">The metadata record</h2>
+<div class="section-body" id="the-metadata-record--content">
 <p>The file <a href="https://github.com/quantdt/usgs-waterservice/blob/master/metadata/dcat-us.json"><code>metadata/dcat-us.json</code></a> describes the saved captures in the DCAT-US 3.0 format. DCAT-US is the metadata standard for federal data catalogs, for example data.gov. The record gives the title, contact, coverage in space and time, and license of the data. It has one distribution for each saved file, with its download URL, size and SHA-256 checksum.</p>
 <p>The program <a href="https://github.com/quantdt/usgs-waterservice/blob/master/metadata/build_dcat.py"><code>metadata/build_dcat.py</code></a> makes the record from the manifests of the captures. So the record and the evidence always agree. The program also examines the record against the <a href="https://github.com/GSA/dcat-us">DCAT-US 3.0 JSON Schema</a> from GSA. A copy of the schema is in <a href="https://github.com/quantdt/usgs-waterservice/tree/master/metadata/schema"><code>metadata/schema/</code></a>. The tests fail if the record does not agree with the schema, or if it is not current.</p>
 <p>To make the record again after a new capture, run this command:</p>
 <pre><code>python -m metadata.build_dcat
 </code></pre>
-<h2 id="what-the-project-does-not-save">What the project does not save</h2>
+</div>
+</section>
+<section class="card section" data-open="false">
+<h2 class="section-title" id="what-the-project-does-not-save">What the project does not save</h2>
+<div class="section-body" id="what-the-project-does-not-save--content">
 <ul>
 <li><strong>The API key</strong>, or a request header. The tool keeps only the response headers.</li>
 <li><strong>Personal data.</strong> The requests do not ask for personal data, and the responses do not contain it.</li>
 </ul>
+</div>
+</section>
+</div>
+</div>
 </main>
-<footer>
+<footer class="site-footer">
+<div class="footer-top"><div class="container"><a href="#main">Return to top</a></div></div>
+<div class="container footer-body">
+<p class="footer-name">Quantitative Data Technologies, LLC</p>
 <p>Built by Quantitative Data Technologies (QDT) with public USGS data. Not affiliated with or endorsed by the U.S. Geological Survey.</p>
-<p>The source of this page is <a href="https://github.com/quantdt/usgs-waterservice/blob/master/docs/evidence.md"><code>docs/evidence.md</code></a>. The code is in <a href="https://github.com/quantdt/usgs-waterservice">quantdt/usgs-waterservice</a>, with the Apache License 2.0.</p>
+<p>The source of this page is <a href="https://github.com/quantdt/usgs-waterservice/blob/master/docs/evidence.md"><code>docs/evidence.md</code></a>. The code is in <a href="https://github.com/quantdt/usgs-waterservice">quantdt/usgs-waterservice</a>, with the Apache License 2.0. The font is Public Sans, with the SIL Open Font License 1.1.</p>
+</div>
 </footer>
+<script src="site.js"></script>
 </body>
 </html>

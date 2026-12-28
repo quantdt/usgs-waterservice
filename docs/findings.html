@@ -3,35 +3,69 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <title>Results | USGS WaterServices migration, with proof</title>
+<meta name="description" content="These results come from captures 2026-12-28-local and 2026-12-28-actions. QDT made the captures on December 28, 2026. The code in the Comparison report gives each number on this page, and each...">
+<link rel="preload" href="fonts/PublicSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/PublicSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
-<header>
-<p class="site"><a href="index.html">USGS WaterServices migration, with proof</a></p>
-<nav aria-label="Documentation">
-<ul>
-<li><a href="index.html">Overview</a></li>
-<li><a href="how-it-works.html">How it works</a></li>
-<li><a href="evidence.html">The saved evidence</a></li>
-<li><a href="legacy-scripts.html">Legacy scripts</a></li>
-<li><a href="migrated-scripts.html">Migrated scripts</a></li>
-<li><a href="comparison.html">Comparison report</a></li>
-<li><a href="check.html">Scheduled check</a></li>
-<li><a href="findings.html" aria-current="page">Results</a></li>
-<li><a href="migration-guide.html">Migration guide</a></li>
-<li><a href="security.html">Keys and data</a></li>
-<li><a href="running.html">How to run it</a></li>
-<li><a href="deploy.html">How to deploy it</a></li>
-</ul>
-</nav>
+<section class="site-notice" aria-label="About this site">
+<div class="container"><p>Quantitative Data Technologies (QDT) made this demonstration with public data. This site is not a website of the United States government.</p></div>
+</section>
+<header class="site-header">
+<div class="container header-row">
+<p class="site-name"><a href="index.html">USGS WaterServices migration</a></p>
+<p class="header-link"><a href="https://github.com/quantdt/usgs-waterservice">Source code on GitHub</a></p>
+</div>
 </header>
 <main id="main">
+<div class="hero">
+<div class="container">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Overview</a></li><li><span aria-current="page">Results</span></li></ol></nav>
 <h1 id="results">Results</h1>
-<p>These results come from captures <code>2026-12-28-local</code> and <code>2026-12-28-actions</code>. QDT made the captures on December 28, 2026. The code in the <a href="comparison.html">Comparison report</a> gives each number on this page, and each person can run it again from the saved files. This page explains what the numbers mean.</p>
-<h2 id="summary">Summary</h2>
-<table>
+<p class="lead">These results come from captures <code>2026-12-28-local</code> and <code>2026-12-28-actions</code>. QDT made the captures on December 28, 2026. The code in the <a href="comparison.html">Comparison report</a> gives each number on this page, and each person can run it again from the saved files. This page explains what the numbers mean.</p>
+</div>
+</div>
+<div class="container page-body layout">
+<nav class="sidenav" aria-label="Pages">
+<details class="sidenav-box" open>
+<summary>Pages in this site</summary>
+<p class="sidenav-group" id="pages-1">Overview</p>
+<ul aria-labelledby="pages-1">
+<li><a href="index.html">Overview</a></li>
+<li><a href="findings.html" aria-current="page">Results</a></li>
+</ul>
+<p class="sidenav-group" id="pages-2">The proof</p>
+<ul aria-labelledby="pages-2">
+<li><a href="how-it-works.html">How it works</a></li>
+<li><a href="evidence.html">The saved evidence</a></li>
+<li><a href="comparison.html">Comparison report</a></li>
+<li><a href="check.html">Scheduled check</a></li>
+</ul>
+<p class="sidenav-group" id="pages-3">The scripts</p>
+<ul aria-labelledby="pages-3">
+<li><a href="legacy-scripts.html">Legacy scripts</a></li>
+<li><a href="migrated-scripts.html">Migrated scripts</a></li>
+</ul>
+<p class="sidenav-group" id="pages-4">Use the project</p>
+<ul aria-labelledby="pages-4">
+<li><a href="migration-guide.html">Migration guide</a></li>
+<li><a href="running.html">How to run it</a></li>
+<li><a href="deploy.html">How to deploy it</a></li>
+<li><a href="security.html">Keys and data</a></li>
+</ul>
+</details>
+</nav>
+<div class="content">
+<div class="toolbar"><button type="button" class="link-button js-toggle-all" hidden>Open all sections</button></div>
+<section class="card section" data-open="true">
+<h2 class="section-title" id="summary">Summary</h2>
+<div class="section-body" id="summary--content">
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th scope="col">Data</th>
@@ -57,7 +91,7 @@
 <td>None in the values. The old service sent a window one hour early (refer to section 1)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Each value that WaterServices sent has an identical value in the new API</strong>, for the same gage, parameter and day or time. The differences are in how you ask for the data and how the systems describe it. The data does not change.</p>
 <p>The outputs of the migrated scripts are different from the outputs of the legacy scripts in <strong>24 places, and each difference has an explanation</strong>:</p>
 <ul>
@@ -65,7 +99,11 @@
 <li>12 differences come from how the systems write the gage descriptions. These are extra decimal places, a datum that the new API does not give, and a space before a number.</li>
 </ul>
 <p>The daily flow summary is identical.</p>
-<h2 id="1-the-old-service-sent-15-minute-readings-one-hour-early">1. The old service sent 15-minute readings one hour early</h2>
+</div>
+</section>
+<section class="card section" data-open="false">
+<h2 class="section-title" id="1-the-old-service-sent-15-minute-readings-one-hour-early">1. The old service sent 15-minute readings one hour early</h2>
+<div class="section-body" id="1-the-old-service-sent-15-minute-readings-one-hour-early--content">
 <p>The legacy script asks WaterServices for April 1, 2024 00:00 to April 30 23:59 Eastern Daylight Time. WaterServices sent readings from <strong>March 31 23:00 to April 30 22:45 EDT</strong>. That is one hour earlier at the two ends. Each reading in the 6 series has the correct <code>-04:00</code> offset. So the time of each reading is correct, but the window moved.</p>
 <p>Each series has 2,876 to 2,878 readings, and not the 2,880 readings of thirty full days. The two systems have the same small gaps in the data:</p>
 <ul>
@@ -81,11 +119,19 @@
 </ul>
 <p>The request to the new API used the same window in UTC (<code>2024-04-01T04:00Z</code> to <code>2024-05-01T03:59Z</code>). The new API sent exactly that window. In total, 24 old readings are outside the intended window. 24 readings in the window are not in the old response. Each of the 17,264 old readings has an identical equivalent in the new API.</p>
 <p><strong>Why it is important:</strong> a correctly migrated script gives different peaks for March 31 and April 30 than the legacy script. Without the saved legacy outputs, this difference can look like a problem in the migration. But the old system caused the difference, and the comparison explains it.</p>
-<h2 id="2-the-answers-of-the-two-systems-are-repeatable">2. The answers of the two systems are repeatable</h2>
+</div>
+</section>
+<section class="card section" data-open="false">
+<h2 class="section-title" id="2-the-answers-of-the-two-systems-are-repeatable">2. The answers of the two systems are repeatable</h2>
+<div class="section-body" id="2-the-answers-of-the-two-systems-are-repeatable--content">
 <p>QDT made two captures 20 minutes apart. It made one on QDT's computer and one on the GitHub servers. The two systems sent identical data, qualifiers and times to the two captures. Only the time stamps and the names of the servers were different. So the saved responses are a stable reference. The details are in <a href="evidence.html">The saved evidence</a>.</p>
-<h2 id="3-the-new-api-gives-more-flags">3. The new API gives more flags</h2>
+</div>
+</section>
+<section class="card section" data-open="false">
+<h2 class="section-title" id="3-the-new-api-gives-more-flags">3. The new API gives more flags</h2>
+<div class="section-body" id="3-the-new-api-gives-more-flags--content">
 <p>For the 10,959 daily values:</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th scope="col">Flag</th>
@@ -110,19 +156,40 @@
 <td>2: 01631000 on January 11, 2017 (<code>ICE</code>), and 02037500 on January 25, 2018 (<code>FORCEINTERPOLATION</code>)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>So the new API flags 2 days that WaterServices showed only as approved. If a migrated script counts each flag as "estimated", it counts 149 estimated days and not 147.</p>
-<h2 id="4-the-records-can-come-in-any-sequence">4. The records can come in any sequence</h2>
+</div>
+</section>
+<section class="card section" data-open="false">
+<h2 class="section-title" id="4-the-records-can-come-in-any-sequence">4. The records can come in any sequence</h2>
+<div class="section-body" id="4-the-records-can-come-in-any-sequence--content">
 <p>The Water Data API sent the 3,653 daily records for a gage in a random sequence. The 15-minute readings came in the sequence of their times, but you cannot be sure of this. Migrated code must put the records in sequence.</p>
-<h2 id="5-the-gage-descriptions-have-a-different-structure">5. The gage descriptions have a different structure</h2>
+</div>
+</section>
+<section class="card section" data-open="false">
+<h2 class="section-title" id="5-the-gage-descriptions-have-a-different-structure">5. The gage descriptions have a different structure</h2>
+<div class="section-body" id="5-the-gage-descriptions-have-a-different-structure--content">
 <p>The new monitoring-location record has a new name for each field. It gives the longitude of the coordinates first, and it gives numbers and not text. It gives a watershed code with 12 digits, but WaterServices gave 8 digits. The details are in the <a href="migration-guide.html">Migration guide</a>.</p>
-<h2 id="how-the-comparison-works">How the comparison works</h2>
+</div>
+</section>
+<section class="card section" data-open="false">
+<h2 class="section-title" id="how-the-comparison-works">How the comparison works</h2>
+<div class="section-body" id="how-the-comparison-works--content">
 <p>The comparison puts each old value with its new value. For daily values, it uses the gage and the date. For 15-minute readings, it uses the gage, the parameter and the exact time in UTC. Then it compares the values as numbers. It compares the script outputs row by row and field by field.</p>
 <p>The code is in <a href="https://github.com/quantdt/usgs-waterservice/blob/master/compare/compare.py"><code>compare/compare.py</code></a>. The tests fail if a difference does not have an explanation, or if the published report is not current.</p>
+</div>
+</section>
+</div>
+</div>
 </main>
-<footer>
+<footer class="site-footer">
+<div class="footer-top"><div class="container"><a href="#main">Return to top</a></div></div>
+<div class="container footer-body">
+<p class="footer-name">Quantitative Data Technologies, LLC</p>
 <p>Built by Quantitative Data Technologies (QDT) with public USGS data. Not affiliated with or endorsed by the U.S. Geological Survey.</p>
-<p>The source of this page is <a href="https://github.com/quantdt/usgs-waterservice/blob/master/docs/findings.md"><code>docs/findings.md</code></a>. The code is in <a href="https://github.com/quantdt/usgs-waterservice">quantdt/usgs-waterservice</a>, with the Apache License 2.0.</p>
+<p>The source of this page is <a href="https://github.com/quantdt/usgs-waterservice/blob/master/docs/findings.md"><code>docs/findings.md</code></a>. The code is in <a href="https://github.com/quantdt/usgs-waterservice">quantdt/usgs-waterservice</a>, with the Apache License 2.0. The font is Public Sans, with the SIL Open Font License 1.1.</p>
+</div>
 </footer>
+<script src="site.js"></script>
 </body>
 </html>

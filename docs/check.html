@@ -3,42 +3,78 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <title>Scheduled check | USGS WaterServices migration, with proof</title>
+<meta name="description" content="The program compare/check.py makes this page from the files in checks/. Do not change this page.">
+<link rel="preload" href="fonts/PublicSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/PublicSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
-<header>
-<p class="site"><a href="index.html">USGS WaterServices migration, with proof</a></p>
-<nav aria-label="Documentation">
-<ul>
-<li><a href="index.html">Overview</a></li>
-<li><a href="how-it-works.html">How it works</a></li>
-<li><a href="evidence.html">The saved evidence</a></li>
-<li><a href="legacy-scripts.html">Legacy scripts</a></li>
-<li><a href="migrated-scripts.html">Migrated scripts</a></li>
-<li><a href="comparison.html">Comparison report</a></li>
-<li><a href="check.html" aria-current="page">Scheduled check</a></li>
-<li><a href="findings.html">Results</a></li>
-<li><a href="migration-guide.html">Migration guide</a></li>
-<li><a href="security.html">Keys and data</a></li>
-<li><a href="running.html">How to run it</a></li>
-<li><a href="deploy.html">How to deploy it</a></li>
-</ul>
-</nav>
+<section class="site-notice" aria-label="About this site">
+<div class="container"><p>Quantitative Data Technologies (QDT) made this demonstration with public data. This site is not a website of the United States government.</p></div>
+</section>
+<header class="site-header">
+<div class="container header-row">
+<p class="site-name"><a href="index.html">USGS WaterServices migration</a></p>
+<p class="header-link"><a href="https://github.com/quantdt/usgs-waterservice">Source code on GitHub</a></p>
+</div>
 </header>
 <main id="main">
+<div class="hero">
+<div class="container">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Overview</a></li><li><span aria-current="page">Scheduled check</span></li></ol></nav>
 <h1 id="scheduled-check">Scheduled check</h1>
-<p>The program <a href="https://github.com/quantdt/usgs-waterservice/blob/master/compare/check.py"><code>compare/check.py</code></a> makes this page from the files in <a href="https://github.com/quantdt/usgs-waterservice/tree/master/checks"><code>checks/</code></a>. Do not change this page.</p>
+<p class="lead">The program <a href="https://github.com/quantdt/usgs-waterservice/blob/master/compare/check.py"><code>compare/check.py</code></a> makes this page from the files in <a href="https://github.com/quantdt/usgs-waterservice/tree/master/checks"><code>checks/</code></a>. Do not change this page.</p>
+</div>
+</div>
+<div class="container page-body layout">
+<nav class="sidenav" aria-label="Pages">
+<details class="sidenav-box" open>
+<summary>Pages in this site</summary>
+<p class="sidenav-group" id="pages-1">Overview</p>
+<ul aria-labelledby="pages-1">
+<li><a href="index.html">Overview</a></li>
+<li><a href="findings.html">Results</a></li>
+</ul>
+<p class="sidenav-group" id="pages-2">The proof</p>
+<ul aria-labelledby="pages-2">
+<li><a href="how-it-works.html">How it works</a></li>
+<li><a href="evidence.html">The saved evidence</a></li>
+<li><a href="comparison.html">Comparison report</a></li>
+<li><a href="check.html" aria-current="page">Scheduled check</a></li>
+</ul>
+<p class="sidenav-group" id="pages-3">The scripts</p>
+<ul aria-labelledby="pages-3">
+<li><a href="legacy-scripts.html">Legacy scripts</a></li>
+<li><a href="migrated-scripts.html">Migrated scripts</a></li>
+</ul>
+<p class="sidenav-group" id="pages-4">Use the project</p>
+<ul aria-labelledby="pages-4">
+<li><a href="migration-guide.html">Migration guide</a></li>
+<li><a href="running.html">How to run it</a></li>
+<li><a href="deploy.html">How to deploy it</a></li>
+<li><a href="security.html">Keys and data</a></li>
+</ul>
+</details>
+</nav>
+<div class="content">
+<div class="card intro">
 <p>Each Monday, GitHub Actions runs the three <a href="migrated-scripts.html">migrated scripts</a> again with the live USGS Water Data APIs. Then it does two comparisons:</p>
 <ul>
 <li><strong>It compares the outputs with the legacy outputs.</strong> QDT saved the legacy outputs before WaterServices stopped. Each difference must have a written explanation. The check uses the same rules as the <a href="comparison.html">comparison report</a>.</li>
 <li><strong>It compares the outputs with the saved data from the new system.</strong> The live outputs must be equal to the outputs from the Water Data API responses that QDT saved on the capture day. The data is approved. So a change shows that USGS changed the data or the API.</li>
 </ul>
 <p>A check passes only if the two comparisons pass. The workflow commits each result to this repository. So the record of checks is public, and the git history shows each change to it.</p>
-<h2 id="latest-result">Latest result</h2>
+</div>
+<div class="toolbar"><button type="button" class="link-button js-toggle-all" hidden>Open all sections</button></div>
+<section class="card section" data-open="true">
+<h2 class="section-title" id="latest-result">Latest result</h2>
+<div class="section-body" id="latest-result--content">
 <p><strong>Passed.</strong> Time of the check: 2026-12-28T17:44:52Z (<a href="https://github.com/quantdt/usgs-waterservice/actions/runs/52350456568">run log</a>). Reference capture: <code>2026-12-28-actions</code>.</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th scope="col">Script</th>
@@ -71,10 +107,14 @@
 <td>0</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The live outputs of the latest check are in <a href="https://github.com/quantdt/usgs-waterservice/tree/master/checks/latest"><code>checks/latest/</code></a>.</p>
-<h2 id="history">History</h2>
-<table>
+</div>
+</section>
+<section class="card section" data-open="true">
+<h2 class="section-title" id="history">History</h2>
+<div class="section-body" id="history--content">
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th scope="col">Time of the check</th>
@@ -106,11 +146,20 @@
 <td><a href="https://github.com/quantdt/usgs-waterservice/actions/runs/52225170737">log</a></td>
 </tr>
 </tbody>
-</table>
+</table></div>
+</div>
+</section>
+</div>
+</div>
 </main>
-<footer>
+<footer class="site-footer">
+<div class="footer-top"><div class="container"><a href="#main">Return to top</a></div></div>
+<div class="container footer-body">
+<p class="footer-name">Quantitative Data Technologies, LLC</p>
 <p>Built by Quantitative Data Technologies (QDT) with public USGS data. Not affiliated with or endorsed by the U.S. Geological Survey.</p>
-<p>The source of this page is <a href="https://github.com/quantdt/usgs-waterservice/blob/master/docs/check.md"><code>docs/check.md</code></a>. The code is in <a href="https://github.com/quantdt/usgs-waterservice">quantdt/usgs-waterservice</a>, with the Apache License 2.0.</p>
+<p>The source of this page is <a href="https://github.com/quantdt/usgs-waterservice/blob/master/docs/check.md"><code>docs/check.md</code></a>. The code is in <a href="https://github.com/quantdt/usgs-waterservice">quantdt/usgs-waterservice</a>, with the Apache License 2.0. The font is Public Sans, with the SIL Open Font License 1.1.</p>
+</div>
 </footer>
+<script src="site.js"></script>
 </body>
 </html>
