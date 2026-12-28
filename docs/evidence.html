@@ -74,7 +74,31 @@
 </tr>
 </tbody>
 </table>
-<p>The first capture, <code>2026-12-28-local</code>, holds 15 responses (3 from WaterServices, 12 from the Water Data APIs) and 3 legacy outputs.</p>
+<p>There are two captures, each holding 15 responses (3 from WaterServices, 12 from the Water Data APIs) and 3 legacy outputs:</p>
+<table>
+<thead>
+<tr>
+<th scope="col">Capture</th>
+<th scope="col">Made</th>
+<th scope="col">Where</th>
+<th scope="col">API key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>2026-12-28-local</code></td>
+<td>December 28, 2026, 03:45 UTC</td>
+<td>QDT's computer</td>
+<td>Not used</td>
+</tr>
+<tr>
+<td><code>2026-12-28-actions</code></td>
+<td>December 28, 2026, 04:07 UTC</td>
+<td>GitHub Actions (<a href="https://github.com/quantdt/usgs-waterservice/actions/runs/52221686880">run log</a>)</td>
+<td>Used; the new API reported a limit of 1,000 requests an hour</td>
+</tr>
+</tbody>
+</table>
 <h2 id="the-manifest">The manifest</h2>
 <p><code>manifest.json</code> records, for the capture as a whole:</p>
 <ul>
@@ -148,7 +172,29 @@ sha256sum -c SHA256SUMS
 </code></pre>
 <p>To check a file straight from GitHub, download it from <code>https://raw.githubusercontent.com/quantdt/usgs-waterservice/master/captures/2026-12-28-local/&lt;file&gt;</code> and compare its SHA-256 with the manifest.</p>
 <h2 id="repeatability">Repeatability</h2>
-<p>Two captures made minutes apart on December 28, 2026, returned <strong>identical data</strong> from WaterServices. The only differences were three fields in the response's <code>queryInfo</code> notes: the request time, a request ID, and the name of the USGS server that answered. The data, qualifiers and times were the same, byte for byte.</p>
+<p>The two captures, made 20 minutes apart on two different machines, returned <strong>identical data</strong> from both systems, and the legacy outputs have identical checksums. Every difference between the files is a time stamp or a server name:</p>
+<table>
+<thead>
+<tr>
+<th scope="col">Response</th>
+<th scope="col">What differed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WaterServices JSON (<code>/dv</code>, <code>/iv</code>)</td>
+<td>The request time, a request ID and the server name in the <code>queryInfo</code> notes</td>
+</tr>
+<tr>
+<td>WaterServices RDB (<code>/site</code>)</td>
+<td>The <code># retrieved:</code> comment line, which gives the time and the server</td>
+</tr>
+<tr>
+<td>Water Data API</td>
+<td>The <code>timeStamp</code> field of each page. Every record was identical</td>
+</tr>
+</tbody>
+</table>
 <h2 id="what-is-not-saved">What is not saved</h2>
 <ul>
 <li><strong>The API key</strong>, or any request header. Only response headers are kept.</li>

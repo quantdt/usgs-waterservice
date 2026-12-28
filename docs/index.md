@@ -33,8 +33,8 @@ The migration is more than a URL change. Under the [USGS migration guide](https:
 | Deliverable | Status |
 | --- | --- |
 | Legacy scripts (`/dv`, `/iv`, `/site`), in Python | Done |
-| Old and new outputs saved, on your PC | Done: capture `2026-12-28-local` |
-| Old and new outputs saved, by GitHub Actions | Waiting on two repository settings (see [Running it](running.md)) |
+| Old and new outputs saved, on QDT's computer | Done: capture `2026-12-28-local` |
+| Old and new outputs saved, by GitHub Actions | Done: capture `2026-12-28-actions` ([run log](https://github.com/quantdt/usgs-waterservice/actions/runs/52221686880)) |
 | Migrated scripts | Next |
 | Comparison report | Early findings only |
 | Migration runbook | Draft |

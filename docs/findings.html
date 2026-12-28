@@ -25,7 +25,7 @@
 </header>
 <main id="main">
 <h1 id="findings">Findings</h1>
-<p>These are early findings from capture <code>2026-12-28-local</code>, made on December 28, 2026. They come from a first comparison of the saved responses. The full comparison report, with code that anyone can rerun, will replace this page.</p>
+<p>These are early findings from captures <code>2026-12-28-local</code> and <code>2026-12-28-actions</code>, made on December 28, 2026. They come from a first comparison of the saved responses. The full comparison report, with code that anyone can rerun, will replace this page.</p>
 <h2 id="summary">Summary</h2>
 <table>
 <thead>
@@ -66,8 +66,8 @@
 </ul>
 <p>The new API, asked for the same window in UTC (<code>2024-04-01T04:00Z</code> to <code>2024-05-01T03:59Z</code>), returned exactly that window. In total, 24 old readings fall outside the intended window, and 24 readings inside it are missing from the old response. Every one of the 17,264 old readings has an identical counterpart in the new API.</p>
 <p><strong>Why it matters:</strong> a correctly migrated script will report different peaks for March 31 and April 30 than the legacy script did. Without the saved legacy outputs, that would look like a migration bug. It is a difference in the old system's behavior, and the comparison explains it.</p>
-<h2 id="2-waterservices-answers-are-repeatable">2. WaterServices answers are repeatable</h2>
-<p>Two captures a few minutes apart returned identical data, qualifiers and times. Only three notes in the response differed: the request time, a request ID, and the name of the USGS server that answered. This supports using the saved responses as a stable reference.</p>
+<h2 id="2-both-systems-answers-are-repeatable">2. Both systems' answers are repeatable</h2>
+<p>Two captures 20 minutes apart, one on QDT's computer and one on GitHub's servers, returned identical data, qualifiers and times from both systems. Only time stamps and server names differed. This supports using the saved responses as a stable reference. Details are in <a href="evidence.html">The saved evidence</a>.</p>
 <h2 id="3-flags-are-richer-in-the-new-api">3. Flags are richer in the new API</h2>
 <p>Of the 10,959 daily values:</p>
 <table>

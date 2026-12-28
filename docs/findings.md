@@ -1,6 +1,6 @@
 # Findings
 
-These are early findings from capture `2026-12-28-local`, made on December 28, 2026. They come from a first comparison of the saved responses. The full comparison report, with code that anyone can rerun, will replace this page.
+These are early findings from captures `2026-12-28-local` and `2026-12-28-actions`, made on December 28, 2026. They come from a first comparison of the saved responses. The full comparison report, with code that anyone can rerun, will replace this page.
 
 ## Summary
 
@@ -27,9 +27,9 @@ The new API, asked for the same window in UTC (`2024-04-01T04:00Z` to `2024-05-0
 
 **Why it matters:** a correctly migrated script will report different peaks for March 31 and April 30 than the legacy script did. Without the saved legacy outputs, that would look like a migration bug. It is a difference in the old system's behavior, and the comparison explains it.
 
-## 2. WaterServices answers are repeatable
+## 2. Both systems' answers are repeatable
 
-Two captures a few minutes apart returned identical data, qualifiers and times. Only three notes in the response differed: the request time, a request ID, and the name of the USGS server that answered. This supports using the saved responses as a stable reference.
+Two captures 20 minutes apart, one on QDT's computer and one on GitHub's servers, returned identical data, qualifiers and times from both systems. Only time stamps and server names differed. This supports using the saved responses as a stable reference. Details are in [The saved evidence](evidence.md).
 
 ## 3. Flags are richer in the new API
 

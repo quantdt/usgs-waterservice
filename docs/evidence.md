@@ -18,7 +18,12 @@ Each capture is a folder under `captures/`, named for the UTC date it was made a
 | `manifest.json` | How every file was obtained (see below) |
 | `SHA256SUMS` | The SHA-256 checksum of every file, in the format `sha256sum -c` reads |
 
-The first capture, `2026-12-28-local`, holds 15 responses (3 from WaterServices, 12 from the Water Data APIs) and 3 legacy outputs.
+There are two captures, each holding 15 responses (3 from WaterServices, 12 from the Water Data APIs) and 3 legacy outputs:
+
+| Capture | Made | Where | API key |
+| --- | --- | --- | --- |
+| `2026-12-28-local` | December 28, 2026, 03:45 UTC | QDT's computer | Not used |
+| `2026-12-28-actions` | December 28, 2026, 04:07 UTC | GitHub Actions ([run log](https://github.com/quantdt/usgs-waterservice/actions/runs/52221686880)) | Used; the new API reported a limit of 1,000 requests an hour |
 
 ## The manifest
 
@@ -71,7 +76,13 @@ To check a file straight from GitHub, download it from `https://raw.githubuserco
 
 ## Repeatability
 
-Two captures made minutes apart on December 28, 2026, returned **identical data** from WaterServices. The only differences were three fields in the response's `queryInfo` notes: the request time, a request ID, and the name of the USGS server that answered. The data, qualifiers and times were the same, byte for byte.
+The two captures, made 20 minutes apart on two different machines, returned **identical data** from both systems, and the legacy outputs have identical checksums. Every difference between the files is a time stamp or a server name:
+
+| Response | What differed |
+| --- | --- |
+| WaterServices JSON (`/dv`, `/iv`) | The request time, a request ID and the server name in the `queryInfo` notes |
+| WaterServices RDB (`/site`) | The `# retrieved:` comment line, which gives the time and the server |
+| Water Data API | The `timeStamp` field of each page. Every record was identical |
 
 ## What is not saved
 
