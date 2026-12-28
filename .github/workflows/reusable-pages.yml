@@ -1,0 +1,198 @@
+# Reusable workflow: build a static site, check its accessibility, and
+# deploy it to GitHub Pages. Showcase repositories call it from
+# .github/workflows/site.yml.
+
+name: Build, check and deploy site
+
+on:
+  workflow_call:
+    inputs:
+      build-command:
+        description: Shell command that builds the finished static site into site-dir.
+        type: string
+        required: true
+      site-dir:
+        description: Folder the build writes the finished site to. It must contain index.html.
+        type: string
+        default: _site
+      install-command:
+        description: Shell command that installs the showcase's dependencies. Runs before the build.
+        type: string
+        default: ""
+      python-version:
+        description: Python version to set up. Empty skips it.
+        type: string
+        default: "3.12"
+      r-version:
+        description: R version to set up, such as "release". Empty skips it.
+        type: string
+        default: ""
+      node-version:
+        description: Node.js version to set up. The accessibility check needs it.
+        type: string
+        default: "24"
+      data-artifact:
+        description: Name of an artifact from an earlier job, such as a data load, to download before the build. Empty skips it.
+        type: string
+        default: ""
+      data-dir:
+        description: Folder to download data-artifact into.
+        type: string
+        default: data
+      a11y-max-pages:
+        description: Most pages to check for accessibility. Pages are sampled evenly; index.html is always checked. 0 turns the check off.
+        type: number
+        default: 50
+      deploy:
+        description: Deploy to GitHub Pages after the checks pass.
+        type: boolean
+        default: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        if: inputs.python-version != ''
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ inputs.python-version }}
+
+      - name: Set up R
+        if: inputs.r-version != ''
+        uses: r-lib/actions/setup-r@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2
+        with:
+          r-version: ${{ inputs.r-version }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ inputs.node-version }}
+
+      - name: Install dependencies
+        if: inputs.install-command != ''
+        env:
+          INSTALL_COMMAND: ${{ inputs.install-command }}
+        run: bash -euo pipefail -c "$INSTALL_COMMAND"
+
+      - name: Download data
+        if: inputs.data-artifact != ''
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ inputs.data-artifact }}
+          path: ${{ inputs.data-dir }}
+
+      - name: Build site
+        env:
+          BUILD_COMMAND: ${{ inputs.build-command }}
+        run: bash -euo pipefail -c "$BUILD_COMMAND"
+
+      - name: Confirm the site was built
+        env:
+          SITE_DIR: ${{ inputs.site-dir }}
+        run: |
+          if [ ! -f "$SITE_DIR/index.html" ]; then
+            echo "::error::The build did not write $SITE_DIR/index.html"
+            exit 1
+          fi
+          echo "Site size: $(du -sh "$SITE_DIR" | cut -f1) (GitHub Pages limit: 1 GB)"
+
+      # This job holds no API keys. The scan catches anything that looks like
+      # a key and reached the site through the data or the build.
+      - uses: quantdt/showcase-template/.github/actions/setup-gitleaks@main
+
+      - name: Scan the built site for secrets
+        env:
+          SITE_DIR: ${{ inputs.site-dir }}
+        run: |
+          config=()
+          if [ -f .gitleaks.toml ]; then config=(--config .gitleaks.toml); fi
+          gitleaks dir "${config[@]}" --redact --no-banner --verbose --exit-code 1 "$SITE_DIR"
+
+      - name: Check accessibility (WCAG 2 AA, axe and HTML_CodeSniffer)
+        if: inputs.a11y-max-pages > 0
+        env:
+          SITE_DIR: ${{ inputs.site-dir }}
+          MAX_PAGES: ${{ inputs.a11y-max-pages }}
+          A11Y_DIR: ${{ runner.temp }}/a11y
+          PUPPETEER_SKIP_DOWNLOAD: "true"
+        run: |
+          # Use the Chrome already installed on GitHub's Ubuntu runners.
+          CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || true)"
+          if [ -z "$CHROME_PATH" ]; then
+            echo "::error::No Chrome found on this runner for the accessibility check"
+            exit 1
+          fi
+          export CHROME_PATH
+          echo "Using $("$CHROME_PATH" --version)"
+
+          npm install --no-save --no-package-lock --no-audit --no-fund \
+            --prefix "$A11Y_DIR" pa11y-ci@5.0.0 http-server@14.1.1
+
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+
+          site = Path(os.environ["SITE_DIR"])
+          limit = int(os.environ["MAX_PAGES"])
+          pages = sorted(p.relative_to(site).as_posix() for p in site.rglob("*.html"))
+          pages.remove("index.html")
+          if len(pages) > limit - 1:
+              step = len(pages) / max(limit - 1, 1)
+              pages = [pages[int(i * step)] for i in range(limit - 1)]
+          pages.insert(0, "index.html")
+
+          def url(page):
+              path = page[: -len("index.html")] if page.endswith("index.html") else page
+              return "http://127.0.0.1:8080/" + path
+
+          config = {
+              "defaults": {
+                  "standard": "WCAG2AA",
+                  "runners": ["axe", "htmlcs"],
+                  "timeout": 60000,
+                  "chromeLaunchConfig": {
+                      "executablePath": os.environ["CHROME_PATH"],
+                      "args": ["--no-sandbox", "--disable-dev-shm-usage"],
+                  },
+              },
+              "urls": [url(p) for p in pages],
+          }
+          out = Path(os.environ["A11Y_DIR"]) / "pa11yci.json"
+          out.write_text(json.dumps(config, indent=2), encoding="utf-8")
+          print(f"Checking {len(pages)} page(s)")
+          PY
+
+          "$A11Y_DIR/node_modules/.bin/http-server" "$SITE_DIR" -a 127.0.0.1 -p 8080 -s &
+          for _ in $(seq 1 30); do
+            curl -sf http://127.0.0.1:8080/ > /dev/null && break
+            sleep 1
+          done
+          "$A11Y_DIR/node_modules/.bin/pa11y-ci" --config "$A11Y_DIR/pa11yci.json"
+
+      - name: Upload site for GitHub Pages
+        if: inputs.deploy
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: ${{ inputs.site-dir }}
+
+  deploy:
+    if: inputs.deploy
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

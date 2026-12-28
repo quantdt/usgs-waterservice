@@ -1,0 +1,24 @@
+# gitleaks rules for QDT showcases: gitleaks' built-in rules, plus rules for
+# the federal data API keys, which are plain strings the built-in rules
+# do not recognize.
+
+title = "QDT showcase secret rules"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "federal-data-api-key"
+description = "API key for a federal data API (BLS, Census, SAM.gov, BEA, FRED, USGS, EPA AQS, api.data.gov), assigned to a named variable"
+regex = '''(?i)\b(?:bls|census|sam|samgov|sam_gov|bea|fred|usgs|aqs|epa|datagov|data_gov|api_data_gov|registration)[a-z0-9_.-]{0,20}?(?:key|userid|token)["']?\s*(?:=|:|=>)\s*["']?([a-z0-9-]{16,64})\b'''
+secretGroup = 1
+entropy = 3.0
+keywords = ["bls", "census", "sam", "bea", "fred", "usgs", "aqs", "epa", "datagov", "data_gov", "registration"]
+
+[[rules]]
+id = "api-key-in-url"
+description = "API key passed in a URL query string"
+regex = '''(?i)[?&](?:api_key|apikey|key|registrationkey|userid|token)=([a-z0-9-]{16,64})\b'''
+secretGroup = 1
+entropy = 3.0
+keywords = ["key=", "userid=", "token="]

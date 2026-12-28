@@ -1,0 +1,30 @@
+{
+  "name": "SHOWCASE_NAME",
+  "description": "One sentence: the problem this showcase solves.",
+  "organization": "Quantitative Data Technologies",
+  "repositoryURL": "https://github.com/quantdt/REPOSITORY",
+  "homepageURL": "https://quantdt.github.io/REPOSITORY/",
+  "vcs": "git",
+  "status": "Development",
+  "version": "0.1.0",
+  "permissions": {
+    "licenses": [
+      {
+        "name": "Apache-2.0",
+        "URL": "https://www.apache.org/licenses/LICENSE-2.0"
+      }
+    ],
+    "usageType": "openSource"
+  },
+  "languages": [],
+  "tags": [],
+  "laborHours": 0,
+  "contact": {
+    "URL": "https://www.quantdt.com"
+  },
+  "date": {
+    "created": "YYYY-MM-DD",
+    "lastModified": "YYYY-MM-DD",
+    "metadataLastUpdated": "YYYY-MM-DD"
+  }
+}

@@ -1,0 +1,17 @@
+# Generates an SBOM on every push to main, and attaches one to every
+# published release.
+
+name: SBOM
+
+on:
+  push:
+    branches: [main]
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  sbom:
+    uses: quantdt/showcase-template/.github/workflows/reusable-sbom.yml@main
+    permissions:
+      contents: write

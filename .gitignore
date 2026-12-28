@@ -1,0 +1,47 @@
+# Secrets: API keys live in GitHub Actions secrets, never in git
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+renv/library/
+renv/staging/
+
+# Node (USWDS assets)
+node_modules/
+
+# Quarto and site builds: published as an Actions artifact, never committed
+_site/
+_freeze/
+.quarto/
+site/build/
+
+# Local data working copies (commit only small, stable outputs)
+data/raw/
+data/tmp/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*~

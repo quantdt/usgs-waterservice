@@ -1,0 +1,15 @@
+# Cloud Foundry manifest, so an agency can deploy this app on cloud.gov.
+# QDT does not host on cloud.gov. Describe this showcase as "cloud.gov-ready".
+# Delete this file if the showcase has no web app.
+---
+applications:
+  - name: REPOSITORY
+    memory: 256M
+    instances: 1
+    buildpacks:
+      - python_buildpack
+    command: gunicorn --bind 0.0.0.0:$PORT "app:create_app()"
+    # Bind the database and secrets as cloud.gov services, for example:
+    # services:
+    #   - REPOSITORY-db
+    #   - REPOSITORY-secrets

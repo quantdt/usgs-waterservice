@@ -1,0 +1,80 @@
+# Builds, checks and deploys this showcase's site to GitHub Pages.
+# The steps live in the template's reusable workflow, so fixes there reach
+# every showcase. Set the commands below when you create a showcase.
+
+name: Site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "23 7 * * *" # nightly at 07:23 UTC; change to suit the data's release schedule
+  workflow_dispatch:
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  # Optional: load data in its own job, the only job that gets API keys.
+  # To use it:
+  #   1. Create a `data` environment (Settings > Environments) that only the
+  #      main branch can use, and add the keys there as environment secrets.
+  #   2. Uncomment this job, and the `if`, `needs` and `data-artifact` lines
+  #      marked below in the site job.
+  #
+  # load-data:
+  #   if: github.repository != 'quantdt/showcase-template' && github.event_name != 'pull_request'
+  #   runs-on: ubuntu-latest
+  #   environment: data
+  #   permissions:
+  #     contents: read
+  #   steps:
+  #     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+  #       with:
+  #         persist-credentials: false
+  #     - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+  #       with:
+  #         python-version: "3.12"
+  #     - name: Load data
+  #       # Name each key here; never pass all secrets. The loader must not
+  #       # print request URLs, or save them with the key in them.
+  #       env:
+  #         EXAMPLE_API_KEY: ${{ secrets.EXAMPLE_API_KEY }}
+  #       run: python -m pip install -r requirements.txt && python scripts/load_data.py --out data
+  #     - name: Check the data for key values
+  #       uses: quantdt/showcase-template/.github/actions/leak-check@main
+  #       with:
+  #         paths: data
+  #         env-names: EXAMPLE_API_KEY
+  #       env:
+  #         EXAMPLE_API_KEY: ${{ secrets.EXAMPLE_API_KEY }}
+  #     # Artifacts in a public repository can be downloaded by any signed-in
+  #     # GitHub user, so they hold only checked, public data.
+  #     - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+  #       with:
+  #         name: data
+  #         path: data
+  #         retention-days: 3
+
+  site:
+    # Runs in showcase repositories only, not in the template itself.
+    if: github.repository != 'quantdt/showcase-template'
+    # With load-data, use this `if` instead, so a failed data load stops the
+    # deploy, and pull requests still build (without fresh data):
+    # if: >-
+    #   !cancelled() && github.repository != 'quantdt/showcase-template' &&
+    #   (needs.load-data.result == 'success' || github.event_name == 'pull_request')
+    # needs: load-data
+    uses: quantdt/showcase-template/.github/workflows/reusable-pages.yml@main
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    with:
+      install-command: ""
+      build-command: echo "::error::Set build-command in .github/workflows/site.yml" && exit 1
+      site-dir: _site
+      # data-artifact: ${{ needs.load-data.result == 'success' && 'data' || '' }}
+      deploy: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}

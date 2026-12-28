@@ -1,0 +1,93 @@
+# Tests the template's reusable workflows and actions.
+# Runs in the template repository only. Delete this file and tests/ in a
+# showcase repository.
+
+name: Template self-test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  site-workflow:
+    if: github.repository == 'quantdt/showcase-template'
+    uses: ./.github/workflows/reusable-pages.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    with:
+      python-version: ""
+      build-command: mkdir -p _site && cp -r tests/fixture-site/. _site/
+      deploy: false
+
+  secret-checks:
+    if: github.repository == 'quantdt/showcase-template'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Fake keys are made at run time, never committed, and masked in logs.
+      - name: Make test files with fake keys
+        run: |
+          FAKE_KEY="$(python3 -c 'import secrets; print(secrets.token_hex(16))')"
+          echo "::add-mask::$FAKE_KEY"
+          echo "FAKE_KEY=$FAKE_KEY" >> "$GITHUB_ENV"
+          t="$RUNNER_TEMP/secret-tests"
+          mkdir -p "$t/clean" "$t/value-leak" "$t/url-leak" "$t/named-key"
+          echo "Public data only." > "$t/clean/data.csv"
+          printf 'id,value\n1,%s\n' "$FAKE_KEY" > "$t/value-leak/data.csv"
+          echo "https://api.example.gov/v1/data?api_key=$FAKE_KEY&limit=10" > "$t/url-leak/requests.log"
+          echo "CENSUS_API_KEY=$FAKE_KEY" > "$t/named-key/settings.txt"
+
+      - name: "leak-check: clean files pass"
+        uses: ./.github/actions/leak-check
+        with:
+          paths: ${{ runner.temp }}/secret-tests/clean
+          env-names: FAKE_KEY
+
+      - name: "leak-check: a key value in a data file fails"
+        id: value_leak
+        continue-on-error: true
+        uses: ./.github/actions/leak-check
+        with:
+          paths: ${{ runner.temp }}/secret-tests/value-leak
+          env-names: FAKE_KEY
+
+      - uses: ./.github/actions/setup-gitleaks
+
+      - name: "gitleaks: clean files pass"
+        run: gitleaks dir --config .gitleaks.toml --redact --no-banner --exit-code 1 "$RUNNER_TEMP/secret-tests/clean"
+
+      - name: "gitleaks: a key in a URL fails"
+        id: url_leak
+        continue-on-error: true
+        run: gitleaks dir --config .gitleaks.toml --redact --no-banner --exit-code 1 "$RUNNER_TEMP/secret-tests/url-leak"
+
+      - name: "gitleaks: a named federal API key fails"
+        id: named_key
+        continue-on-error: true
+        run: gitleaks dir --config .gitleaks.toml --redact --no-banner --exit-code 1 "$RUNNER_TEMP/secret-tests/named-key"
+
+      - name: Confirm every planted key was caught
+        env:
+          VALUE_LEAK: ${{ steps.value_leak.outcome }}
+          URL_LEAK: ${{ steps.url_leak.outcome }}
+          NAMED_KEY: ${{ steps.named_key.outcome }}
+        run: |
+          echo "leak-check on a key value: $VALUE_LEAK"
+          echo "gitleaks on a key in a URL: $URL_LEAK"
+          echo "gitleaks on a named key: $NAMED_KEY"
+          for outcome in "$VALUE_LEAK" "$URL_LEAK" "$NAMED_KEY"; do
+            if [ "$outcome" != "failure" ]; then
+              echo "::error::A planted fake key was not caught"
+              exit 1
+            fi
+          done
+          echo "All planted fake keys were caught."
