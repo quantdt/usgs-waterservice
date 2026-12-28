@@ -1,39 +1,39 @@
-# Keeping keys and data safe
+# How to keep keys and data safe
 
-This repository is public, so its code, history, workflow logs and workflow artifacts can be read by anyone. The one secret it uses, a USGS Water Data API key, must never appear in any of them.
+This repository is public. So each person can read its code, history, workflow logs and workflow artifacts. The repository uses one secret, a USGS Water Data API key. This key must never be in these items.
 
 ## The API key
 
-- **What it is for:** the key raises the Water Data APIs' hourly request limit. The APIs also work without it, and WaterServices never needs one.
-- **Where it lives:** as the environment secret `USGS_API_KEY` in this repository's `data` environment on GitHub, and nowhere else. On a developer's computer it can be set in a `.env` file, which git ignores; `.env.example` lists the name without a value.
-- **How it is sent:** only in the `X-Api-Key` request header, never as the `api_key` URL parameter. So it cannot end up in a saved URL, a log line or a manifest.
-- **What is saved:** response headers only, never request headers. The manifest records whether a key was used (`api_key_used`), not the key.
-- **Defense in depth:** the capture tool's `redact()` replaces any `api_key`, `apikey` or `key` URL parameter with `REDACTED` before a URL is printed or saved, in case a key is ever passed that way by mistake.
+- **Its purpose:** the key gives a higher limit for the number of requests to the Water Data APIs each hour. The APIs also operate without a key, and WaterServices never needs a key.
+- **Its location:** the environment secret `USGS_API_KEY`, in the `data` environment of this repository on GitHub. The key is not in other locations. On the computer of a developer, you can put the key in a `.env` file. Git does not keep this file. `.env.example` gives the name of the key without a value.
+- **How the programs send it:** only in the `X-Api-Key` request header, and never as the `api_key` URL parameter. So the key cannot go into a saved URL, a log line or a manifest.
+- **What the programs save:** only the response headers, and never the request headers. The manifest keeps a record of whether the program used a key (`api_key_used`). It does not keep the key.
+- **An extra protection:** the capture tool has a function, `redact()`. Before the tool shows or saves a URL, this function replaces the value of an `api_key`, `apikey` or `key` URL parameter with `REDACTED`. This protects the key if a person puts it in a URL by mistake.
 
 ## Who can use the key
 
-- Only workflows running from the `master` branch can use the `data` environment.
-- Only the Capture and Scheduled check jobs name `USGS_API_KEY`. The site, tests, SBOM and secret-scan jobs get no keys.
-- Workflows started by pull requests never receive secrets.
-- Every third-party action is pinned to a full commit ID, so a hijacked action version cannot run with access to the key.
+- Only workflows that run from the `master` branch can use the `data` environment.
+- Only the Capture job and the Scheduled check job use `USGS_API_KEY`. The site, tests, SBOM and secret scan jobs get no keys.
+- A workflow that a pull request starts never gets secrets.
+- Each third-party action has a full commit ID. So if a person changes a version of an action, that version cannot run with the key.
 
-## Checks on every change
+## Checks on each change
 
-| Check | When | What it catches |
+| Check | When | What it finds |
 | --- | --- | --- |
-| gitleaks, full history | Every push and pull request, and weekly | Keys committed anywhere in the history. `.gitleaks.toml` adds rules for federal data API keys, keys in URLs, and keys in `X-Api-Key` headers |
-| Leak check on a capture or check result | In the Capture and Scheduled check jobs, before anything is committed | The exact value of `USGS_API_KEY`, as is or URL-encoded, in any saved file |
-| gitleaks, built site | Before the documentation site is published | Anything that looks like a key in the published pages |
-| Tests | Locally and in CI | A saved URL containing a key |
+| gitleaks, full history | Each push and each pull request, and each week | Keys that a person committed in the history. `.gitleaks.toml` adds rules for federal data API keys, keys in URLs, and keys in `X-Api-Key` headers |
+| Leak check on a capture or a check result | In the Capture job and the Scheduled check job, before the job commits a file | The exact value of `USGS_API_KEY`, as it is or URL-encoded, in a saved file |
+| gitleaks, published site | Before the workflow publishes the documentation site | Text that is similar to a key in the published pages |
+| Tests | On a computer and in CI | A saved URL that contains a key |
 
-## If the key leaks
+## If a person sees the key
 
-1. Ask for a new key at [api.waterdata.usgs.gov/signup](https://api.waterdata.usgs.gov/signup/); the old one should then be treated as public.
+1. Ask for a new key at [api.waterdata.usgs.gov/signup](https://api.waterdata.usgs.gov/signup/). Then think of the old key as public.
 2. Replace `USGS_API_KEY` in the `data` environment.
-3. Find and fix the cause before the next capture or check runs.
+3. Find the cause and correct it before the next capture or the next check.
 
-Rewriting git history does not remove a pushed key, because GitHub keeps old commits and caches. Replacing the key is what makes a leak harmless.
+If you write the git history again, GitHub still keeps the old commits and the cache. So a new history does not remove a key that a person pushed. A new key makes the old key safe.
 
 ## The data
 
-All data in this repository is public USGS data, which is in the public domain. No personal data is requested, stored or shown.
+All the data in this repository is public USGS data, and it is in the public domain. The project does not ask for, keep or show personal data.

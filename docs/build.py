@@ -29,10 +29,10 @@ PAGES = [
     ("migrated-scripts.md", "Migrated scripts"),
     ("comparison.md", "Comparison report"),
     ("check.md", "Scheduled check"),
-    ("findings.md", "Findings"),
+    ("findings.md", "Results"),
     ("migration-guide.md", "Migration guide"),
     ("security.md", "Keys and data"),
-    ("running.md", "Running it"),
+    ("running.md", "How to run it"),
 ]
 
 PAGE = """<!DOCTYPE html>
@@ -58,7 +58,7 @@ PAGE = """<!DOCTYPE html>
 </main>
 <footer>
 <p>Built by Quantitative Data Technologies (QDT) with public USGS data. Not affiliated with or endorsed by the U.S. Geological Survey.</p>
-<p>This page is built from <a href="{source}">docs/{md}</a>. Code: <a href="{repo}">{repo_name}</a>, Apache License 2.0.</p>
+<p>The source of this page is <a href="{source}"><code>docs/{md}</code></a>. The code is in <a href="{repo}">{repo_name}</a>, with the Apache License 2.0.</p>
 </footer>
 </body>
 </html>

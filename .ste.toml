@@ -1,0 +1,27 @@
+# Settings for the STE check (.github/actions/ste-check). See STYLE.md.
+
+# Files that the check does not read: glob patterns, relative to the root of
+# the repository. The check never reads LICENSE files. The saved captures and
+# check results are data, not documents, and have no Markdown or HTML.
+exclude = []
+
+# Technical names: the names of things in this repository's subject field.
+# The check accepts these names as they are, so the "-ing" check and the word
+# checks do not look at them. Use each name the same way each time.
+technical_names = [
+  "connecting words",
+  "daylight saving time",
+  "line endings",
+  "monitoring location",
+  "monitoring locations",
+  "monitoring-location",
+  "moving average",
+  "operating system",
+  "private vulnerability reporting",
+  "reading",
+  "readings",
+  "secret scanning",
+  "settings",
+  "spelling",
+  "writing rules",
+]

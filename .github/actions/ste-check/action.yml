@@ -1,0 +1,36 @@
+name: Check documents against the STE writing rules
+description: >
+  Checks Markdown and HTML files against the measurable rules of ASD-STE100
+  Simplified Technical English, as STYLE.md gives them. Errors fail the step.
+  Warnings show as annotations. The check cannot examine word choice against
+  the STE dictionary: a person must do that.
+
+inputs:
+  paths:
+    description: Files or folders to check, separated by spaces or new lines.
+    required: false
+    default: "."
+  strict:
+    description: Set to "true" to fail on warnings too.
+    required: false
+    default: "false"
+  config:
+    description: Settings file with technical names and excluded paths. The step ignores it if it does not exist.
+    required: false
+    default: .ste.toml
+
+runs:
+  using: composite
+  steps:
+    - name: Check the documents
+      shell: bash
+      env:
+        STE_PATHS: ${{ inputs.paths }}
+        STE_STRICT: ${{ inputs.strict }}
+        STE_CONFIG: ${{ inputs.config }}
+      run: |
+        args=()
+        if [ "$STE_STRICT" = "true" ]; then args+=(--strict); fi
+        if [ -f "$STE_CONFIG" ]; then args+=(--config "$STE_CONFIG"); else args+=(--no-config); fi
+        read -r -a paths <<< "$(echo "$STE_PATHS" | tr '\n' ' ')"
+        python3 "$GITHUB_ACTION_PATH/ste_check.py" "${args[@]}" "${paths[@]}"

@@ -19,30 +19,30 @@
 <li><a href="migrated-scripts.html" aria-current="page">Migrated scripts</a></li>
 <li><a href="comparison.html">Comparison report</a></li>
 <li><a href="check.html">Scheduled check</a></li>
-<li><a href="findings.html">Findings</a></li>
+<li><a href="findings.html">Results</a></li>
 <li><a href="migration-guide.html">Migration guide</a></li>
 <li><a href="security.html">Keys and data</a></li>
-<li><a href="running.html">Running it</a></li>
+<li><a href="running.html">How to run it</a></li>
 </ul>
 </nav>
 </header>
 <main id="main">
 <h1 id="migrated-scripts">Migrated scripts</h1>
-<p>The three scripts in <a href="https://github.com/quantdt/usgs-waterservice/tree/master/migrated"><code>migrated/</code></a> do the same jobs as the <a href="legacy-scripts.html">legacy scripts</a>, using the USGS Water Data APIs instead of WaterServices. Each writes the same output file, so anything downstream keeps working. The <a href="comparison.html">comparison report</a> checks their outputs against the saved legacy outputs and explains every difference.</p>
-<p>Each migrated script keeps the legacy script's summary rules and changes only how data is requested and read. Like the legacy scripts, each can run live or from a saved capture:</p>
+<p>The three scripts in <a href="https://github.com/quantdt/usgs-waterservice/tree/master/migrated"><code>migrated/</code></a> do the same work as the <a href="legacy-scripts.html">legacy scripts</a>, but they use the USGS Water Data APIs and not WaterServices. Each script writes the same output file, so the programs that use the files continue to operate. The <a href="comparison.html">comparison report</a> compares their outputs with the saved legacy outputs, and it explains each difference.</p>
+<p>Each migrated script keeps the summary rules of the legacy script. It changes only how it asks for the data and how it reads the data. The migrated scripts can use the live APIs or a saved capture, as the legacy scripts can:</p>
 <pre><code>python -m migrated.daily_flow --out daily_flow_summary.csv
 python -m migrated.daily_flow --raw-dir captures/2026-12-28-actions/raw --out daily_flow_summary.csv
 </code></pre>
 <h2 id="the-shared-client-waterdatapy">The shared client: <code>waterdata.py</code></h2>
-<p><a href="https://github.com/quantdt/usgs-waterservice/blob/master/migrated/waterdata.py"><code>migrated/waterdata.py</code></a> holds what all three scripts need from the new APIs:</p>
+<p><a href="https://github.com/quantdt/usgs-waterservice/blob/master/migrated/waterdata.py"><code>migrated/waterdata.py</code></a> contains the functions that the three scripts need for the new APIs:</p>
 <ul>
-<li><strong>The API key</strong>, read from the <code>USGS_API_KEY</code> environment variable and sent in the <code>X-Api-Key</code> header, never in a URL.</li>
-<li><strong>Retries</strong> for rate limits (HTTP 429) and server errors, with a growing wait. Certificate errors are not retried.</li>
-<li><strong>Paging</strong>: it follows each response's <code>next</code> link until there is none, asking for up to 10,000 records a page.</li>
-<li><strong>Saved responses</strong>: <code>saved_pages()</code> reads a capture's <code>raw/</code> files in name order, so the scripts run the same way offline.</li>
+<li><strong>The API key.</strong> It reads the key from the <code>USGS_API_KEY</code> environment variable and sends it in the <code>X-Api-Key</code> header. It never puts the key in a URL.</li>
+<li><strong>Retries.</strong> If a request fails because of a rate limit (HTTP 429) or a server error, it waits and tries again. Each wait is longer than the wait before it. It does not try again after a certificate error.</li>
+<li><strong>Pages.</strong> It asks for a maximum of 10,000 records on each page. It follows the <code>next</code> link of each response until there is no <code>next</code> link.</li>
+<li><strong>Saved responses.</strong> <code>saved_pages()</code> reads the <code>raw/</code> files of a capture in the sequence of their names. So the scripts operate the same way without a network connection.</li>
 </ul>
 <h2 id="daily_flowpy-annual-streamflow-from-daily-values"><code>daily_flow.py</code>: annual streamflow from daily values</h2>
-<p><strong>Requests:</strong> one per gage, to <code>collections/daily/items</code>:</p>
+<p><strong>Requests:</strong> one request for each gage, to <code>collections/daily/items</code>:</p>
 <table>
 <thead>
 <tr>
@@ -69,30 +69,30 @@ python -m migrated.daily_flow --raw-dir captures/2026-12-28-actions/raw --out da
 </tr>
 </tbody>
 </table>
-<p><strong>What changed from the legacy script:</strong></p>
+<p><strong>Changes from the legacy script:</strong></p>
 <ul>
-<li>one request per gage instead of one for all three;</li>
-<li>each day is a separate GeoJSON feature, with the value as text, converted to a number;</li>
-<li>records are sorted, because the API returned them in no date order;</li>
-<li>"approved" comes from <code>approval_status</code> instead of the qualifier code <code>A</code>.</li>
+<li>It sends one request for each gage, not one request for the three gages.</li>
+<li>Each day is a separate GeoJSON feature. The value is text, and the script changes it to a number.</li>
+<li>The script puts the records in sequence by date, because the API sent them in a random sequence.</li>
+<li>The status "approved" comes from <code>approval_status</code>, and not from the qualifier code <code>A</code>.</li>
 </ul>
-<p><strong>Result:</strong> the output is identical to the legacy output, all 30 rows.</p>
+<p><strong>Result:</strong> the output is identical to the legacy output, in all 30 rows.</p>
 <h2 id="continuouspy-daily-peaks-from-15-minute-readings"><code>continuous.py</code>: daily peaks from 15-minute readings</h2>
-<p><strong>Requests:</strong> one per gage and parameter (discharge <code>00060</code> and gage height <code>00065</code>), to <code>collections/continuous/items</code>, with <code>time</code> set to the requested window converted to UTC: <code>2024-04-01T04:00:00Z/2024-05-01T03:59:00Z</code>.</p>
-<p><strong>What changed from the legacy script:</strong></p>
+<p><strong>Requests:</strong> one request for each gage and parameter (discharge <code>00060</code> and gage height <code>00065</code>), to <code>collections/continuous/items</code>. The <code>time</code> parameter is the requested window in UTC: <code>2024-04-01T04:00:00Z/2024-05-01T03:59:00Z</code>.</p>
+<p><strong>Changes from the legacy script:</strong></p>
 <ul>
-<li><strong>Time zones.</strong> The new API gives times in UTC. The script converts the window to UTC for the request, and converts each reading back to Eastern time (<code>America/New_York</code>, which handles daylight saving) before counting it toward a day. All three gages are in Virginia, and their monitoring-location records say they use daylight saving time.</li>
-<li><strong>The window is applied exactly</strong>, April 1 00:00 to April 30 23:59 Eastern. Because WaterServices returned that window one hour early, the legacy output has a March 31 row and only 92 readings on April 30. The migrated output has no March 31 row and 96 readings on April 30. The day's highest and lowest readings are the same in both.</li>
-<li><strong>Series identifiers.</strong> WaterServices named each series by a numeric method ID. The new API uses a <code>time_series_id</code>, so the migrated output has a <code>time_series_id</code> column in its place.</li>
+<li><strong>Time zones.</strong> The new API gives times in UTC. The script changes the window to UTC for the request. Then it changes each reading back to Eastern time before it counts the reading for a day. It uses the time zone <code>America/New_York</code>, which includes daylight saving time. The three gages are in Virginia, and their monitoring-location records say that they use daylight saving time.</li>
+<li><strong>The script uses exactly the requested window</strong>, April 1 00:00 to April 30 23:59 Eastern time. WaterServices sent that window one hour early. So the legacy output has a March 31 row, and only 92 readings on April 30. The migrated output has no March 31 row, and 96 readings on April 30. The highest reading and the lowest reading of each day are the same in the two outputs.</li>
+<li><strong>Series identifiers.</strong> WaterServices used a numeric method ID as the name of each series. The new API uses a <code>time_series_id</code>. So the migrated output has a <code>time_series_id</code> column in place of the method ID.</li>
 </ul>
 <h2 id="site_infopy-gage-descriptions"><code>site_info.py</code>: gage descriptions</h2>
-<p><strong>Requests:</strong> one per gage, to <code>collections/monitoring-locations/items/USGS-&lt;gage&gt;</code>.</p>
-<p><strong>What changed from the legacy script:</strong> every field is renamed. The script maps them back to the WaterServices names, so downstream reports can read the output unchanged:</p>
+<p><strong>Requests:</strong> one request for each gage, to <code>collections/monitoring-locations/items/USGS-&lt;gage&gt;</code>.</p>
+<p><strong>Changes from the legacy script:</strong> each field has a new name. The script gives each field its WaterServices name again. So the reports that use the output can read it with no changes:</p>
 <table>
 <thead>
 <tr>
 <th scope="col">Output column</th>
-<th scope="col">Comes from</th>
+<th scope="col">Source</th>
 <th scope="col">Note</th>
 </tr>
 </thead>
@@ -110,12 +110,12 @@ python -m migrated.daily_flow --raw-dir captures/2026-12-28-actions/raw --out da
 <tr>
 <td><code>dec_lat_va</code>, <code>dec_long_va</code></td>
 <td><code>geometry.coordinates</code></td>
-<td>GeoJSON gives longitude first. Full precision is kept</td>
+<td>GeoJSON gives the longitude first. The script keeps all the decimal places</td>
 </tr>
 <tr>
 <td><code>dec_coord_datum_cd</code></td>
 <td><em>(none)</em></td>
-<td>Left empty: the new API gives no datum for these coordinates, and guessing one would be wrong</td>
+<td>Empty. The new API gives no datum for these coordinates, and a guess can be wrong</td>
 </tr>
 <tr>
 <td><code>state_cd</code>, <code>county_cd</code></td>
@@ -124,18 +124,18 @@ python -m migrated.daily_flow --raw-dir captures/2026-12-28-actions/raw --out da
 </tr>
 <tr>
 <td><code>huc_cd</code></td>
-<td>first 8 digits of <code>hydrologic_unit_code</code></td>
-<td>The new code has 12 digits; the first 8 match the old code</td>
+<td>The first 8 digits of <code>hydrologic_unit_code</code></td>
+<td>The new code has 12 digits. The first 8 digits are the same as the old code</td>
 </tr>
 <tr>
 <td><code>drain_area_va</code></td>
 <td><code>drainage_area</code></td>
-<td>Written without a trailing <code>.0</code>, as WaterServices did</td>
+<td>The script does not write <code>.0</code> at the end, as WaterServices did not</td>
 </tr>
 <tr>
 <td><code>alt_va</code></td>
 <td><code>altitude</code></td>
-<td>Same number, without the leading space WaterServices added</td>
+<td>The same number, without the space that WaterServices added before it</td>
 </tr>
 <tr>
 <td><code>alt_datum_cd</code></td>
@@ -144,17 +144,17 @@ python -m migrated.daily_flow --raw-dir captures/2026-12-28-actions/raw --out da
 </tr>
 </tbody>
 </table>
-<p><strong>Result:</strong> the values agree. The differences are extra decimal places in the coordinates, the empty coordinate datum, and the leading space in the old altitude. Each is explained in the <a href="comparison.html">comparison report</a>.</p>
-<h2 id="choices-that-were-made-on-purpose">Choices that were made on purpose</h2>
+<p><strong>Result:</strong> the values agree. The differences are the extra decimal places in the coordinates, the empty coordinate datum, and the space before the old altitude. The <a href="comparison.html">comparison report</a> explains each difference.</p>
+<h2 id="decisions">Decisions</h2>
 <ul>
-<li><strong>No new dependencies.</strong> The scripts use <code>requests</code> and pandas directly, so every request is visible in the code. The USGS <code>dataretrieval</code> package wraps the same APIs and is a reasonable alternative.</li>
-<li><strong>Same output files.</strong> Downstream users should not have to change anything except where they get the file from.</li>
-<li><strong>Fix, don't copy, the old quirk.</strong> The migrated continuous script asks for and applies the window the legacy script meant to ask for. The one-hour difference is explained, not reproduced.</li>
+<li><strong>No new dependencies.</strong> The scripts use <code>requests</code> and pandas directly, so you can see each request in the code. The USGS <code>dataretrieval</code> package uses the same APIs, and you can also use it.</li>
+<li><strong>The same output files.</strong> The users of the files must change only where they get the files.</li>
+<li><strong>Correct the old problem, and do not copy it.</strong> The migrated script for 15-minute readings asks for the window that the legacy script intended. It also uses exactly that window. The comparison explains the one-hour difference, and the migrated script does not copy it.</li>
 </ul>
 </main>
 <footer>
 <p>Built by Quantitative Data Technologies (QDT) with public USGS data. Not affiliated with or endorsed by the U.S. Geological Survey.</p>
-<p>This page is built from <a href="https://github.com/quantdt/usgs-waterservice/blob/master/docs/migrated-scripts.md">docs/migrated-scripts.md</a>. Code: <a href="https://github.com/quantdt/usgs-waterservice">quantdt/usgs-waterservice</a>, Apache License 2.0.</p>
+<p>The source of this page is <a href="https://github.com/quantdt/usgs-waterservice/blob/master/docs/migrated-scripts.md"><code>docs/migrated-scripts.md</code></a>. The code is in <a href="https://github.com/quantdt/usgs-waterservice">quantdt/usgs-waterservice</a>, with the Apache License 2.0.</p>
 </footer>
 </body>
 </html>

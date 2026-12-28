@@ -1,27 +1,27 @@
 # USGS WaterServices migration, with proof
 
-A worked example of moving code off the USGS WaterServices APIs, which USGS shuts down on **February 22, 2027**, to the new [USGS Water Data APIs](https://api.waterdata.usgs.gov/), and proving the results still match.
+This repository is a worked example. It moves code from the USGS WaterServices APIs to the new [USGS Water Data APIs](https://api.waterdata.usgs.gov/), and it shows that the results stay the same. USGS stops WaterServices on **February 22, 2027**.
 
 > Built by Quantitative Data Technologies (QDT) with public USGS data. Not affiliated with or endorsed by the U.S. Geological Survey.
 
-USGS built and tested the new APIs, but [users must migrate their own code](https://waterdata.usgs.gov/blog/api-waterservices-decom). The migration is more than a URL change: fields are renamed, times are in UTC, and each observation is its own record. A migrated script can run without errors and still give different numbers. This repository shows that user-side work, and the evidence that the numbers still agree.
+USGS made and tested the new APIs, but [users must migrate their own code](https://waterdata.usgs.gov/blog/api-waterservices-decom). The migration is more than a change to a URL. The new APIs use different field names and give times in UTC. Each observation is a separate record. A migrated script can run without errors and still give different numbers. This repository shows the work that a user must do, and the evidence that the numbers are the same.
 
-**Status:** the old WaterServices outputs are saved (December 28, 2026), on QDT's computer and again by [GitHub Actions](https://github.com/quantdt/usgs-waterservice/actions/runs/52221686880), with identical data. The migrated scripts, the comparison report and the weekly scheduled check are done; the runbook is in draft.
+**Status:** QDT saved the old WaterServices outputs on December 28, 2026. It saved them on QDT's computer, and again with [GitHub Actions](https://github.com/quantdt/usgs-waterservice/actions/runs/52221686880). The two sets of data are identical. The migrated scripts, the comparison report and the weekly scheduled check are complete. The runbook is a draft.
 
-**Documentation:** [docs/](docs/index.md), also published at <https://quantdt.github.io/usgs-waterservice/>.
+**Documentation:** [docs/](docs/index.md). The documentation is also on the web at <https://quantdt.github.io/usgs-waterservice/>.
 
-## What is here
+## Contents
 
-| Path | What it is |
+| Path | Contents |
 | --- | --- |
-| `legacy/` | Three legacy scripts that call WaterServices: daily values (`daily_flow.py`, `/dv`), continuous 15-minute readings (`continuous.py`, `/iv`), and gage descriptions (`site_info.py`, `/site`). QDT wrote them to represent typical analyst code; they are not USGS code. |
-| `migrated/` | The same three scripts on the USGS Water Data APIs, writing the same output files. |
-| `compare/compare.py` | Compares legacy and migrated results value by value, explains every difference with a written rule, and generates [docs/comparison.md](docs/comparison.md). |
-| `compare/check.py`, `checks/` | The weekly scheduled check: reruns the migrated scripts against the live APIs, compares them with the saved legacy outputs, and records each result in `checks/`. |
-| `capture/capture.py` | Saves the old and new systems' responses on the same day, with request URLs, times, response headers and SHA-256 checksums, then runs each legacy script on its saved response. |
-| `captures/<date>-<where>/` | Each saved capture: `raw/` responses, `outputs/legacy/` script results, `manifest.json` and `SHA256SUMS`. These files are the evidence and are never edited. |
-| `tests/` | Checks that every saved file matches its checksum, that the legacy outputs rebuild from the saved responses with no network access, and that the HTML docs match their Markdown. |
-| `docs/` | Detailed documentation in Markdown, and HTML built from it by `docs/build.py`. |
+| `legacy/` | Three legacy scripts that use WaterServices: daily values (`daily_flow.py`, `/dv`), 15-minute readings (`continuous.py`, `/iv`), and gage descriptions (`site_info.py`, `/site`). QDT wrote them as examples of typical analyst code. They are not USGS code. |
+| `migrated/` | The same three scripts for the USGS Water Data APIs. They write the same output files. |
+| `compare/compare.py` | Compares each legacy value and each legacy result with its migrated equivalent. Gives a written explanation for each difference, and makes [docs/comparison.md](docs/comparison.md). |
+| `compare/check.py`, `checks/` | The weekly scheduled check. It runs the migrated scripts again with the live APIs and compares the results with the saved legacy outputs. It keeps each result in `checks/`. |
+| `capture/capture.py` | Saves the responses of the old and the new systems on the same day. It keeps the request URL, time, response headers and SHA-256 checksum of each response. Then it runs each legacy script on its saved response. |
+| `captures/<date>-<where>/` | Each saved capture: `raw/` responses, `outputs/legacy/` script results, `manifest.json` and `SHA256SUMS`. These files are the evidence. Nobody changes them. |
+| `tests/` | Tests that each saved file agrees with its checksum. They also make the legacy outputs again from the saved responses, without a network connection, and they compare the HTML pages with their Markdown. |
+| `docs/` | Detailed documentation in Markdown. The program `docs/build.py` makes the HTML pages from it. |
 
 ## Gages and periods
 
@@ -31,20 +31,20 @@ USGS built and tested the new APIs, but [users must migrate their own code](http
 | 02037500 | James River near Richmond, VA |
 | 01668000 | Rappahannock River near Fredericksburg, VA |
 
-- **Daily values:** mean daily discharge, water years 2015–2024 (October 1, 2014 to September 30, 2024). All values are approved, so they will not be revised.
-- **Continuous readings:** 15-minute discharge and gage height for April 2024, Eastern Daylight Time.
+- **Daily values:** mean daily discharge for water years 2015–2024 (October 1, 2014 to September 30, 2024). All the values are approved, so USGS will not change them.
+- **15-minute readings:** discharge and gage height for April 2024, in Eastern Daylight Time.
 
-## Findings so far
+## Results
 
-From the saved captures (details in [docs/findings.md](docs/findings.md)):
+These results come from the saved captures. The details are in [`docs/findings.md`](docs/findings.md).
 
-- **Every value matches.** All 10,959 daily values and all 17,264 continuous readings that WaterServices returned have identical values in the new API.
-- **Every output difference is explained.** The migrated scripts' outputs differ from the legacy outputs in 24 places, each matched to a written explanation; the daily flow summary is identical. See the [comparison report](docs/comparison.md).
-- **The old continuous service returned readings one hour earlier than asked** (March 31 23:00 to April 30 22:45 EDT, for a request of April 1 00:00 to April 30 23:59 EDT). A correctly migrated script will therefore report different results for the first and last days than the legacy script did.
-- **The new API flags more**: the same 147 estimated days, with reasons such as ice or equipment, plus 2 days WaterServices showed as plainly approved.
-- **Records can arrive unsorted**, watershed codes grew from 8 to 12 digits, and coordinates come longitude first.
+- **All the values are the same.** WaterServices sent 10,959 daily values and 17,264 15-minute readings. Each of these has an identical value in the new API.
+- **Each difference in the outputs has an explanation.** The outputs of the migrated scripts are different from the legacy outputs in 24 places. Each difference has a written explanation. The daily flow summary is identical. Refer to the [comparison report](docs/comparison.md).
+- **The old service sent 15-minute readings one hour earlier than the request.** The request was for April 1 00:00 to April 30 23:59 EDT. WaterServices sent March 31 23:00 to April 30 22:45 EDT. So a correctly migrated script gives different results for the first day and the last day.
+- **The new API gives more flags.** It flags the same 147 estimated days, and gives a reason, for example ice or equipment. It also flags 2 days that WaterServices showed only as approved.
+- **Other changes:** the records can come in a random sequence. The watershed codes have 12 digits instead of 8. The coordinates show the longitude first.
 
-## Running it
+## How to run it
 
 ```
 python -m venv .venv
@@ -52,7 +52,11 @@ python -m venv .venv
 .venv/Scripts/python -m pytest
 ```
 
-To make a new capture: `python -m capture.capture --label local`. Set `USGS_API_KEY` to use a Water Data API key; it is sent in the `X-Api-Key` header and never saved. On a network that inspects secure connections, `pip install truststore` and add `--system-certs`.
+To make a new capture, run `python -m capture.capture --label local`. To use a Water Data API key, put it in the environment variable `USGS_API_KEY`. The program sends the key in the `X-Api-Key` header and does not save it. If your network examines secure connections, run `pip install truststore` and add `--system-certs`.
+
+## Writing rules
+
+All documents in this repository use ASD-STE100 Simplified Technical English. The rules are in [STYLE.md](STYLE.md).
 
 ## License
 

@@ -1,11 +1,11 @@
 # Security policy
 
-## Reporting a vulnerability
+## Tell us about a vulnerability
 
-Please report security issues privately, using GitHub's **Report a vulnerability** button on this repository's **Security** tab. Do not open a public issue.
+To tell us about a security problem, select **Report a vulnerability** on the **Security** tab of this repository. Only QDT can see this report. Do not open a public issue.
 
-We aim to acknowledge a report within 5 business days.
+We try to reply to each report in 5 business days or less.
 
 ## Scope
 
-This repository holds demonstration code that uses public data. It stores no personal data. API keys are held as GitHub Actions secrets and are never committed.
+This repository holds demonstration code that uses public data. It keeps no personal data. The API keys are in GitHub Actions secrets, and they are never in a commit.

@@ -1,0 +1,23 @@
+# Checks the Markdown and HTML documents against the STE writing rules in
+# STYLE.md. Errors fail the run. Warnings show as annotations.
+
+name: Docs style
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  ste-check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: quantdt/showcase-template/.github/actions/ste-check@main
+        with:
+          paths: .

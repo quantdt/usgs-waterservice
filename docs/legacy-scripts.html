@@ -19,17 +19,17 @@
 <li><a href="migrated-scripts.html">Migrated scripts</a></li>
 <li><a href="comparison.html">Comparison report</a></li>
 <li><a href="check.html">Scheduled check</a></li>
-<li><a href="findings.html">Findings</a></li>
+<li><a href="findings.html">Results</a></li>
 <li><a href="migration-guide.html">Migration guide</a></li>
 <li><a href="security.html">Keys and data</a></li>
-<li><a href="running.html">Running it</a></li>
+<li><a href="running.html">How to run it</a></li>
 </ul>
 </nav>
 </header>
 <main id="main">
 <h1 id="legacy-scripts">Legacy scripts</h1>
-<p>The three scripts in <a href="https://github.com/quantdt/usgs-waterservice/tree/master/legacy"><code>legacy/</code></a> stand in for the kind of code that agencies, consultants and researchers wrote against WaterServices: a request built from a few query parameters, a parser for the response, and a summary written to CSV. <strong>QDT wrote them for this project; they are not USGS code.</strong></p>
-<p>Each script was changed in one way for the showcase: <code>--raw-in FILE</code> reads a saved response instead of calling the service, so the script still runs after February 22, 2027. Each script is split into the same steps, which the capture tool and the tests call directly:</p>
+<p>The three scripts in <a href="https://github.com/quantdt/usgs-waterservice/tree/master/legacy"><code>legacy/</code></a> are examples of the code that agencies, consultants and researchers wrote for WaterServices. Each script makes a request from some query parameters, reads the response, and writes a summary to a CSV file. <strong>QDT wrote these scripts for this project. They are not USGS code.</strong></p>
+<p>QDT made one change to each script for the showcase. With <code>--raw-in FILE</code>, the script reads a saved response and does not send a request to the service. So the script continues to run after February 22, 2027. Each script has the same steps, and the capture tool and the tests use these steps directly:</p>
 <table>
 <thead>
 <tr>
@@ -40,25 +40,25 @@
 <tbody>
 <tr>
 <td><code>build_request()</code></td>
-<td>Returns the service URL and query parameters</td>
+<td>Gives the service URL and the query parameters</td>
 </tr>
 <tr>
 <td><code>fetch()</code></td>
-<td>Calls WaterServices and returns the raw response</td>
+<td>Sends the request to WaterServices and gives the raw response</td>
 </tr>
 <tr>
 <td><code>parse(raw)</code></td>
-<td>Turns the raw response into one row per value</td>
+<td>Changes the raw response into one row for each value</td>
 </tr>
 <tr>
 <td><code>summarize(rows)</code></td>
-<td>Produces the script's output table</td>
+<td>Makes the output table of the script</td>
 </tr>
 </tbody>
 </table>
-<p>All three ask for the same three gages: 01631000, 02037500 and 01668000. Their replacements are described in <a href="migrated-scripts.html">Migrated scripts</a>.</p>
+<p>The three scripts ask for the same three gages: 01631000, 02037500 and 01668000. <a href="migrated-scripts.html">Migrated scripts</a> describes the scripts that replace them.</p>
 <h2 id="daily_flowpy-annual-streamflow-from-daily-values-dv"><code>daily_flow.py</code>: annual streamflow from daily values (<code>/dv</code>)</h2>
-<p><strong>Request:</strong> <code>https://waterservices.usgs.gov/nwis/dv/</code> with</p>
+<p><strong>Request:</strong> <code>https://waterservices.usgs.gov/nwis/dv/</code> with these parameters:</p>
 <table>
 <thead>
 <tr>
@@ -76,7 +76,7 @@
 <tr>
 <td><code>sites</code></td>
 <td><code>01631000,02037500,01668000</code></td>
-<td>All three gages in one request</td>
+<td>The three gages in one request</td>
 </tr>
 <tr>
 <td><code>parameterCd</code></td>
@@ -96,12 +96,12 @@
 <tr>
 <td><code>siteStatus</code></td>
 <td><code>all</code></td>
-<td>Active and inactive gages</td>
+<td>Active gages and inactive gages</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Parsing:</strong> for each time series, the gage number comes from <code>sourceInfo.siteCode</code>, the date from the first 10 characters of each value's <code>dateTime</code>, and the value as a number. The series' <code>noDataValue</code> (−999999) becomes a missing value. Qualifier codes (<code>A</code> for approved, <code>e</code> for estimated) are kept.</p>
-<p><strong>Output</strong> (<code>daily_flow_summary.csv</code>), one row per gage and water year:</p>
+<p><strong>How the script reads the response:</strong> for each time series, the gage number comes from <code>sourceInfo.siteCode</code>. The date comes from the first 10 characters of the <code>dateTime</code> of each value, and the script changes the value to a number. The <code>noDataValue</code> of the series (−999999) becomes an empty value. The script keeps the qualifier codes (<code>A</code> for approved, <code>e</code> for estimated).</p>
+<p><strong>Output</strong> (<code>daily_flow_summary.csv</code>), one row for each gage and water year:</p>
 <table>
 <thead>
 <tr>
@@ -116,11 +116,11 @@
 </tr>
 <tr>
 <td><code>water_year</code></td>
-<td>October to September, named for the year it ends</td>
+<td>October to September. Its name is the year in which it ends</td>
 </tr>
 <tr>
 <td><code>days</code></td>
-<td>Days with a value</td>
+<td>The number of days that have a value</td>
 </tr>
 <tr>
 <td><code>mean_cfs</code></td>
@@ -132,16 +132,16 @@
 </tr>
 <tr>
 <td><code>min_7day_mean_cfs</code></td>
-<td>Lowest 7-day moving average within the water year, rounded to 0.1</td>
+<td>Lowest 7-day moving average in the water year, rounded to 0.1</td>
 </tr>
 <tr>
 <td><code>percent_approved</code></td>
-<td>Share of days with qualifier <code>A</code></td>
+<td>The percentage of days with the qualifier <code>A</code></td>
 </tr>
 </tbody>
 </table>
 <h2 id="continuouspy-daily-peaks-from-15-minute-readings-iv"><code>continuous.py</code>: daily peaks from 15-minute readings (<code>/iv</code>)</h2>
-<p><strong>Request:</strong> <code>https://waterservices.usgs.gov/nwis/iv/</code> with</p>
+<p><strong>Request:</strong> <code>https://waterservices.usgs.gov/nwis/iv/</code> with these parameters:</p>
 <table>
 <thead>
 <tr>
@@ -159,7 +159,7 @@
 <tr>
 <td><code>sites</code></td>
 <td><code>01631000,02037500,01668000</code></td>
-<td>All three gages in one request</td>
+<td>The three gages in one request</td>
 </tr>
 <tr>
 <td><code>parameterCd</code></td>
@@ -179,12 +179,12 @@
 <tr>
 <td><code>siteStatus</code></td>
 <td><code>all</code></td>
-<td>Active and inactive gages</td>
+<td>Active gages and inactive gages</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Parsing:</strong> one row per reading, keeping the gage, parameter, method ID, the <code>dateTime</code> exactly as reported (local time with a UTC offset, such as <code>2024-04-01T00:00:00.000-04:00</code>), the value and the qualifiers.</p>
-<p><strong>Output</strong> (<code>continuous_daily_summary.csv</code>), one row per gage, parameter, method and day:</p>
+<p><strong>How the script reads the response:</strong> it makes one row for each reading. The row keeps the gage, the parameter, the method ID, the value and the qualifiers. It also keeps the <code>dateTime</code> exactly as the response gives it: local time with a UTC offset, for example <code>2024-04-01T00:00:00.000-04:00</code>.</p>
+<p><strong>Output</strong> (<code>continuous_daily_summary.csv</code>), one row for each gage, parameter, method and day:</p>
 <table>
 <thead>
 <tr>
@@ -195,27 +195,27 @@
 <tbody>
 <tr>
 <td><code>site_no</code>, <code>parameter_cd</code>, <code>method_id</code></td>
-<td>Which series</td>
+<td>The series</td>
 </tr>
 <tr>
 <td><code>date</code></td>
-<td>Calendar day in the gage's local time, taken from the reported <code>dateTime</code></td>
+<td>The calendar day in the local time of the gage, from the <code>dateTime</code> in the response</td>
 </tr>
 <tr>
 <td><code>readings</code></td>
-<td>Number of readings that day (96 for a full day of 15-minute data)</td>
+<td>The number of readings on that day (96 for a full day of 15-minute data)</td>
 </tr>
 <tr>
 <td><code>max_value</code>, <code>min_value</code></td>
-<td>Highest and lowest reading that day</td>
+<td>The highest reading and the lowest reading on that day</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Known behavior:</strong> WaterServices returned readings from March 31 23:00 to April 30 22:45 EDT, one hour earlier than asked. So the output has a March 31 row with 4 readings and an April 30 row with 92. This is kept as is, because it is what the legacy script really produced. See <a href="findings.html">Findings</a>.</p>
+<p><strong>Known behavior:</strong> WaterServices sent readings from March 31 23:00 to April 30 22:45 EDT. That is one hour earlier than the request. So the output has a March 31 row with 4 readings, and an April 30 row with 92 readings. The project keeps this output as it is, because the legacy script made it. Refer to <a href="findings.html">Results</a>.</p>
 <h2 id="site_infopy-gage-descriptions-site"><code>site_info.py</code>: gage descriptions (<code>/site</code>)</h2>
 <p><strong>Request:</strong> <code>https://waterservices.usgs.gov/nwis/site/</code> with <code>format=rdb</code>, <code>sites=01631000,02037500,01668000</code>, <code>siteOutput=expanded</code> and <code>siteStatus=all</code>.</p>
-<p><strong>Parsing:</strong> RDB is tab-separated text. Lines starting with <code>#</code> are comments; the first remaining line holds the column names, and the next gives each column's width and type, which the script skips. All values are kept as text, exactly as written.</p>
-<p><strong>Output</strong> (<code>site_info.csv</code>), one row per gage, with the WaterServices field names:</p>
+<p><strong>How the script reads the response:</strong> RDB is tab-separated text. A line that starts with <code>#</code> is a comment. The first line after the comments has the column names. The next line gives the width and type of each column, and the script does not use it. The script keeps all values as text, exactly as the response gives them.</p>
+<p><strong>Output</strong> (<code>site_info.csv</code>), one row for each gage, with the WaterServices field names:</p>
 <table>
 <thead>
 <tr>
@@ -237,17 +237,17 @@
 </tr>
 <tr>
 <td><code>dec_lat_va</code>, <code>dec_long_va</code></td>
-<td>Latitude and longitude, decimal degrees</td>
+<td>Latitude and longitude, in decimal degrees</td>
 <td><code>38.91400059</code>, <code>-78.21083388</code></td>
 </tr>
 <tr>
 <td><code>dec_coord_datum_cd</code></td>
-<td>Datum of those coordinates</td>
+<td>The datum of these coordinates</td>
 <td><code>NAD83</code></td>
 </tr>
 <tr>
 <td><code>state_cd</code>, <code>county_cd</code></td>
-<td>State and county FIPS codes</td>
+<td>State FIPS code and county FIPS code</td>
 <td><code>51</code>, <code>187</code></td>
 </tr>
 <tr>
@@ -257,32 +257,32 @@
 </tr>
 <tr>
 <td><code>drain_area_va</code></td>
-<td>Drainage area, square miles</td>
+<td>Drainage area, in square miles</td>
 <td><code>1634</code></td>
 </tr>
 <tr>
 <td><code>alt_va</code></td>
-<td>Gage datum altitude, feet</td>
-<td><code>468.69</code> (with a leading space, as WaterServices sends it)</td>
+<td>Altitude of the gage datum, in feet</td>
+<td><code>468.69</code> (WaterServices adds a space before the number)</td>
 </tr>
 <tr>
 <td><code>alt_datum_cd</code></td>
-<td>Datum of the altitude</td>
+<td>The datum of the altitude</td>
 <td><code>NAVD88</code></td>
 </tr>
 </tbody>
 </table>
-<h2 id="running-a-legacy-script">Running a legacy script</h2>
-<p>While WaterServices is still up:</p>
+<h2 id="how-to-run-a-legacy-script">How to run a legacy script</h2>
+<p>While WaterServices operates, run this command:</p>
 <pre><code>python -m legacy.daily_flow --out daily_flow_summary.csv
 </code></pre>
-<p>At any time, from a saved response:</p>
+<p>At any time, you can run the script from a saved response:</p>
 <pre><code>python -m legacy.daily_flow --raw-in captures/2026-12-28-local/raw/legacy_dv.json --out daily_flow_summary.csv
 </code></pre>
 </main>
 <footer>
 <p>Built by Quantitative Data Technologies (QDT) with public USGS data. Not affiliated with or endorsed by the U.S. Geological Survey.</p>
-<p>This page is built from <a href="https://github.com/quantdt/usgs-waterservice/blob/master/docs/legacy-scripts.md">docs/legacy-scripts.md</a>. Code: <a href="https://github.com/quantdt/usgs-waterservice">quantdt/usgs-waterservice</a>, Apache License 2.0.</p>
+<p>The source of this page is <a href="https://github.com/quantdt/usgs-waterservice/blob/master/docs/legacy-scripts.md"><code>docs/legacy-scripts.md</code></a>. The code is in <a href="https://github.com/quantdt/usgs-waterservice">quantdt/usgs-waterservice</a>, with the Apache License 2.0.</p>
 </footer>
 </body>
 </html>

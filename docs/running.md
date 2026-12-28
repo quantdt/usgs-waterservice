@@ -1,8 +1,8 @@
-# Running it
+# How to run it
 
-## Set up
+## Install the project
 
-You need Python 3.12 or later and git.
+You must have Python 3.12 or later, and git.
 
 ```
 git clone https://github.com/quantdt/usgs-waterservice.git
@@ -11,7 +11,7 @@ python -m venv .venv
 .venv/Scripts/python -m pip install -r requirements.txt
 ```
 
-On Linux or macOS, use `.venv/bin/python` in place of `.venv/Scripts/python` throughout.
+On Linux or macOS, use `.venv/bin/python` in place of `.venv/Scripts/python` in all the commands on this page.
 
 ## Run the tests
 
@@ -19,17 +19,17 @@ On Linux or macOS, use `.venv/bin/python` in place of `.venv/Scripts/python` thr
 .venv/Scripts/python -m pytest
 ```
 
-The tests need no network access. They check every saved file against its checksum and rebuild every legacy output from the saved responses.
+The tests do not need a network connection. They compare each saved file with its checksum. They also make each legacy output again from the saved responses.
 
 ## Run a legacy script
 
-From a saved response, which works at any time:
+You can run a legacy script from a saved response at any time:
 
 ```
 .venv/Scripts/python -m legacy.continuous --raw-in captures/2026-12-28-local/raw/legacy_iv.json --out continuous_daily_summary.csv
 ```
 
-Against the live service, which works only until February 22, 2027:
+You can run a legacy script with the live service only until February 22, 2027:
 
 ```
 .venv/Scripts/python -m legacy.continuous --out continuous_daily_summary.csv
@@ -37,7 +37,7 @@ Against the live service, which works only until February 22, 2027:
 
 ## Run a migrated script
 
-From the saved capture, or live against the Water Data APIs:
+You can run a migrated script from the saved capture, or with the live Water Data APIs:
 
 ```
 .venv/Scripts/python -m migrated.continuous --raw-dir captures/2026-12-28-actions/raw --out continuous_daily_summary.csv
@@ -51,7 +51,7 @@ From the saved capture, or live against the Water Data APIs:
 .venv/Scripts/python -m compare.compare --markdown docs/comparison.md
 ```
 
-The first prints a one-line summary; it exits with an error if any difference is unexplained. The second regenerates the [Comparison report](comparison.md); rebuild the HTML afterwards. Add `--capture captures/<name>` to compare another capture, and `--json FILE` for the full results.
+The first command shows a summary on one line. If a difference has no explanation, the command stops with an error. The second command makes the [Comparison report](comparison.md) again. After that command, make the HTML again. To compare a different capture, add `--capture captures/<name>`. To get the full results, add `--json FILE`.
 
 ## Run the scheduled check
 
@@ -60,7 +60,7 @@ The first prints a one-line summary; it exits with an error if any difference is
 .venv/Scripts/python -m compare.check --offline
 ```
 
-The first runs the migrated scripts against the live APIs and compares them with the saved legacy outputs; the second does a dry run on the saved responses, with no network. Neither records anything unless you add `--record`; recorded results normally come only from GitHub Actions. Add `--system-certs` on a network that inspects secure connections.
+The first command runs the migrated scripts with the live APIs. It compares their outputs with the saved legacy outputs. The second command does a test run on the saved responses, without a network connection. The commands do not keep a record unless you add `--record`. Usually, only GitHub Actions keeps records of the checks. If your network examines secure connections, add `--system-certs`.
 
 ## Make a capture
 
@@ -68,42 +68,52 @@ The first runs the migrated scripts against the live APIs and compares them with
 .venv/Scripts/python -m capture.capture --label local
 ```
 
-This writes a new folder, `captures/<UTC date>-local/`, and refuses to overwrite one that already has files. A capture takes about a minute, most of it waiting on WaterServices.
+This command writes a new folder, `captures/<UTC date>-local/`. It does not write over a folder that already has files. A capture takes approximately one minute, and most of that time is the wait for WaterServices.
 
 | Option | Use |
 | --- | --- |
-| `--label NAME` | Where the capture ran, used in the folder name: `local` or `actions` |
-| `--out FOLDER` | Write somewhere else |
-| `--legacy-only` | Save only the WaterServices responses |
-| `--system-certs` | Trust the operating system's certificates. Needed on networks that inspect secure connections, where Python otherwise reports a certificate error. Requires `pip install truststore` |
+| `--label NAME` | The location where the capture ran. The tool uses it in the name of the folder: `local` or `actions` |
+| `--out FOLDER` | Writes to a different folder |
+| `--legacy-only` | Saves only the WaterServices responses |
+| `--system-certs` | Uses the certificates of the operating system. If your network examines secure connections, Python shows a certificate error without this option. You must also run `pip install truststore` |
 
-To use an API key, set `USGS_API_KEY` in the environment first. Run the tests after every capture.
+To use an API key, put it in the environment variable `USGS_API_KEY` first. After each capture, run the tests.
 
-## Build these pages
+## Make these pages
 
-The HTML pages are built from the Markdown pages in `docs/`:
+The program `docs/build.py` makes the HTML pages from the Markdown pages in `docs/`:
 
 ```
 .venv/Scripts/python docs/build.py
 ```
 
-This rewrites `docs/*.html`. Commit the Markdown and HTML together; a test fails if the HTML is out of date. To build a copy for publishing elsewhere, add `--out FOLDER`.
+This command writes `docs/*.html` again. Commit the Markdown and the HTML together. If the HTML is not current, a test fails. To make a copy for publication in a different location, add `--out FOLDER`.
+
+## Examine the text
+
+All documents in this repository use ASD-STE100 Simplified Technical English. The rules are in [`STYLE.md`](../STYLE.md). To examine the documents, run this command from the root of the repository:
+
+```
+.venv/Scripts/python .github/actions/ste-check/ste_check.py .
+```
+
+The **Docs style** workflow does the same check on each push.
 
 ## On GitHub
 
 | Workflow | How to run it |
 | --- | --- |
-| Capture | **Actions → Capture → Run workflow**, on `master`. It makes a capture on GitHub's servers with the API key, checks it for the key's value, runs the tests, and commits it to `master` |
-| Scheduled check | Runs every Monday at 07:17 UTC, or by hand: **Actions → Scheduled check → Run workflow**. Commits the result to `checks/` and republishes these pages. GitHub pauses scheduled workflows in a public repository after 60 days without activity; if that happens, re-enable it on the Actions tab |
-| Site | Runs on every push to `master`, or by hand. Publishes these pages at `https://quantdt.github.io/usgs-waterservice/` |
-| Secret scan, SBOM | Run on their own; see [How it works](how-it-works.md) |
+| Capture | On `master`, select **Actions → Capture → Run workflow**. The workflow makes a capture on the GitHub servers with the API key, and examines it for the value of the key. Then it runs the tests and commits the capture to `master` |
+| Scheduled check | It runs each Monday at 07:17 UTC. To start it yourself, select **Actions → Scheduled check → Run workflow**. It commits the result to `checks/` and publishes these pages again. If a public repository has no activity for 60 days, GitHub stops its scheduled workflows. If this occurs, start the workflow again on the Actions tab |
+| Site | It runs on each push to `master`, and you can also start it yourself. It publishes these pages at `https://quantdt.github.io/usgs-waterservice/` |
+| Secret scan, SBOM, Docs style, Tests | They run automatically. Refer to [How it works](how-it-works.md) |
 
-### One-time repository settings
+### Repository settings
 
-This repository works on the `master` branch. These settings are needed once, by the repository owner:
+This repository uses the `master` branch. The owner of the repository does these steps one time:
 
-1. **Settings → General → Default branch:** switch to `master`.
-2. **Settings → Environments → `data`:** under deployment branches, add `master`. Only workflows on `master` can then read `USGS_API_KEY`.
-3. **Settings → Environments → `github-pages`:** replace `main` with `master`.
-4. **Settings → Pages:** source **GitHub Actions**.
-5. Delete the `main` branch, which holds only the template's first commit.
+1. In **Settings → General → Default branch**, change the default branch to `master`.
+2. In **Settings → Environments → `data`**, add `master` to the deployment branches. Then only workflows on `master` can read `USGS_API_KEY`.
+3. In **Settings → Environments → `github-pages`**, replace `main` with `master`.
+4. In **Settings → Pages**, set the source to **GitHub Actions**.
+5. Delete the `main` branch. It holds only the first commit from the template.
