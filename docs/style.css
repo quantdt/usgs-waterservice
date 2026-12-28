@@ -193,8 +193,19 @@ pre code { padding: 0; background: none; font-size: inherit; }
 
 .hero-grid { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); align-items: start; }
 
+/* Between 1024 and 1280 pixels, the panel is narrower, so that the title has more space. */
 @media (min-width: 64em) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr) 25rem; gap: 2rem; }
+  .hero-home h1 { font-size: 2.5rem; }
+  .hero .hero-panel table { font-size: 0.8125rem; }
+  .hero .hero-panel th, .hero .hero-panel td { padding: 0.25rem 0.375rem; }
+}
+
+@media (min-width: 80em) {
   .hero-grid { grid-template-columns: minmax(0, 1fr) 31rem; gap: 3rem; }
+  .hero-home h1 { font-size: 2.75rem; }
+  .hero .hero-panel table { font-size: 0.875rem; }
+  .hero .hero-panel th, .hero .hero-panel td { padding: 0.3rem 0.5rem; }
 }
 
 .eyebrow {
