@@ -74,6 +74,16 @@
 <td>Each Monday, a GitHub Actions job runs the migrated scripts again with the live APIs. It compares the results with the saved legacy outputs and commits the result to <code>checks/</code>. Then it publishes the <a href="check.html">Scheduled check</a> page. So the proof stays correct after WaterServices stops.</td>
 </tr>
 <tr>
+<td>Metadata record</td>
+<td><a href="https://github.com/quantdt/usgs-waterservice/tree/master/metadata"><code>metadata/</code></a></td>
+<td>A DCAT-US 3.0 record that describes the saved captures, and a program that makes it and examines it against the GSA schema. Refer to <a href="evidence.html">The saved evidence</a>.</td>
+</tr>
+<tr>
+<td>Docker image</td>
+<td><a href="https://github.com/quantdt/usgs-waterservice/blob/master/Dockerfile"><code>Dockerfile</code></a></td>
+<td>Runs the scripts, the tests and the checks the same way on each computer. Refer to <a href="running.html">How to run it</a>.</td>
+</tr>
+<tr>
 <td>Documentation</td>
 <td><a href="https://github.com/quantdt/usgs-waterservice/tree/master/docs"><code>docs/</code></a></td>
 <td>These pages, in Markdown and HTML.</td>
@@ -121,9 +131,14 @@
 │       ├── outputs/legacy/ legacy script results
 │       ├── manifest.json   how each file was obtained
 │       └── SHA256SUMS      checksums, in the standard format
-├── tests/                  offline checks: captures, comparison, docs
+├── metadata/
+│   ├── dcat-us.json        DCAT-US 3.0 record for the saved captures
+│   ├── build_dcat.py       makes the record and validates it
+│   └── schema/             copy of the GSA DCAT-US 3.0 JSON Schema
+├── tests/                  offline checks: captures, comparison, docs, metadata
 ├── docs/                   this documentation (Markdown, and HTML built from it)
-├── .github/workflows/      tests, secret scan, SBOM, docs style, site, capture, check
+├── .github/workflows/      tests, secret scan, SBOM, docs style, Docker image, site, capture, check
+├── Dockerfile              runs the project the same way on each computer
 ├── STYLE.md                the STE writing rules
 └── requirements.txt        pinned Python packages
 </code></pre>
@@ -146,6 +161,11 @@
 <td>Docs style</td>
 <td>Each push and each pull request</td>
 <td>Examines the Markdown and HTML documents against the STE writing rules in <a href="https://github.com/quantdt/usgs-waterservice/blob/master/STYLE.md"><code>STYLE.md</code></a>. An error stops the workflow.</td>
+</tr>
+<tr>
+<td>Docker image</td>
+<td>Each push and each pull request</td>
+<td>Makes the Docker image and makes sure that it contains no secrets. Then it runs the tests, the comparison, the scheduled check on the saved data, and the check of the metadata record in the image.</td>
 </tr>
 <tr>
 <td>Secret scan</td>

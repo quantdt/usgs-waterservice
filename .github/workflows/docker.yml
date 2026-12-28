@@ -1,0 +1,42 @@
+# Builds the Docker image and runs the offline tests and checks inside it, to
+# prove that the image runs the project the same way as a local install.
+
+name: Docker image
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build the image
+        run: docker build --pull -t usgs-waterservice .
+
+      - name: Make sure no secrets are in the image
+        run: |
+          if docker run --rm usgs-waterservice sh -c 'ls -a /app' | grep -qxE '\.env|\.git'; then
+            echo "::error::The image contains .env or .git"
+            exit 1
+          fi
+          docker run --rm usgs-waterservice id -u | grep -qx 10001
+
+      - name: Run the tests in the image
+        run: docker run --rm usgs-waterservice
+
+      - name: Run the comparison in the image
+        run: docker run --rm usgs-waterservice python -m compare.compare
+
+      - name: Run the scheduled check on the saved data in the image
+        run: docker run --rm usgs-waterservice python -m compare.check --offline
+
+      - name: Validate the DCAT-US record in the image
+        run: docker run --rm usgs-waterservice python -m metadata.build_dcat --check

@@ -93,6 +93,19 @@ python -m venv .venv
 </tbody>
 </table>
 <p>To use an API key, put it in the environment variable <code>USGS_API_KEY</code> first. After each capture, run the tests.</p>
+<h2 id="run-it-in-docker">Run it in Docker</h2>
+<p>You can run the project in a Docker image. Then it runs the same way on each computer. You must have Docker.</p>
+<pre><code>docker build -t usgs-waterservice .
+docker run --rm usgs-waterservice
+docker run --rm usgs-waterservice python -m compare.compare
+docker run --rm -e USGS_API_KEY usgs-waterservice python -m compare.check
+</code></pre>
+<p>The first command makes the image. The second command runs the tests. The third command runs the comparison. The fourth command runs the scheduled check with the live APIs.</p>
+<p>To give the API key to the image, use <code>-e USGS_API_KEY</code> without a value. Then Docker copies the value from your environment, and the key is not in your command history. The file <code>.dockerignore</code> keeps <code>.env</code> out of the image, so the image never contains a key. The image runs as a user without administrator rights.</p>
+<h2 id="make-the-metadata-record">Make the metadata record</h2>
+<pre><code>.venv/Scripts/python -m metadata.build_dcat
+</code></pre>
+<p>This command makes <code>metadata/dcat-us.json</code> again from the manifests of the captures. Then it examines the record against the DCAT-US 3.0 schema. After a new capture, run this command, and commit the record with the capture. The Capture workflow does this automatically.</p>
 <h2 id="make-these-pages">Make these pages</h2>
 <p>The program <code>docs/build.py</code> makes the HTML pages from the Markdown pages in <code>docs/</code>:</p>
 <pre><code>.venv/Scripts/python docs/build.py
@@ -125,7 +138,7 @@ python -m venv .venv
 <td>It runs on each push to <code>master</code>, and you can also start it yourself. It publishes these pages at <code>https://quantdt.github.io/usgs-waterservice/</code></td>
 </tr>
 <tr>
-<td>Secret scan, SBOM, Docs style, Tests</td>
+<td>Secret scan, SBOM, Docs style, Tests, Docker image</td>
 <td>They run automatically. Refer to <a href="how-it-works.html">How it works</a></td>
 </tr>
 </tbody>

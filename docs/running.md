@@ -79,6 +79,29 @@ This command writes a new folder, `captures/<UTC date>-local/`. It does not writ
 
 To use an API key, put it in the environment variable `USGS_API_KEY` first. After each capture, run the tests.
 
+## Run it in Docker
+
+You can run the project in a Docker image. Then it runs the same way on each computer. You must have Docker.
+
+```
+docker build -t usgs-waterservice .
+docker run --rm usgs-waterservice
+docker run --rm usgs-waterservice python -m compare.compare
+docker run --rm -e USGS_API_KEY usgs-waterservice python -m compare.check
+```
+
+The first command makes the image. The second command runs the tests. The third command runs the comparison. The fourth command runs the scheduled check with the live APIs.
+
+To give the API key to the image, use `-e USGS_API_KEY` without a value. Then Docker copies the value from your environment, and the key is not in your command history. The file `.dockerignore` keeps `.env` out of the image, so the image never contains a key. The image runs as a user without administrator rights.
+
+## Make the metadata record
+
+```
+.venv/Scripts/python -m metadata.build_dcat
+```
+
+This command makes `metadata/dcat-us.json` again from the manifests of the captures. Then it examines the record against the DCAT-US 3.0 schema. After a new capture, run this command, and commit the record with the capture. The Capture workflow does this automatically.
+
 ## Make these pages
 
 The program `docs/build.py` makes the HTML pages from the Markdown pages in `docs/`:
@@ -106,7 +129,7 @@ The **Docs style** workflow does the same check on each push.
 | Capture | On `master`, select **Actions → Capture → Run workflow**. The workflow makes a capture on the GitHub servers with the API key, and examines it for the value of the key. Then it runs the tests and commits the capture to `master` |
 | Scheduled check | It runs each Monday at 07:17 UTC. To start it yourself, select **Actions → Scheduled check → Run workflow**. It commits the result to `checks/` and publishes these pages again. If a public repository has no activity for 60 days, GitHub stops its scheduled workflows. If this occurs, start the workflow again on the Actions tab |
 | Site | It runs on each push to `master`, and you can also start it yourself. It publishes these pages at `https://quantdt.github.io/usgs-waterservice/` |
-| Secret scan, SBOM, Docs style, Tests | They run automatically. Refer to [How it works](how-it-works.md) |
+| Secret scan, SBOM, Docs style, Tests, Docker image | They run automatically. Refer to [How it works](how-it-works.md) |
 
 ### Repository settings
 

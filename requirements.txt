@@ -3,16 +3,22 @@ requests==2.34.2
 pandas==3.1.2
 pytest==9.2.0
 markdown==3.11.5  # builds the HTML docs
+jsonschema==4.26.0  # validates the DCAT-US record
+referencing==0.37.0
 # Their dependencies:
+attrs==26.1.0
 certifi==2026.11.20
 charset-normalizer==3.5.3
 colorama==0.4.6 ; sys_platform == "win32"
 idna==3.22
 iniconfig==2.3.1
+jsonschema-specifications==2025.9.1
 numpy==2.5.5
 packaging==26.4
 pluggy==1.7.0
 Pygments==2.21.1
 python-dateutil==4.0.0
+rpds-py==2026.12.2
+typing-extensions==4.16.0 ; python_version < "3.13"
 tzdata==2026.6
 urllib3==2.8.1

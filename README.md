@@ -6,7 +6,7 @@ This repository is a worked example. It moves code from the USGS WaterServices A
 
 USGS made and tested the new APIs, but [users must migrate their own code](https://waterdata.usgs.gov/blog/api-waterservices-decom). The migration is more than a change to a URL. The new APIs use different field names and give times in UTC. Each observation is a separate record. A migrated script can run without errors and still give different numbers. This repository shows the work that a user must do, and the evidence that the numbers are the same.
 
-**Status:** QDT saved the old WaterServices outputs on December 28, 2026. It saved them on QDT's computer, and again with [GitHub Actions](https://github.com/quantdt/usgs-waterservice/actions/runs/52221686880). The two sets of data are identical. The migrated scripts, the comparison report, the weekly scheduled check and the migration runbook are complete.
+**Status:** QDT saved the old WaterServices outputs on December 28, 2026. It saved them on QDT's computer, and again with [GitHub Actions](https://github.com/quantdt/usgs-waterservice/actions/runs/52221686880). The two sets of data are identical. The migrated scripts, the comparison report, the weekly scheduled check, the migration runbook, the DCAT-US metadata record and the Docker image are complete.
 
 **Documentation:** [docs/](docs/index.md). The documentation is also on the web at <https://quantdt.github.io/usgs-waterservice/>.
 
@@ -21,6 +21,8 @@ USGS made and tested the new APIs, but [users must migrate their own code](https
 | `capture/capture.py` | Saves the responses of the old and the new systems on the same day. It keeps the request URL, time, response headers and SHA-256 checksum of each response. Then it runs each legacy script on its saved response. |
 | `captures/<date>-<where>/` | Each saved capture: `raw/` responses, `outputs/legacy/` script results, `manifest.json` and `SHA256SUMS`. These files are the evidence. Nobody changes them. |
 | `tests/` | Tests that each saved file agrees with its checksum. They also make the legacy outputs again from the saved responses, without a network connection, and they compare the HTML pages with their Markdown. |
+| `metadata/` | A DCAT-US 3.0 metadata record for the saved captures (`dcat-us.json`), and the program that makes it and examines it against the GSA schema. |
+| `Dockerfile` | Runs the scripts, the tests and the checks the same way on each computer. |
 | `docs/` | Detailed documentation in Markdown. The program `docs/build.py` makes the HTML pages from it. |
 
 ## Gages and periods
@@ -51,6 +53,8 @@ python -m venv .venv
 .venv/Scripts/python -m pip install -r requirements.txt   # on Linux or macOS: .venv/bin/python
 .venv/Scripts/python -m pytest
 ```
+
+To run the project in Docker, run `docker build -t usgs-waterservice .` and then `docker run --rm usgs-waterservice`.
 
 To make a new capture, run `python -m capture.capture --label local`. To use a Water Data API key, put it in the environment variable `USGS_API_KEY`. The program sends the key in the `X-Api-Key` header and does not save it. If your network examines secure connections, run `pip install truststore` and add `--system-certs`.
 

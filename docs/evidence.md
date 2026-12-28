@@ -84,6 +84,18 @@ QDT made the two captures 20 minutes apart, on two different computers. The two 
 | WaterServices RDB (`/site`) | The `# retrieved:` comment line, which gives the time and the server |
 | Water Data API | The `timeStamp` field of each page. Each record was identical |
 
+## The metadata record
+
+The file [`metadata/dcat-us.json`](../metadata/dcat-us.json) describes the saved captures in the DCAT-US 3.0 format. DCAT-US is the metadata standard for federal data catalogs, for example data.gov. The record gives the title, contact, coverage in space and time, and license of the data. It has one distribution for each saved file, with its download URL, size and SHA-256 checksum.
+
+The program [`metadata/build_dcat.py`](../metadata/build_dcat.py) makes the record from the manifests of the captures. So the record and the evidence always agree. The program also examines the record against the [DCAT-US 3.0 JSON Schema](https://github.com/GSA/dcat-us) from GSA. A copy of the schema is in [`metadata/schema/`](../metadata/schema/). The tests fail if the record does not agree with the schema, or if it is not current.
+
+To make the record again after a new capture, run this command:
+
+```
+python -m metadata.build_dcat
+```
+
 ## What the project does not save
 
 - **The API key**, or a request header. The tool keeps only the response headers.

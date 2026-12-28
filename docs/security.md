@@ -9,6 +9,7 @@ This repository is public. So each person can read its code, history, workflow l
 - **How the programs send it:** only in the `X-Api-Key` request header, and never as the `api_key` URL parameter. So the key cannot go into a saved URL, a log line or a manifest.
 - **What the programs save:** only the response headers, and never the request headers. The manifest keeps a record of whether the program used a key (`api_key_used`). It does not keep the key.
 - **An extra protection:** the capture tool has a function, `redact()`. Before the tool shows or saves a URL, this function replaces the value of an `api_key`, `apikey` or `key` URL parameter with `REDACTED`. This protects the key if a person puts it in a URL by mistake.
+- **In a Docker image:** the file `.dockerignore` keeps `.env` out of the image. To give the key to a container, use `docker run -e USGS_API_KEY` without a value. The **Docker image** workflow makes sure that the image does not contain `.env`.
 
 ## Who can use the key
 

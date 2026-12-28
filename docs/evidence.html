@@ -198,6 +198,12 @@ sha256sum -c SHA256SUMS
 </tr>
 </tbody>
 </table>
+<h2 id="the-metadata-record">The metadata record</h2>
+<p>The file <a href="https://github.com/quantdt/usgs-waterservice/blob/master/metadata/dcat-us.json"><code>metadata/dcat-us.json</code></a> describes the saved captures in the DCAT-US 3.0 format. DCAT-US is the metadata standard for federal data catalogs, for example data.gov. The record gives the title, contact, coverage in space and time, and license of the data. It has one distribution for each saved file, with its download URL, size and SHA-256 checksum.</p>
+<p>The program <a href="https://github.com/quantdt/usgs-waterservice/blob/master/metadata/build_dcat.py"><code>metadata/build_dcat.py</code></a> makes the record from the manifests of the captures. So the record and the evidence always agree. The program also examines the record against the <a href="https://github.com/GSA/dcat-us">DCAT-US 3.0 JSON Schema</a> from GSA. A copy of the schema is in <a href="https://github.com/quantdt/usgs-waterservice/tree/master/metadata/schema"><code>metadata/schema/</code></a>. The tests fail if the record does not agree with the schema, or if it is not current.</p>
+<p>To make the record again after a new capture, run this command:</p>
+<pre><code>python -m metadata.build_dcat
+</code></pre>
 <h2 id="what-the-project-does-not-save">What the project does not save</h2>
 <ul>
 <li><strong>The API key</strong>, or a request header. The tool keeps only the response headers.</li>

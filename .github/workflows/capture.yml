@@ -59,6 +59,9 @@ jobs:
       - name: Scan the capture for anything that looks like a key
         run: gitleaks dir --config .gitleaks.toml --redact --no-banner --exit-code 1 "$CAPTURE_DIR"
 
+      - name: Update the DCAT-US record for the new capture
+        run: python -m metadata.build_dcat
+
       - name: Run the tests
         run: python -m pytest
 
@@ -66,7 +69,7 @@ jobs:
         run: |
           git config user.name "Quantitative Data Technologies"
           git config user.email "31096766+quantdt@users.noreply.github.com"
-          git add "$CAPTURE_DIR"
+          git add "$CAPTURE_DIR" metadata/dcat-us.json
           git commit -m "Add capture $(basename "$CAPTURE_DIR") from GitHub Actions" \
             -m "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           git push origin HEAD:master
