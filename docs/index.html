@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USGS WaterServices migration, with proof | USGS WaterServices migration, with proof</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header>
+<p class="site"><a href="index.html">USGS WaterServices migration, with proof</a></p>
+<nav aria-label="Documentation">
+<ul>
+<li><a href="index.html" aria-current="page">Overview</a></li>
+<li><a href="how-it-works.html">How it works</a></li>
+<li><a href="evidence.html">The saved evidence</a></li>
+<li><a href="legacy-scripts.html">Legacy scripts</a></li>
+<li><a href="migration-guide.html">Migration guide</a></li>
+<li><a href="findings.html">Findings</a></li>
+<li><a href="security.html">Keys and data</a></li>
+<li><a href="running.html">Running it</a></li>
+</ul>
+</nav>
+</header>
+<main id="main">
+<h1 id="usgs-waterservices-migration-with-proof">USGS WaterServices migration, with proof</h1>
+<p>This project is a worked example of moving code off the USGS WaterServices APIs, which USGS shuts down on <strong>February 22, 2027</strong>, to the new USGS Water Data APIs, and of <strong>proving that the results still match</strong>.</p>
+<blockquote>
+<p>Built by Quantitative Data Technologies (QDT) with public USGS data. Not affiliated with or endorsed by the U.S. Geological Survey.</p>
+</blockquote>
+<h2 id="the-problem">The problem</h2>
+<p>For more than a decade, scripts across government, academia and industry have pulled streamflow and water-level data from USGS WaterServices (<code>waterservices.usgs.gov</code>). USGS has built and tested replacement APIs, but <a href="https://waterdata.usgs.gov/blog/api-waterservices-decom">users must migrate their own code</a>. USGS is slowing the old service down in steps before it shuts it off (<a href="https://waterdata.usgs.gov/blog/wdfn-waterservices-degradation/">schedule</a>, which USGS says may change):</p>
+<table>
+<thead>
+<tr>
+<th scope="col">Date</th>
+<th scope="col">What happens to WaterServices</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>November 16, 2026</td>
+<td>2-second delay on every request</td>
+</tr>
+<tr>
+<td>January 11, 2027</td>
+<td>Delay rises to 10 seconds</td>
+</tr>
+<tr>
+<td>January 25, 2027</td>
+<td>Delay rises to 30 seconds</td>
+</tr>
+<tr>
+<td>January 27, 2027</td>
+<td>First planned outage, about 24 hours</td>
+</tr>
+<tr>
+<td>February 1, 2027</td>
+<td>Delay rises to 60 seconds</td>
+</tr>
+<tr>
+<td>February 15, 2027</td>
+<td>Second planned outage, about 48 hours</td>
+</tr>
+<tr>
+<td>February 22, 2027</td>
+<td>Shutdown</td>
+</tr>
+</tbody>
+</table>
+<p>The migration is more than a URL change. Under the <a href="https://api.waterdata.usgs.gov/docs/ogcapi/migration/">USGS migration guide</a>, fields are renamed or removed, times are in UTC, each observation is its own record, and continuous data is limited to three years per query. <strong>A migrated script can run without errors and still give different numbers.</strong> The only way to know is to compare old and new results, and the old side of that comparison disappears on February 22.</p>
+<h2 id="what-this-project-does">What this project does</h2>
+<ol>
+<li><strong>Saves the old system's outputs before it goes away.</strong> Three typical legacy scripts are run against WaterServices, and every response is saved with its URL, time and SHA-256 checksum. See <a href="evidence.html">The saved evidence</a>.</li>
+<li><strong>Migrates the scripts</strong> to the new APIs. <em>(In progress.)</em></li>
+<li><strong>Compares old and new results</strong>, counting the values that match and explaining every difference. This is the main deliverable. <em>(In progress; early findings are in <a href="findings.html">Findings</a>.)</em></li>
+<li><strong>Writes a migration runbook</strong> that others can reuse. A draft is in <a href="migration-guide.html">Migration guide</a>.</li>
+<li><strong>Keeps the proof working after the shutdown</strong> with a scheduled check that reruns the migrated scripts against the saved outputs. <em>(Planned.)</em></li>
+</ol>
+<h2 id="status">Status</h2>
+<table>
+<thead>
+<tr>
+<th scope="col">Deliverable</th>
+<th scope="col">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Legacy scripts (<code>/dv</code>, <code>/iv</code>, <code>/site</code>), in Python</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>Old and new outputs saved, on your PC</td>
+<td>Done: capture <code>2026-12-28-local</code></td>
+</tr>
+<tr>
+<td>Old and new outputs saved, by GitHub Actions</td>
+<td>Waiting on two repository settings (see <a href="running.html">Running it</a>)</td>
+</tr>
+<tr>
+<td>Migrated scripts</td>
+<td>Next</td>
+</tr>
+<tr>
+<td>Comparison report</td>
+<td>Early findings only</td>
+</tr>
+<tr>
+<td>Migration runbook</td>
+<td>Draft</td>
+</tr>
+<tr>
+<td>Scheduled check</td>
+<td>Planned</td>
+</tr>
+</tbody>
+</table>
+<h2 id="gages-and-periods">Gages and periods</h2>
+<p>Three Virginia stream gages, chosen to cover a small, a medium and a large river:</p>
+<table>
+<thead>
+<tr>
+<th scope="col">Gage</th>
+<th scope="col">Name</th>
+<th scope="col">Drainage area</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01631000</td>
+<td>South Fork Shenandoah River at Front Royal, VA</td>
+<td>1,634 sq mi</td>
+</tr>
+<tr>
+<td>02037500</td>
+<td>James River near Richmond, VA</td>
+<td>6,753 sq mi</td>
+</tr>
+<tr>
+<td>01668000</td>
+<td>Rappahannock River near Fredericksburg, VA</td>
+<td>1,595 sq mi</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Daily values:</strong> mean daily discharge for water years 2015–2024 (October 1, 2014 to September 30, 2024), 3,653 days per gage.</li>
+<li><strong>Continuous readings:</strong> 15-minute discharge and gage height for April 2024, Eastern Daylight Time.</li>
+</ul>
+<p>Both periods are in the past and every value in them is approved by USGS, so the data will not be revised. A later rerun should return the same numbers.</p>
+<h2 id="the-documentation">The documentation</h2>
+<table>
+<thead>
+<tr>
+<th scope="col">Page</th>
+<th scope="col">What it covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="how-it-works.html">How it works</a></td>
+<td>The parts of the project, how data flows through them, and the repository layout</td>
+</tr>
+<tr>
+<td><a href="evidence.html">The saved evidence</a></td>
+<td>What a capture contains, how it is protected, and how anyone can verify it</td>
+</tr>
+<tr>
+<td><a href="legacy-scripts.html">Legacy scripts</a></td>
+<td>The three WaterServices scripts: requests, parsing and outputs</td>
+</tr>
+<tr>
+<td><a href="migration-guide.html">Migration guide</a></td>
+<td>Draft runbook: how WaterServices requests and fields map to the new APIs, and the pitfalls</td>
+</tr>
+<tr>
+<td><a href="findings.html">Findings</a></td>
+<td>What the comparison has found so far</td>
+</tr>
+<tr>
+<td><a href="security.html">Keeping keys and data safe</a></td>
+<td>How the API key is protected, and the checks on every push</td>
+</tr>
+<tr>
+<td><a href="running.html">Running it</a></td>
+<td>Running the tests, making a capture, building these pages, and the GitHub setup</td>
+</tr>
+</tbody>
+</table>
+<h2 id="license">License</h2>
+<p>Copyright 2026 Quantitative Data Technologies. Code under the <a href="https://github.com/quantdt/usgs-waterservice/blob/master/LICENSE">Apache License, Version 2.0</a>. USGS data is in the public domain.</p>
+</main>
+<footer>
+<p>Built by Quantitative Data Technologies (QDT) with public USGS data. Not affiliated with or endorsed by the U.S. Geological Survey.</p>
+<p>This page is built from <a href="https://github.com/quantdt/usgs-waterservice/blob/master/docs/index.md">docs/index.md</a>. Code: <a href="https://github.com/quantdt/usgs-waterservice">quantdt/usgs-waterservice</a>, Apache License 2.0.</p>
+</footer>
+</body>
+</html>

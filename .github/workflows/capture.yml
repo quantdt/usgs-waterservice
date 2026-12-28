@@ -1,0 +1,72 @@
+# Makes an official capture on GitHub's servers: saves the old (WaterServices)
+# and new (Water Data API) responses on the same day, checks them, and commits
+# them to master. The public run log is independent evidence of when and how
+# the data was saved. Run it by hand: Actions > Capture > Run workflow.
+
+name: Capture
+
+on:
+  workflow_dispatch:
+    inputs:
+      legacy_only:
+        description: Save only the WaterServices responses
+        type: boolean
+        default: false
+
+concurrency:
+  group: capture
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    environment: data # holds USGS_API_KEY; usable only from master
+    permissions:
+      contents: write # to commit the capture
+    steps:
+      # Credentials stay on disk in this job only, because it pushes the capture.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install packages
+        run: python -m pip install -r requirements.txt
+
+      - name: Capture old and new responses
+        env:
+          USGS_API_KEY: ${{ secrets.USGS_API_KEY }}
+          LEGACY_ONLY: ${{ inputs.legacy_only }}
+        run: |
+          out="captures/$(date -u +%F)-actions"
+          echo "CAPTURE_DIR=$out" >> "$GITHUB_ENV"
+          args=(--label actions --out "$out")
+          if [ "$LEGACY_ONLY" = "true" ]; then args+=(--legacy-only); fi
+          python -m capture.capture "${args[@]}"
+
+      - name: Check the capture for the key's value
+        uses: quantdt/showcase-template/.github/actions/leak-check@main
+        with:
+          paths: ${{ env.CAPTURE_DIR }}
+          env-names: USGS_API_KEY
+        env:
+          USGS_API_KEY: ${{ secrets.USGS_API_KEY }}
+
+      - uses: quantdt/showcase-template/.github/actions/setup-gitleaks@main
+
+      - name: Scan the capture for anything that looks like a key
+        run: gitleaks dir --config .gitleaks.toml --redact --no-banner --exit-code 1 "$CAPTURE_DIR"
+
+      - name: Run the tests
+        run: python -m pytest
+
+      - name: Commit the capture to master
+        run: |
+          git config user.name "Quantitative Data Technologies"
+          git config user.email "31096766+quantdt@users.noreply.github.com"
+          git add "$CAPTURE_DIR"
+          git commit -m "Add capture $(basename "$CAPTURE_DIR") from GitHub Actions" \
+            -m "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          git push origin HEAD:master

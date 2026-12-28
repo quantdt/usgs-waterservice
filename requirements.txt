@@ -2,6 +2,7 @@
 requests==2.34.2
 pandas==3.1.2
 pytest==9.2.0
+markdown==3.11.5  # builds the HTML docs
 # Their dependencies:
 certifi==2026.11.20
 charset-normalizer==3.5.3

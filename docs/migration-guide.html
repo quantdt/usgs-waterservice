@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Migration guide (draft) | USGS WaterServices migration, with proof</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header>
+<p class="site"><a href="index.html">USGS WaterServices migration, with proof</a></p>
+<nav aria-label="Documentation">
+<ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="how-it-works.html">How it works</a></li>
+<li><a href="evidence.html">The saved evidence</a></li>
+<li><a href="legacy-scripts.html">Legacy scripts</a></li>
+<li><a href="migration-guide.html" aria-current="page">Migration guide</a></li>
+<li><a href="findings.html">Findings</a></li>
+<li><a href="security.html">Keys and data</a></li>
+<li><a href="running.html">Running it</a></li>
+</ul>
+</nav>
+</header>
+<main id="main">
+<h1 id="migration-guide-draft">Migration guide (draft)</h1>
+<p>This is a draft of the reusable runbook for moving WaterServices code to the USGS Water Data APIs. It covers the three services this project uses (<code>/dv</code>, <code>/iv</code> and <code>/site</code>). Everything marked <em>observed</em> was seen in this project's saved responses (capture <code>2026-12-28-local</code>); the rest follows the <a href="https://api.waterdata.usgs.gov/docs/ogcapi/migration/">USGS migration guide</a>. It will be finished alongside the migrated scripts.</p>
+<h2 id="services">Services</h2>
+<table>
+<thead>
+<tr>
+<th scope="col">WaterServices</th>
+<th scope="col">Water Data API (OGC API – Features)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>https://waterservices.usgs.gov/nwis/dv/</code></td>
+<td><code>https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items</code></td>
+</tr>
+<tr>
+<td><code>https://waterservices.usgs.gov/nwis/iv/</code></td>
+<td><code>https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items</code></td>
+</tr>
+<tr>
+<td><code>https://waterservices.usgs.gov/nwis/site/</code></td>
+<td><code>https://api.waterdata.usgs.gov/ogcapi/v1/collections/monitoring-locations/items/USGS-&lt;gage&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<p>The response changes from WaterML-JSON or RDB to GeoJSON: a <code>FeatureCollection</code> whose <code>features</code> each hold one value, or one monitoring location, with its fields under <code>properties</code>.</p>
+<h2 id="query-parameters">Query parameters</h2>
+<table>
+<thead>
+<tr>
+<th scope="col">WaterServices</th>
+<th scope="col">Water Data API</th>
+<th scope="col">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>format=json</code> or <code>format=rdb</code></td>
+<td><code>f=json</code></td>
+<td>CSV and HTML are also offered</td>
+</tr>
+<tr>
+<td><code>sites=01631000</code></td>
+<td><code>monitoring_location_id=USGS-01631000</code></td>
+<td>The agency code is part of the ID. This project asks for one gage per request</td>
+</tr>
+<tr>
+<td><code>parameterCd=00060</code></td>
+<td><code>parameter_code=00060</code></td>
+<td>Same codes. This project asks for one parameter per continuous request</td>
+</tr>
+<tr>
+<td><code>statCd=00003</code></td>
+<td><code>statistic_id=00003</code></td>
+<td>Same codes</td>
+</tr>
+<tr>
+<td><code>startDT=...&amp;endDT=...</code></td>
+<td><code>time=&lt;start&gt;/&lt;end&gt;</code></td>
+<td>An ISO 8601 interval. For continuous data, give the times in UTC</td>
+</tr>
+<tr>
+<td><em>(none)</em></td>
+<td><code>limit=10000</code></td>
+<td>Records per page</td>
+</tr>
+</tbody>
+</table>
+<h2 id="responses">Responses</h2>
+<table>
+<thead>
+<tr>
+<th scope="col">Topic</th>
+<th scope="col">WaterServices</th>
+<th scope="col">Water Data API</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One record is</td>
+<td>A whole time series, with its values in a list</td>
+<td>One value (daily or continuous) or one location</td>
+</tr>
+<tr>
+<td>Values</td>
+<td>Text, such as <code>"12300"</code>, with a <code>noDataValue</code> of −999999 for missing</td>
+<td>Text, such as <code>"12300"</code> <em>(observed)</em>. Convert to numbers explicitly</td>
+</tr>
+<tr>
+<td>Daily dates</td>
+<td><code>2024-09-28T00:00:00.000</code></td>
+<td><code>2024-09-28</code> <em>(observed)</em></td>
+</tr>
+<tr>
+<td>Continuous times</td>
+<td>Local time with offset: <code>2024-04-01T00:00:00.000-04:00</code></td>
+<td>UTC: <code>2024-04-01T04:00:00+00:00</code> <em>(observed)</em></td>
+</tr>
+<tr>
+<td>Order</td>
+<td>Oldest first</td>
+<td><strong>Not guaranteed.</strong> Daily records came back in no date order <em>(observed)</em>; always sort</td>
+</tr>
+<tr>
+<td>Paging</td>
+<td>Everything in one response</td>
+<td>Pages of up to <code>limit</code> records; follow the <code>links</code> entry with <code>rel</code> <code>next</code> until there is none</td>
+</tr>
+<tr>
+<td>Approval</td>
+<td>Qualifier code <code>A</code> (approved) or <code>P</code> (provisional) on each value</td>
+<td>A separate <code>approval_status</code> field: <code>Approved</code> <em>(observed)</em></td>
+</tr>
+<tr>
+<td>Other flags</td>
+<td>Qualifier codes such as <code>e</code> (estimated)</td>
+<td>A <code>qualifier</code> list of words, such as <code>ESTIMATED</code>, <code>ICE</code>, <code>EQUIP</code>, <code>MAINT</code>, <code>FORCEINTERPOLATION</code>, or <code>null</code> <em>(observed)</em></td>
+</tr>
+</tbody>
+</table>
+<h2 id="gage-description-fields">Gage description fields</h2>
+<p>How the <code>/site</code> fields used by <code>legacy/site_info.py</code> appear in the new monitoring-location record <em>(observed for 01631000)</em>:</p>
+<table>
+<thead>
+<tr>
+<th scope="col">WaterServices field</th>
+<th scope="col">Example</th>
+<th scope="col">Water Data API field</th>
+<th scope="col">Example</th>
+<th scope="col">Watch for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>site_no</code></td>
+<td><code>01631000</code></td>
+<td><code>monitoring_location_number</code> (and <code>id</code>)</td>
+<td><code>01631000</code> (<code>USGS-01631000</code>)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>station_nm</code></td>
+<td><code>S F SHENANDOAH RIVER AT FRONT ROYAL, VA</code></td>
+<td><code>monitoring_location_name</code></td>
+<td>same</td>
+<td></td>
+</tr>
+<tr>
+<td><code>dec_lat_va</code>, <code>dec_long_va</code></td>
+<td><code>38.91400059</code>, <code>-78.21083388</code></td>
+<td><code>geometry.coordinates</code></td>
+<td><code>[-78.2108338816366, 38.9140005900266]</code></td>
+<td><strong>Longitude comes first.</strong> The numbers agree to the 8 decimals WaterServices gives</td>
+</tr>
+<tr>
+<td><code>dec_coord_datum_cd</code></td>
+<td><code>NAD83</code></td>
+<td><em>(not in the record)</em></td>
+<td></td>
+<td><code>original_horizontal_datum</code> is <code>NAD27</code>: that is the datum of the original survey, not of these coordinates</td>
+</tr>
+<tr>
+<td><code>state_cd</code></td>
+<td><code>51</code></td>
+<td><code>state_code</code></td>
+<td><code>51</code></td>
+<td><code>state_name</code> is also given</td>
+</tr>
+<tr>
+<td><code>county_cd</code></td>
+<td><code>187</code></td>
+<td><code>county_code</code></td>
+<td><code>187</code></td>
+<td><code>county_name</code> is also given</td>
+</tr>
+<tr>
+<td><code>huc_cd</code></td>
+<td><code>02070005</code> (8 digits)</td>
+<td><code>hydrologic_unit_code</code></td>
+<td><code>020700051004</code> (12 digits)</td>
+<td><strong>Different precision.</strong> The first 8 digits match</td>
+</tr>
+<tr>
+<td><code>drain_area_va</code></td>
+<td><code>1634</code> (text)</td>
+<td><code>drainage_area</code></td>
+<td><code>1634.0</code> (number)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>alt_va</code></td>
+<td><code>468.69</code> (text, leading space)</td>
+<td><code>altitude</code></td>
+<td><code>468.69</code> (number)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>alt_datum_cd</code></td>
+<td><code>NAVD88</code></td>
+<td><code>vertical_datum</code></td>
+<td><code>NAVD88</code></td>
+<td><code>vertical_datum_name</code> is also given</td>
+</tr>
+</tbody>
+</table>
+<h2 id="api-keys">API keys</h2>
+<p>The new APIs work without a key at a lower hourly limit. A free key from <a href="https://api.waterdata.usgs.gov/signup/">api.waterdata.usgs.gov/signup</a> raises it. Send it in the <code>X-Api-Key</code> header rather than the <code>api_key</code> query parameter, so it never appears in URLs, logs or saved files (<a href="https://api.waterdata.usgs.gov/docs/ogcapi/keys/">USGS</a>).</p>
+<h2 id="steps-to-migrate-a-script">Steps to migrate a script</h2>
+<ol>
+<li><strong>Save the old outputs first</strong>, while WaterServices still answers: the raw responses and the script's results, with checksums. Choose a past period with approved data, so it will not be revised.</li>
+<li><strong>Map each request</strong> with the tables above. Split multi-gage and multi-parameter requests if needed.</li>
+<li><strong>Handle paging</strong>: follow <code>next</code> links until there are none.</li>
+<li><strong>Convert types</strong>: values from text to numbers, dates and times to proper date types.</li>
+<li><strong>Convert times</strong>: continuous times arrive in UTC. Decide which time zone the script's days are counted in, and convert before grouping by day.</li>
+<li><strong>Sort</strong> every result.</li>
+<li><strong>Map flags</strong>: approval from <code>approval_status</code>, other flags from the <code>qualifier</code> list.</li>
+<li><strong>Compare</strong> the migrated output with the saved legacy output, value by value, and explain every difference before switching over.</li>
+</ol>
+<h2 id="pitfalls-seen-in-this-project">Pitfalls seen in this project</h2>
+<ul>
+<li><strong>The old continuous service returned a different window than asked.</strong> Asked for April 1 00:00 to April 30 23:59 EDT, it returned March 31 23:00 to April 30 22:45 EDT. A migrated script that asks for the right window will not reproduce the legacy numbers on the first and last days. See <a href="findings.html">Findings</a>.</li>
+<li><strong>Unsorted results.</strong> The daily records came back out of date order.</li>
+<li><strong>Watershed codes changed length</strong>, from 8 to 12 digits.</li>
+<li><strong>Coordinate order flipped</strong>: GeoJSON gives longitude first.</li>
+</ul>
+</main>
+<footer>
+<p>Built by Quantitative Data Technologies (QDT) with public USGS data. Not affiliated with or endorsed by the U.S. Geological Survey.</p>
+<p>This page is built from <a href="https://github.com/quantdt/usgs-waterservice/blob/master/docs/migration-guide.md">docs/migration-guide.md</a>. Code: <a href="https://github.com/quantdt/usgs-waterservice">quantdt/usgs-waterservice</a>, Apache License 2.0.</p>
+</footer>
+</body>
+</html>

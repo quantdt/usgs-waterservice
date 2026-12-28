@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works | USGS WaterServices migration, with proof</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header>
+<p class="site"><a href="index.html">USGS WaterServices migration, with proof</a></p>
+<nav aria-label="Documentation">
+<ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="how-it-works.html" aria-current="page">How it works</a></li>
+<li><a href="evidence.html">The saved evidence</a></li>
+<li><a href="legacy-scripts.html">Legacy scripts</a></li>
+<li><a href="migration-guide.html">Migration guide</a></li>
+<li><a href="findings.html">Findings</a></li>
+<li><a href="security.html">Keys and data</a></li>
+<li><a href="running.html">Running it</a></li>
+</ul>
+</nav>
+</header>
+<main id="main">
+<h1 id="how-it-works">How it works</h1>
+<h2 id="the-parts">The parts</h2>
+<table>
+<thead>
+<tr>
+<th scope="col">Part</th>
+<th scope="col">Where</th>
+<th scope="col">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Legacy scripts</td>
+<td><a href="https://github.com/quantdt/usgs-waterservice/tree/master/legacy"><code>legacy/</code></a></td>
+<td>Three Python scripts written the way analysts used WaterServices: they call the old service, parse its response, and write a CSV summary. See <a href="legacy-scripts.html">Legacy scripts</a>.</td>
+</tr>
+<tr>
+<td>Capture tool</td>
+<td><a href="https://github.com/quantdt/usgs-waterservice/blob/master/capture/capture.py"><code>capture/capture.py</code></a></td>
+<td>Calls both the old and the new service for the same gages and periods, saves every response exactly as received, records how each was obtained, and runs the legacy scripts on the saved responses.</td>
+</tr>
+<tr>
+<td>Saved captures</td>
+<td><a href="https://github.com/quantdt/usgs-waterservice/tree/master/captures"><code>captures/</code></a></td>
+<td>One folder per capture. These files are the evidence; they are never edited. See <a href="evidence.html">The saved evidence</a>.</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td><a href="https://github.com/quantdt/usgs-waterservice/tree/master/tests"><code>tests/</code></a></td>
+<td>Prove, with no network access, that every saved file is intact and that the legacy outputs rebuild exactly from the saved responses.</td>
+</tr>
+<tr>
+<td>Migrated scripts</td>
+<td><code>migrated/</code> <em>(next)</em></td>
+<td>The same three scripts, rewritten for the USGS Water Data APIs.</td>
+</tr>
+<tr>
+<td>Comparison</td>
+<td><em>(in progress)</em></td>
+<td>Compares legacy and migrated results value by value, and explains every difference.</td>
+</tr>
+<tr>
+<td>Scheduled check</td>
+<td><em>(planned)</em></td>
+<td>A GitHub Actions job that regularly reruns the migrated scripts and compares them with the saved legacy outputs, so the proof keeps working after WaterServices is gone.</td>
+</tr>
+<tr>
+<td>Documentation</td>
+<td><a href="https://github.com/quantdt/usgs-waterservice/tree/master/docs"><code>docs/</code></a></td>
+<td>These pages, in Markdown and HTML.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-data-flows">How data flows</h2>
+<ol>
+<li><strong>Capture, while both systems are up.</strong> The capture tool sends the three legacy requests to WaterServices and the matching requests to the new Water Data APIs, on the same day. Each response body is written to disk byte for byte, and the tool records its URL, request time, selected response headers, size and SHA-256 checksum in <code>manifest.json</code>.</li>
+<li><strong>Run the legacy scripts on the saved responses.</strong> Each script's <code>parse</code> and <code>summarize</code> steps run on its saved response, and the results are saved as CSV files with their own checksums. From now on, the legacy results never need the old service again.</li>
+<li><strong>Test.</strong> The tests recompute every checksum and rebuild every legacy output from the saved responses. If either changes, the tests fail.</li>
+<li><strong>Migrate and compare.</strong> The migrated scripts read the new system's data. The comparison lines up each old value with its new counterpart and reports matches and differences.</li>
+<li><strong>Keep checking.</strong> After the shutdown, the scheduled check reruns the migrated scripts against the live new APIs and compares them with the saved legacy outputs.</li>
+</ol>
+<h2 id="design-rules">Design rules</h2>
+<ul>
+<li><strong>Evidence is never edited.</strong> A capture folder is written once. A new capture goes in a new folder.</li>
+<li><strong>Keep every byte.</strong> Git is told not to change line endings in <code>captures/</code> (see <code>.gitattributes</code>), because changing even one byte would break the checksums.</li>
+<li><strong>The legacy side must work offline.</strong> Every legacy script can read a saved response (<code>--raw-in</code>) instead of calling the service, so the comparison can be rerun after February 22, 2027.</li>
+<li><strong>Fixed, approved data.</strong> The periods are in the past and fully approved, so differences come from the migration, not from USGS revising the data.</li>
+<li><strong>No key on disk.</strong> The API key travels only in a request header and is never written to any file. See <a href="security.html">Keeping keys and data safe</a>.</li>
+<li><strong>Small and polite.</strong> The capture makes three requests to the old service and twelve to the new one. WaterServices is already slowed down for everyone; the capture does not add load beyond what it needs.</li>
+</ul>
+<h2 id="repository-layout">Repository layout</h2>
+<pre><code>usgs-waterservice/
+├── legacy/                 the three WaterServices scripts
+│   ├── daily_flow.py       /dv: annual streamflow summary
+│   ├── continuous.py       /iv: daily peaks from 15-minute readings
+│   └── site_info.py        /site: gage descriptions
+├── capture/
+│   └── capture.py          saves old and new responses on the same day
+├── captures/
+│   └── 2026-12-28-local/   one saved capture
+│       ├── raw/            responses exactly as received
+│       ├── outputs/legacy/ legacy script results
+│       ├── manifest.json   how each file was obtained
+│       └── SHA256SUMS      checksums, in the standard format
+├── tests/                  offline checks on every capture
+├── docs/                   this documentation (Markdown, and HTML built from it)
+├── .github/workflows/      secret scan, SBOM, documentation site
+└── requirements.txt        pinned Python packages
+</code></pre>
+<h2 id="github-actions-workflows">GitHub Actions workflows</h2>
+<table>
+<thead>
+<tr>
+<th scope="col">Workflow</th>
+<th scope="col">When it runs</th>
+<th scope="col">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Secret scan</td>
+<td>Every push and pull request, and weekly</td>
+<td>Scans the whole git history for API keys with gitleaks</td>
+</tr>
+<tr>
+<td>SBOM</td>
+<td>Every push to <code>master</code>, and each release</td>
+<td>Writes a software bill of materials</td>
+</tr>
+<tr>
+<td>Site</td>
+<td>Every push to <code>master</code></td>
+<td>Builds these pages, checks their accessibility and scans them for keys, then publishes them to GitHub Pages</td>
+</tr>
+<tr>
+<td>Capture</td>
+<td>By hand only</td>
+<td>Makes an official capture on GitHub's servers, so the public run log is independent evidence of when and how the data was saved</td>
+</tr>
+</tbody>
+</table>
+<p>The shared steps come from QDT's <a href="https://github.com/quantdt/showcase-template">showcase template</a>.</p>
+</main>
+<footer>
+<p>Built by Quantitative Data Technologies (QDT) with public USGS data. Not affiliated with or endorsed by the U.S. Geological Survey.</p>
+<p>This page is built from <a href="https://github.com/quantdt/usgs-waterservice/blob/master/docs/how-it-works.md">docs/how-it-works.md</a>. Code: <a href="https://github.com/quantdt/usgs-waterservice">quantdt/usgs-waterservice</a>, Apache License 2.0.</p>
+</footer>
+</body>
+</html>

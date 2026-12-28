@@ -1,0 +1,64 @@
+/* Plain, readable styling for the documentation pages. Colors meet WCAG 2.1 AA contrast. */
+
+:root {
+  --text: #1b1b1b;
+  --muted: #454545;
+  --link: #005ea2;
+  --link-visited: #54278f;
+  --line: #a9aeb1;
+  --tint: #f0f0f0;
+  --focus: #2491ff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: #ffffff;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+header, main, footer {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+header { border-bottom: 1px solid var(--line); padding-top: 1rem; }
+.site { margin: 0 0 0.5rem; font-weight: 700; font-size: 1.15rem; }
+.site a { color: var(--text); text-decoration: none; }
+.site a:hover { text-decoration: underline; }
+
+nav ul { list-style: none; margin: 0; padding: 0 0 0.75rem; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+nav a[aria-current="page"] { color: var(--text); font-weight: 700; text-decoration: none; border-bottom: 3px solid var(--link); }
+
+main { padding-top: 0.5rem; padding-bottom: 2rem; }
+h1 { font-size: 2rem; line-height: 1.2; margin: 1.25rem 0 1rem; }
+h2 { font-size: 1.45rem; margin: 2rem 0 0.75rem; }
+h3 { font-size: 1.2rem; margin: 1.5rem 0 0.5rem; }
+p, ul, ol { max-width: 72ch; }
+
+a { color: var(--link); }
+a:visited { color: var(--link-visited); }
+a:focus, button:focus { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.skip { position: absolute; left: -999px; top: 0; background: #ffffff; padding: 0.5rem 1rem; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 10; }
+
+blockquote { margin: 1rem 0; padding: 0.5rem 1rem; border-left: 4px solid var(--link); background: var(--tint); }
+blockquote p { margin: 0.25rem 0; }
+
+table { border-collapse: collapse; margin: 1rem 0 1.5rem; width: 100%; font-size: 0.95rem; }
+th, td { border: 1px solid var(--line); padding: 0.4rem 0.6rem; text-align: left; vertical-align: top; }
+td code { overflow-wrap: anywhere; }  /* long URLs may wrap; words and numbers do not */
+th { background: var(--tint); }
+
+code { font-family: ui-monospace, Consolas, "Courier New", monospace; font-size: 0.92em; background: var(--tint); padding: 0.05em 0.3em; border-radius: 3px; }
+pre { background: var(--tint); padding: 0.75rem 1rem; border-radius: 4px; white-space: pre-wrap; overflow-wrap: anywhere; }
+pre code { padding: 0; background: none; }
+
+footer { border-top: 1px solid var(--line); padding-top: 1rem; padding-bottom: 2rem; color: var(--muted); font-size: 0.95rem; }
+footer a { color: var(--link); }

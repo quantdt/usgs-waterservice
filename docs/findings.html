@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Findings | USGS WaterServices migration, with proof</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header>
+<p class="site"><a href="index.html">USGS WaterServices migration, with proof</a></p>
+<nav aria-label="Documentation">
+<ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="how-it-works.html">How it works</a></li>
+<li><a href="evidence.html">The saved evidence</a></li>
+<li><a href="legacy-scripts.html">Legacy scripts</a></li>
+<li><a href="migration-guide.html">Migration guide</a></li>
+<li><a href="findings.html" aria-current="page">Findings</a></li>
+<li><a href="security.html">Keys and data</a></li>
+<li><a href="running.html">Running it</a></li>
+</ul>
+</nav>
+</header>
+<main id="main">
+<h1 id="findings">Findings</h1>
+<p>These are early findings from capture <code>2026-12-28-local</code>, made on December 28, 2026. They come from a first comparison of the saved responses. The full comparison report, with code that anyone can rerun, will replace this page.</p>
+<h2 id="summary">Summary</h2>
+<table>
+<thead>
+<tr>
+<th scope="col">Data</th>
+<th scope="col">Old values</th>
+<th scope="col">Matched in the new API</th>
+<th scope="col">Identical</th>
+<th scope="col">Differences</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Daily mean discharge, 3 gages, water years 2015–2024</td>
+<td>10,959</td>
+<td>10,959</td>
+<td>10,959</td>
+<td>None</td>
+</tr>
+<tr>
+<td>15-minute discharge and gage height, 3 gages, April 2024</td>
+<td>17,264</td>
+<td>17,264</td>
+<td>17,264</td>
+<td>None in the values; the old service returned a window one hour early (below)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Every value WaterServices returned has an identical value in the new API</strong>, for the same gage, parameter and day or moment. The differences are in how data is requested and described, not in the data.</p>
+<h2 id="1-the-old-continuous-service-returned-readings-one-hour-early">1. The old continuous service returned readings one hour early</h2>
+<p>The legacy script asks WaterServices for April 1, 2024 00:00 to April 30 23:59 Eastern Daylight Time. WaterServices returned readings from <strong>March 31 23:00 to April 30 22:45 EDT</strong>: one hour earlier at both ends. Every reading in all 6 series carries the correct <code>-04:00</code> offset, so each reading's own time is right; it is the window that moved.</p>
+<p>Each series holds 2,876 to 2,878 readings rather than the 2,880 of thirty full days, because of a few short gaps that both systems share: 2 missing readings at 01631000 on April 10, 2 at 01668000 on April 9, and 4 at 02037500 on April 24.</p>
+<p>Effect, for each of the 6 series (3 gages × 2 parameters):</p>
+<ul>
+<li>4 readings from 23:00–23:45 on March 31 are included, though they were not asked for.</li>
+<li>4 readings from 23:00–23:45 on April 30 are missing.</li>
+<li>The legacy daily summary has a March 31 row with 4 readings, and an April 30 row with 92 readings instead of 96.</li>
+</ul>
+<p>The new API, asked for the same window in UTC (<code>2024-04-01T04:00Z</code> to <code>2024-05-01T03:59Z</code>), returned exactly that window. In total, 24 old readings fall outside the intended window, and 24 readings inside it are missing from the old response. Every one of the 17,264 old readings has an identical counterpart in the new API.</p>
+<p><strong>Why it matters:</strong> a correctly migrated script will report different peaks for March 31 and April 30 than the legacy script did. Without the saved legacy outputs, that would look like a migration bug. It is a difference in the old system's behavior, and the comparison explains it.</p>
+<h2 id="2-waterservices-answers-are-repeatable">2. WaterServices answers are repeatable</h2>
+<p>Two captures a few minutes apart returned identical data, qualifiers and times. Only three notes in the response differed: the request time, a request ID, and the name of the USGS server that answered. This supports using the saved responses as a stable reference.</p>
+<h2 id="3-flags-are-richer-in-the-new-api">3. Flags are richer in the new API</h2>
+<p>Of the 10,959 daily values:</p>
+<table>
+<thead>
+<tr>
+<th scope="col">Flag</th>
+<th scope="col">WaterServices</th>
+<th scope="col">Water Data API</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Approved</td>
+<td>All 10,959 (<code>A</code>)</td>
+<td>All 10,959 (<code>approval_status: Approved</code>)</td>
+</tr>
+<tr>
+<td>Estimated</td>
+<td>147 (<code>e</code>)</td>
+<td>The same 147 days, each with <code>ESTIMATED</code> in its <code>qualifier</code> list, often with a reason: <code>ICE</code> (28), <code>EQUIP</code> (4), <code>MAINT</code> (1)</td>
+</tr>
+<tr>
+<td>Other flags, not estimated</td>
+<td>None</td>
+<td>2: 01631000 on January 11, 2017 (<code>ICE</code>), and 02037500 on January 25, 2018 (<code>FORCEINTERPOLATION</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>So the new API flags 2 days that WaterServices showed as plainly approved. A migrated script that treats any flag as "estimated" would count 149 estimated days instead of 147.</p>
+<h2 id="4-records-can-arrive-in-any-order">4. Records can arrive in any order</h2>
+<p>The Water Data API returned the 3,653 daily records for a gage in no date order. The continuous readings happened to arrive in time order. Migrated code must sort.</p>
+<h2 id="5-gage-descriptions-changed-shape">5. Gage descriptions changed shape</h2>
+<p>The new monitoring-location record renames every field, gives coordinates longitude first, returns numbers instead of text, and gives a 12-digit watershed code where WaterServices gave 8 digits. Details are in the <a href="migration-guide.html">Migration guide</a>.</p>
+<h2 id="how-these-were-checked">How these were checked</h2>
+<p>Old and new values were matched on gage and date (daily) or on gage, parameter and the exact moment in UTC (continuous), and compared as numbers. The comparison code will be added with the migrated scripts, so these figures can be reproduced from the saved files.</p>
+</main>
+<footer>
+<p>Built by Quantitative Data Technologies (QDT) with public USGS data. Not affiliated with or endorsed by the U.S. Geological Survey.</p>
+<p>This page is built from <a href="https://github.com/quantdt/usgs-waterservice/blob/master/docs/findings.md">docs/findings.md</a>. Code: <a href="https://github.com/quantdt/usgs-waterservice">quantdt/usgs-waterservice</a>, Apache License 2.0.</p>
+</footer>
+</body>
+</html>

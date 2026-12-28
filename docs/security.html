@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keeping keys and data safe | USGS WaterServices migration, with proof</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header>
+<p class="site"><a href="index.html">USGS WaterServices migration, with proof</a></p>
+<nav aria-label="Documentation">
+<ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="how-it-works.html">How it works</a></li>
+<li><a href="evidence.html">The saved evidence</a></li>
+<li><a href="legacy-scripts.html">Legacy scripts</a></li>
+<li><a href="migration-guide.html">Migration guide</a></li>
+<li><a href="findings.html">Findings</a></li>
+<li><a href="security.html" aria-current="page">Keys and data</a></li>
+<li><a href="running.html">Running it</a></li>
+</ul>
+</nav>
+</header>
+<main id="main">
+<h1 id="keeping-keys-and-data-safe">Keeping keys and data safe</h1>
+<p>This repository is public, so its code, history, workflow logs and workflow artifacts can be read by anyone. The one secret it uses, a USGS Water Data API key, must never appear in any of them.</p>
+<h2 id="the-api-key">The API key</h2>
+<ul>
+<li><strong>What it is for:</strong> the key raises the Water Data APIs' hourly request limit. The APIs also work without it, and WaterServices never needs one.</li>
+<li><strong>Where it lives:</strong> as the environment secret <code>USGS_API_KEY</code> in this repository's <code>data</code> environment on GitHub, and nowhere else. On a developer's computer it can be set in a <code>.env</code> file, which git ignores; <code>.env.example</code> lists the name without a value.</li>
+<li><strong>How it is sent:</strong> only in the <code>X-Api-Key</code> request header, never as the <code>api_key</code> URL parameter. So it cannot end up in a saved URL, a log line or a manifest.</li>
+<li><strong>What is saved:</strong> response headers only, never request headers. The manifest records whether a key was used (<code>api_key_used</code>), not the key.</li>
+<li><strong>Defense in depth:</strong> the capture tool's <code>redact()</code> replaces any <code>api_key</code>, <code>apikey</code> or <code>key</code> URL parameter with <code>REDACTED</code> before a URL is printed or saved, in case a key is ever passed that way by mistake.</li>
+</ul>
+<h2 id="who-can-use-the-key">Who can use the key</h2>
+<ul>
+<li>Only workflows running from the <code>master</code> branch can use the <code>data</code> environment.</li>
+<li>Only the capture job names <code>USGS_API_KEY</code>. The site, SBOM and secret-scan jobs get no keys.</li>
+<li>Workflows started by pull requests never receive secrets.</li>
+<li>Every third-party action is pinned to a full commit ID, so a hijacked action version cannot run with access to the key.</li>
+</ul>
+<h2 id="checks-on-every-change">Checks on every change</h2>
+<table>
+<thead>
+<tr>
+<th scope="col">Check</th>
+<th scope="col">When</th>
+<th scope="col">What it catches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>gitleaks, full history</td>
+<td>Every push and pull request, and weekly</td>
+<td>Keys committed anywhere in the history. <code>.gitleaks.toml</code> adds rules for federal data API keys, keys in URLs, and keys in <code>X-Api-Key</code> headers</td>
+</tr>
+<tr>
+<td>Leak check on a capture</td>
+<td>In the capture job, before anything is committed</td>
+<td>The exact value of <code>USGS_API_KEY</code>, as is or URL-encoded, in any saved file</td>
+</tr>
+<tr>
+<td>gitleaks, built site</td>
+<td>Before the documentation site is published</td>
+<td>Anything that looks like a key in the published pages</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>Locally and in CI</td>
+<td>A saved URL containing a key</td>
+</tr>
+</tbody>
+</table>
+<h2 id="if-the-key-leaks">If the key leaks</h2>
+<ol>
+<li>Ask for a new key at <a href="https://api.waterdata.usgs.gov/signup/">api.waterdata.usgs.gov/signup</a>; the old one should then be treated as public.</li>
+<li>Replace <code>USGS_API_KEY</code> in the <code>data</code> environment.</li>
+<li>Find and fix the cause before the next capture or check runs.</li>
+</ol>
+<p>Rewriting git history does not remove a pushed key, because GitHub keeps old commits and caches. Replacing the key is what makes a leak harmless.</p>
+<h2 id="the-data">The data</h2>
+<p>All data in this repository is public USGS data, which is in the public domain. No personal data is requested, stored or shown.</p>
+</main>
+<footer>
+<p>Built by Quantitative Data Technologies (QDT) with public USGS data. Not affiliated with or endorsed by the U.S. Geological Survey.</p>
+<p>This page is built from <a href="https://github.com/quantdt/usgs-waterservice/blob/master/docs/security.md">docs/security.md</a>. Code: <a href="https://github.com/quantdt/usgs-waterservice">quantdt/usgs-waterservice</a>, Apache License 2.0.</p>
+</footer>
+</body>
+</html>

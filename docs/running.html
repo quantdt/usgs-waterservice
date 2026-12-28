@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Running it | USGS WaterServices migration, with proof</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header>
+<p class="site"><a href="index.html">USGS WaterServices migration, with proof</a></p>
+<nav aria-label="Documentation">
+<ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="how-it-works.html">How it works</a></li>
+<li><a href="evidence.html">The saved evidence</a></li>
+<li><a href="legacy-scripts.html">Legacy scripts</a></li>
+<li><a href="migration-guide.html">Migration guide</a></li>
+<li><a href="findings.html">Findings</a></li>
+<li><a href="security.html">Keys and data</a></li>
+<li><a href="running.html" aria-current="page">Running it</a></li>
+</ul>
+</nav>
+</header>
+<main id="main">
+<h1 id="running-it">Running it</h1>
+<h2 id="set-up">Set up</h2>
+<p>You need Python 3.12 or later and git.</p>
+<pre><code>git clone https://github.com/quantdt/usgs-waterservice.git
+cd usgs-waterservice
+python -m venv .venv
+.venv/Scripts/python -m pip install -r requirements.txt
+</code></pre>
+<p>On Linux or macOS, use <code>.venv/bin/python</code> in place of <code>.venv/Scripts/python</code> throughout.</p>
+<h2 id="run-the-tests">Run the tests</h2>
+<pre><code>.venv/Scripts/python -m pytest
+</code></pre>
+<p>The tests need no network access. They check every saved file against its checksum and rebuild every legacy output from the saved responses.</p>
+<h2 id="run-a-legacy-script">Run a legacy script</h2>
+<p>From a saved response, which works at any time:</p>
+<pre><code>.venv/Scripts/python -m legacy.continuous --raw-in captures/2026-12-28-local/raw/legacy_iv.json --out continuous_daily_summary.csv
+</code></pre>
+<p>Against the live service, which works only until February 22, 2027:</p>
+<pre><code>.venv/Scripts/python -m legacy.continuous --out continuous_daily_summary.csv
+</code></pre>
+<h2 id="make-a-capture">Make a capture</h2>
+<pre><code>.venv/Scripts/python -m capture.capture --label local
+</code></pre>
+<p>This writes a new folder, <code>captures/&lt;UTC date&gt;-local/</code>, and refuses to overwrite one that already has files. A capture takes about a minute, most of it waiting on WaterServices.</p>
+<table>
+<thead>
+<tr>
+<th scope="col">Option</th>
+<th scope="col">Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--label NAME</code></td>
+<td>Where the capture ran, used in the folder name: <code>local</code> or <code>actions</code></td>
+</tr>
+<tr>
+<td><code>--out FOLDER</code></td>
+<td>Write somewhere else</td>
+</tr>
+<tr>
+<td><code>--legacy-only</code></td>
+<td>Save only the WaterServices responses</td>
+</tr>
+<tr>
+<td><code>--system-certs</code></td>
+<td>Trust the operating system's certificates. Needed on networks that inspect secure connections, where Python otherwise reports a certificate error. Requires <code>pip install truststore</code></td>
+</tr>
+</tbody>
+</table>
+<p>To use an API key, set <code>USGS_API_KEY</code> in the environment first. Run the tests after every capture.</p>
+<h2 id="build-these-pages">Build these pages</h2>
+<p>The HTML pages are built from the Markdown pages in <code>docs/</code>:</p>
+<pre><code>.venv/Scripts/python docs/build.py
+</code></pre>
+<p>This rewrites <code>docs/*.html</code>. Commit the Markdown and HTML together; a test fails if the HTML is out of date. To build a copy for publishing elsewhere, add <code>--out FOLDER</code>.</p>
+<h2 id="on-github">On GitHub</h2>
+<table>
+<thead>
+<tr>
+<th scope="col">Workflow</th>
+<th scope="col">How to run it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Capture</td>
+<td><strong>Actions → Capture → Run workflow</strong>, on <code>master</code>. It makes a capture on GitHub's servers with the API key, checks it for the key's value, runs the tests, and commits it to <code>master</code></td>
+</tr>
+<tr>
+<td>Site</td>
+<td>Runs on every push to <code>master</code>, or by hand. Publishes these pages at <code>https://quantdt.github.io/usgs-waterservice/</code></td>
+</tr>
+<tr>
+<td>Secret scan, SBOM</td>
+<td>Run on their own; see <a href="how-it-works.html">How it works</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="one-time-repository-settings">One-time repository settings</h3>
+<p>This repository works on the <code>master</code> branch. These settings are needed once, by the repository owner:</p>
+<ol>
+<li><strong>Settings → General → Default branch:</strong> switch to <code>master</code>.</li>
+<li><strong>Settings → Environments → <code>data</code>:</strong> under deployment branches, add <code>master</code>. Only workflows on <code>master</code> can then read <code>USGS_API_KEY</code>.</li>
+<li><strong>Settings → Environments → <code>github-pages</code>:</strong> replace <code>main</code> with <code>master</code>.</li>
+<li><strong>Settings → Pages:</strong> source <strong>GitHub Actions</strong>.</li>
+<li>Delete the <code>main</code> branch, which holds only the template's first commit.</li>
+</ol>
+</main>
+<footer>
+<p>Built by Quantitative Data Technologies (QDT) with public USGS data. Not affiliated with or endorsed by the U.S. Geological Survey.</p>
+<p>This page is built from <a href="https://github.com/quantdt/usgs-waterservice/blob/master/docs/running.md">docs/running.md</a>. Code: <a href="https://github.com/quantdt/usgs-waterservice">quantdt/usgs-waterservice</a>, Apache License 2.0.</p>
+</footer>
+</body>
+</html>

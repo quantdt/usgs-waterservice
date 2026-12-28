@@ -1,11 +1,11 @@
-# Generates an SBOM on every push to main, and attaches one to every
+# Generates an SBOM on every push to master, and attaches one to every
 # published release.
 
 name: SBOM
 
 on:
   push:
-    branches: [main]
+    branches: [master]
   release:
     types: [published]
   workflow_dispatch:
