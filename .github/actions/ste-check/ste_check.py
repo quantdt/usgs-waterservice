@@ -365,11 +365,9 @@ def ends_with_abbreviation(sentence: str) -> bool:
     if not words or not words[-1].endswith("."):
         return False
     word = words[-1].rstrip(".")
-    return (
-        word in ABBREV
-        or re.fullmatch(r"[A-Z]", word) is not None
-        or re.fullmatch(r"(?:[A-Za-z]\.)+[A-Za-z]", word) is not None
-    )
+    # A single capital letter is not an abbreviation here: "R." ends a sentence
+    # about the R language more often than it is an initial.
+    return word in ABBREV or re.fullmatch(r"(?:[A-Za-z]\.)+[A-Za-z]", word) is not None
 
 
 def strip_labels(text: str) -> str:
