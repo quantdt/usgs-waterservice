@@ -11,7 +11,7 @@ A check passes only if the two comparisons pass. The workflow commits each resul
 
 ## Latest result
 
-**Passed.** Time of the check: 2026-12-28T04:35:14Z ([run log](https://github.com/quantdt/usgs-waterservice/actions/runs/52225170737)). Reference capture: `2026-12-28-actions`.
+**Passed.** Time of the check: 2026-12-28T17:44:52Z ([run log](https://github.com/quantdt/usgs-waterservice/actions/runs/52350456568)). Reference capture: `2026-12-28-actions`.
 
 | Script | Rows | Same as the saved output from the new system | Differences from the legacy output | Differences without an explanation |
 | --- | --- | --- | --- | --- |
@@ -25,4 +25,5 @@ The live outputs of the latest check are in [`checks/latest/`](../checks/latest/
 
 | Time of the check | Result | Same as saved | Differences | With an explanation | Without an explanation | Run |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-28T17:44:52Z | pass | yes | 24 | 24 | 0 | [log](https://github.com/quantdt/usgs-waterservice/actions/runs/52350456568) |
 | 2026-12-28T04:35:14Z | pass | yes | 24 | 24 | 0 | [log](https://github.com/quantdt/usgs-waterservice/actions/runs/52225170737) |
