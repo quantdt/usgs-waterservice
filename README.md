@@ -1,108 +1,48 @@
-# QDT showcase template
+# USGS WaterServices migration, with proof
 
-The starting point for every Quantitative Data Technologies (QDT) showcase repository. Each showcase is a working demo built on public U.S. government data, with its code, data pipeline and documentation in one public repository.
+A worked example of moving code off the USGS WaterServices APIs, which USGS shuts down on **February 22, 2027**, to the new [USGS Water Data APIs](https://api.waterdata.usgs.gov/), and proving the results still match.
 
-> Built by QDT with public data. Not affiliated with or endorsed by any government agency.
+> Built by Quantitative Data Technologies (QDT) with public USGS data. Not affiliated with or endorsed by the U.S. Geological Survey.
 
-## Start a new showcase from this template
+USGS built and tested the new APIs, but [users must migrate their own code](https://waterdata.usgs.gov/blog/api-waterservices-decom). The migration is more than a URL change: fields are renamed, times are in UTC, and each observation is its own record. A migrated script can run without errors and still give different numbers. This repository shows that user-side work, and the evidence that the numbers still agree.
 
-1. On GitHub, choose **Use this template → Create a new repository**, owner `quantdt`, visibility **Public**. Use a short, plain name: it becomes the demo address, `https://quantdt.github.io/<name>/`.
-2. In the new repository's settings:
-   - **Pages:** set **Source** to **GitHub Actions**.
-   - **Environments:** create an environment named `data`. Under **Deployment branches and tags**, choose **Selected branches and tags** and add `main`. Add the showcase's API keys here as **environment secrets**, not as repository secrets.
-   - **Actions → General:**
-     - **Actions permissions:** choose **Allow quantdt, and select non-quantdt, actions and reusable workflows**, tick **Allow actions created by GitHub**, and allow `r-lib/actions/*` and `anchore/sbom-action@*`.
-     - **Fork pull request workflows:** require approval for all external contributors.
-     - **Workflow permissions:** **Read repository contents and packages permissions**.
-   - **Advanced Security:** turn on secret scanning, push protection and private vulnerability reporting.
-3. Delete `.github/workflows/template-selftest.yml` and the `tests/fixture-site/` folder. They test the template itself.
-4. In `.github/workflows/site.yml`, set `install-command` and `build-command`, and the schedule. If the showcase loads data with API keys, follow the steps in its `load-data` example.
-5. List the showcase's key names in `.env.example`, and in `.github/dependabot.yml` add the package ecosystems it uses.
-6. Replace the placeholders (`SHOWCASE_NAME`, `REPOSITORY`, `YYYY-MM-DD`) in `code.json` and `manifest.yml`. Delete `manifest.yml` if the showcase has no web app.
-7. On your PC, run `pip install pre-commit` once, then `pre-commit install` in the new clone, so gitleaks checks each commit.
-8. Rewrite this README using the layout below.
+**Status:** the old WaterServices outputs are saved (December 28, 2026). The migrated scripts, the comparison report, the runbook and the scheduled check are in progress.
 
-## What runs on GitHub Actions
+## What is here
 
-| Workflow | When | What it does |
-| --- | --- | --- |
-| `site.yml` | Push to `main`, pull requests, nightly, by hand | Calls `reusable-pages.yml`: installs, builds, checks accessibility, deploys to GitHub Pages. Pull requests build and check but do not deploy. |
-| `sbom.yml` | Push to `main`, each published release, by hand | Calls `reusable-sbom.yml`: writes a CycloneDX SBOM as a workflow artifact, and attaches it to the release. |
-| `secret-scan.yml` | Every push and pull request, weekly, by hand | Calls `reusable-secret-scan.yml`: scans the full git history with gitleaks. |
-| `template-selftest.yml` | Template repository only | Runs `reusable-pages.yml` on a two-page fixture site without deploying, and checks that the secret checks catch planted fake keys. |
-
-Showcase repositories call the reusable workflows from this repository (`quantdt/showcase-template/...@main`), so a fix made here reaches every showcase on its next run.
-
-### `reusable-pages.yml` inputs
-
-| Input | Default | Purpose |
-| --- | --- | --- |
-| `build-command` | required | Builds the finished static site into `site-dir` |
-| `site-dir` | `_site` | Folder with the finished site; must contain `index.html` |
-| `install-command` | empty | Installs dependencies before the build |
-| `python-version` | `3.12` | Python to set up; empty skips it |
-| `r-version` | empty | R to set up, such as `release`; empty skips it |
-| `node-version` | `24` | Node.js to set up; the accessibility check needs it |
-| `data-artifact` | empty | Artifact from an earlier job (such as `load-data`) to download before the build |
-| `data-dir` | `data` | Where `data-artifact` is downloaded |
-| `a11y-max-pages` | `50` | Most pages to check; sampled evenly, `index.html` always included; `0` turns it off |
-| `deploy` | `true` | Deploy to GitHub Pages after the checks pass |
-
-### Accessibility check
-
-Every build serves the finished site locally and runs [pa11y-ci](https://github.com/pa11y/pa11y-ci) against it, with both the axe and HTML_CodeSniffer engines, to WCAG 2 AA. Any error fails the build, so nothing inaccessible is deployed. These automated checks support the manual DHS Trusted Tester review; they do not replace it.
-
-## Keeping API keys private
-
-The live demos never need a key: keys are used only by the scheduled data load, and the published site serves stored data. These controls keep it that way.
-
-| Risk | Control |
+| Path | What it is |
 | --- | --- |
-| A key is committed | `.env` is ignored by git. gitleaks checks each commit on your PC (`.pre-commit-config.yaml`) and every push in CI (`secret-scan.yml`). `.gitleaks.toml` adds rules for federal data API keys, which GitHub push protection does not recognize. |
-| The wrong code reads a key | Keys sit in the `data` environment, which only `main` can use. Only the `load-data` job names them, one by one; the build and deploy jobs get none. Secrets are never given to pull requests. Every third-party action is pinned to a full commit ID, and Dependabot updates the pins. |
-| A key ends up in the data or the site | After loading, the `leak-check` action searches the data for each key's exact value, as is and URL-encoded, and fails before anything is uploaded. Before deploying, gitleaks scans the built site. |
-| A key appears in a log | Logs in a public repository are public. GitHub hides a secret only when it appears exactly as stored, so data loaders never print request URLs or turn on verbose HTTP logging. Send keys in a request header where the API allows it; otherwise remove the key from any URL that is logged or saved. |
-| A key reaches the browser | Nothing in a static site, a Shinylive app, or browser JavaScript can hold a key. Any key a hosted app needs live is set in the host's own settings, never in the repository or `manifest.yml`. |
+| `legacy/` | Three legacy scripts that call WaterServices: daily values (`daily_flow.py`, `/dv`), continuous 15-minute readings (`continuous.py`, `/iv`), and gage descriptions (`site_info.py`, `/site`). QDT wrote them to represent typical analyst code; they are not USGS code. |
+| `capture/capture.py` | Saves the old and new systems' responses on the same day, with request URLs, times, response headers and SHA-256 checksums, then runs each legacy script on its saved response. |
+| `captures/<date>-<where>/` | Each saved capture: `raw/` responses, `outputs/legacy/` script results, `manifest.json` and `SHA256SUMS`. These files are the evidence and are never edited. |
+| `tests/` | Checks that every saved file matches its checksum, and that the legacy outputs rebuild from the saved responses with no network access. |
 
-If a key leaks: **revoke it with its issuer first**, then replace the secret, then clean up. Rewriting git history does not remove what GitHub has already stored or cached.
+## Gages and periods
 
-## Rules every showcase follows
-
-- **Store, then serve.** No page calls a government API on each view. A scheduled job loads the data, and the demo reads the stored copy.
-- **No secrets in git.** API keys live only in GitHub Actions secrets. Give each job only the secrets it needs.
-- **Identity.** Do not use the USWDS banner "An official website of the United States government", the .gov lock notice, the USWDS identifier, or any agency seal or logo. Show the notice above on every page.
-- **Accessibility.** Build to WCAG 2.1 AA and Section 508.
-- **Built output stays out of git.** Sites are deployed to GitHub Pages as an Actions artifact. Commit only small, stable data outputs.
-
-## README layout for a showcase
-
-1. **Title** and the problem it solves, in one line.
-2. **Live demo** link.
-3. **What it shows:** the methods and the standards it meets (USWDS, Section 508, SBOM).
-4. **Data sources,** with links and any required attribution notices.
-5. **Stack** and how to run it locally.
-6. **How the data is refreshed:** the scheduled job and its timing.
-7. **License:** Apache 2.0 (see `LICENSE` and `NOTICE`).
-
-## What this template contains
-
-| File | Purpose |
+| Gage | Name |
 | --- | --- |
-| `.github/workflows/` | Reusable and caller workflows described above |
-| `.github/actions/setup-gitleaks/` | Installs a pinned, checksum-verified gitleaks |
-| `.github/actions/leak-check/` | Fails if files contain the value of a named secret |
-| `.github/dependabot.yml` | Weekly update checks for GitHub Actions |
-| `.gitleaks.toml`, `.pre-commit-config.yaml` | Secret-scanning rules, and the local commit check |
-| `.env.example` | Names of the keys the showcase needs, without values |
-| `tests/fixture-site/` | Test input for the template self-test; not a layout |
-| `LICENSE`, `NOTICE` | Apache License 2.0 and QDT copyright notice |
-| `SECURITY.md` | How to report a vulnerability |
-| `code.json` | Code metadata for public-code inventories |
-| `manifest.yml` | Cloud Foundry manifest, so an agency can deploy the app on cloud.gov |
-| `.gitignore`, `.gitattributes` | Keeps secrets, environments and built sites out of git |
+| 01631000 | South Fork Shenandoah River at Front Royal, VA |
+| 02037500 | James River near Richmond, VA |
+| 01668000 | Rappahannock River near Fredericksburg, VA |
 
-The page layout (USWDS) is not part of this template yet.
+- **Daily values:** mean daily discharge, water years 2015–2024 (October 1, 2014 to September 30, 2024). All values are approved, so they will not be revised.
+- **Continuous readings:** 15-minute discharge and gage height for April 2024, Eastern Daylight Time.
+
+## Findings so far
+
+- **The old continuous service returns readings one hour earlier than asked.** Asked for April 1, 2024 00:00 to April 30 23:59 EDT, WaterServices returned March 31 23:00 to April 30 22:45 EDT. The new API, given the same window in UTC, returns exactly that window. Both return 2,878 readings per series, so a migrated script that looks right can still shift a day's peak.
+- Two captures made minutes apart returned identical data from WaterServices. Only the request time, request ID and server name changed.
+
+## Running it
+
+```
+python -m venv .venv
+.venv/Scripts/python -m pip install -r requirements.txt   # on Linux or macOS: .venv/bin/python
+.venv/Scripts/python -m pytest
+```
+
+To make a new capture: `python -m capture.capture --label local`. Set `USGS_API_KEY` to use a Water Data API key; it is sent in the `X-Api-Key` header and never saved. On a network that inspects secure connections, `pip install truststore` and add `--system-certs`.
 
 ## License
 
-Copyright 2026 Quantitative Data Technologies. Licensed under the [Apache License, Version 2.0](LICENSE).
+Copyright 2026 Quantitative Data Technologies. Code under the [Apache License, Version 2.0](LICENSE). USGS data is in the public domain.

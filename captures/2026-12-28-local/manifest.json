@@ -1,0 +1,307 @@
+{
+  "description": "Old (WaterServices) and new (Water Data API) USGS responses saved on the same day, with the legacy scripts' outputs.",
+  "started_at": "2026-12-28T03:45:23Z",
+  "finished_at": "2026-12-28T03:46:31Z",
+  "environment": {
+    "label": "local",
+    "python": "3.13.1",
+    "requests": "2.34.2",
+    "pandas": "3.1.2",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "api_key_used": false
+  },
+  "sites": [
+    "01631000",
+    "02037500",
+    "01668000"
+  ],
+  "periods": {
+    "daily": {
+      "start": "2014-10-01",
+      "end": "2024-09-30"
+    },
+    "continuous_local": {
+      "start": "2024-04-01T00:00-04:00",
+      "end": "2024-04-30T23:59-04:00"
+    },
+    "continuous_utc_intended": "2024-04-01T04:00:00Z/2024-05-01T03:59:00Z",
+    "continuous_utc_captured": "2024-03-31T00:00:00Z/2024-05-02T00:00:00Z"
+  },
+  "files": [
+    {
+      "file": "raw/legacy_dv.json",
+      "system": "legacy",
+      "url": "https://waterservices.usgs.gov/nwis/dv/?format=json&sites=01631000%2C02037500%2C01668000&parameterCd=00060&statCd=00003&startDT=2014-10-01&endDT=2024-09-30&siteStatus=all",
+      "requested_at": "2026-12-28T03:45:23Z",
+      "attempts": 1,
+      "elapsed_seconds": 12.94,
+      "status": 200,
+      "headers": {
+        "Date": "Mon, 28 Dec 2026 03:45:29 GMT",
+        "Content-Type": "application/json",
+        "Cache-Control": "max-age=900"
+      },
+      "bytes": 803966,
+      "sha256": "c9036131dc26a8332166a21d0de5af6c81377bd8df9071bd6423c96840a37483"
+    },
+    {
+      "file": "raw/legacy_iv.json",
+      "system": "legacy",
+      "url": "https://nwis.waterservices.usgs.gov/nwis/iv/?format=json&sites=01631000%2C02037500%2C01668000&parameterCd=00060%2C00065&startDT=2024-04-01T00%3A00-04%3A00&endDT=2024-04-30T23%3A59-04%3A00&siteStatus=all",
+      "requested_at": "2026-12-28T03:46:06Z",
+      "attempts": 2,
+      "elapsed_seconds": 13.28,
+      "status": 200,
+      "headers": {
+        "Date": "Mon, 28 Dec 2026 03:46:16 GMT",
+        "Content-Type": "application/json",
+        "Cache-Control": "max-age=900"
+      },
+      "bytes": 1373641,
+      "sha256": "2853c8955d984185ebcf26ac2b7cfba36fa32c826a2cfd2f9513c7838d703d26"
+    },
+    {
+      "file": "raw/legacy_site.rdb",
+      "system": "legacy",
+      "url": "https://waterservices.usgs.gov/nwis/site/?format=rdb&sites=01631000%2C02037500%2C01668000&siteOutput=expanded&siteStatus=all",
+      "requested_at": "2026-12-28T03:46:20Z",
+      "attempts": 1,
+      "elapsed_seconds": 4.9,
+      "status": 200,
+      "headers": {
+        "Date": "Mon, 28 Dec 2026 03:46:23 GMT",
+        "Content-Type": "text/plain;charset=UTF-8",
+        "Cache-Control": "max-age=900"
+      },
+      "bytes": 3663,
+      "sha256": "700d533adeec4d7b2949fd2583162428ee7fe69a32adc6f4b3a854410778513f"
+    },
+    {
+      "file": "raw/new_daily_01631000_p1.json",
+      "system": "new",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=json&monitoring_location_id=USGS-01631000&parameter_code=00060&statistic_id=00003&time=2014-10-01%2F2024-09-30&limit=10000",
+      "requested_at": "2026-12-28T03:46:25Z",
+      "attempts": 1,
+      "elapsed_seconds": 1.18,
+      "status": 200,
+      "headers": {
+        "Date": "Mon, 28 Dec 2026 03:46:25 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "Content-Length": "119900",
+        "Cache-Control": "public, max-age=3600"
+      },
+      "bytes": 1670043,
+      "sha256": "7cd15c193d571d44112f5a6d8e9a7611faf32f8aaa1de210048037b8e9103ab5"
+    },
+    {
+      "file": "raw/new_continuous_01631000_00060_p1.json",
+      "system": "new",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?f=json&monitoring_location_id=USGS-01631000&parameter_code=00060&time=2024-03-31T00%3A00%3A00Z%2F2024-05-02T00%3A00%3A00Z&limit=10000",
+      "requested_at": "2026-12-28T03:46:26Z",
+      "attempts": 1,
+      "elapsed_seconds": 0.55,
+      "status": 200,
+      "headers": {
+        "Date": "Mon, 28 Dec 2026 03:46:26 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "Content-Length": "91795",
+        "Cache-Control": "no-cache, no-store, must-revalidate"
+      },
+      "bytes": 1521172,
+      "sha256": "baaabef71f2932487a0f68a68a8a2e0d609deabc6c6ba9390fef11c9e681c62b"
+    },
+    {
+      "file": "raw/new_continuous_01631000_00065_p1.json",
+      "system": "new",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?f=json&monitoring_location_id=USGS-01631000&parameter_code=00065&time=2024-03-31T00%3A00%3A00Z%2F2024-05-02T00%3A00%3A00Z&limit=10000",
+      "requested_at": "2026-12-28T03:46:26Z",
+      "attempts": 1,
+      "elapsed_seconds": 0.69,
+      "status": 200,
+      "headers": {
+        "Date": "Mon, 28 Dec 2026 03:46:27 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "Content-Length": "91701",
+        "Cache-Control": "no-cache, no-store, must-revalidate"
+      },
+      "bytes": 1509302,
+      "sha256": "4b8c112455f9bf4fd377733c232ef9900864873f177ea83ffe0219d4381eda53"
+    },
+    {
+      "file": "raw/new_site_01631000.json",
+      "system": "new",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/monitoring-locations/items/USGS-01631000?f=json",
+      "requested_at": "2026-12-28T03:46:27Z",
+      "attempts": 1,
+      "elapsed_seconds": 0.18,
+      "status": 200,
+      "headers": {
+        "Date": "Mon, 28 Dec 2026 03:46:27 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "Content-Length": "1037",
+        "Cache-Control": "public, max-age=3600"
+      },
+      "bytes": 2678,
+      "sha256": "139afdcc93b0a60b334c03d5ef2ab3f0135e0b56f7e0a20f5015b9d3168c0bf2"
+    },
+    {
+      "file": "raw/new_daily_02037500_p1.json",
+      "system": "new",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=json&monitoring_location_id=USGS-02037500&parameter_code=00060&statistic_id=00003&time=2014-10-01%2F2024-09-30&limit=10000",
+      "requested_at": "2026-12-28T03:46:27Z",
+      "attempts": 1,
+      "elapsed_seconds": 0.36,
+      "status": 200,
+      "headers": {
+        "Date": "Mon, 28 Dec 2026 03:46:27 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "Content-Length": "118635",
+        "Cache-Control": "public, max-age=3600"
+      },
+      "bytes": 1671851,
+      "sha256": "fcfcd46e0f372b31d317cd0c60dda3ff9afe88a69235f3354bf755ff7b0b8c0e"
+    },
+    {
+      "file": "raw/new_continuous_02037500_00060_p1.json",
+      "system": "new",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?f=json&monitoring_location_id=USGS-02037500&parameter_code=00060&time=2024-03-31T00%3A00%3A00Z%2F2024-05-02T00%3A00%3A00Z&limit=10000",
+      "requested_at": "2026-12-28T03:46:28Z",
+      "attempts": 1,
+      "elapsed_seconds": 0.52,
+      "status": 200,
+      "headers": {
+        "Date": "Mon, 28 Dec 2026 03:46:28 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "Content-Length": "92355",
+        "Cache-Control": "no-cache, no-store, must-revalidate"
+      },
+      "bytes": 1521803,
+      "sha256": "1559bf7699607f9cfdf9c232d3ec4edde36bf80a5bab3f5190ad87dee2bcfee3"
+    },
+    {
+      "file": "raw/new_continuous_02037500_00065_p1.json",
+      "system": "new",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?f=json&monitoring_location_id=USGS-02037500&parameter_code=00065&time=2024-03-31T00%3A00%3A00Z%2F2024-05-02T00%3A00%3A00Z&limit=10000",
+      "requested_at": "2026-12-28T03:46:28Z",
+      "attempts": 1,
+      "elapsed_seconds": 0.46,
+      "status": 200,
+      "headers": {
+        "Date": "Mon, 28 Dec 2026 03:46:28 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "Content-Length": "93042",
+        "Cache-Control": "no-cache, no-store, must-revalidate"
+      },
+      "bytes": 1508384,
+      "sha256": "d945f314f801e0e4eb3072a00d5247058ddbca685c0529f5f22b1d47e875fd0e"
+    },
+    {
+      "file": "raw/new_site_02037500.json",
+      "system": "new",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/monitoring-locations/items/USGS-02037500?f=json",
+      "requested_at": "2026-12-28T03:46:29Z",
+      "attempts": 1,
+      "elapsed_seconds": 0.11,
+      "status": 200,
+      "headers": {
+        "Date": "Mon, 28 Dec 2026 03:46:29 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "Content-Length": "1026",
+        "Cache-Control": "public, max-age=3600"
+      },
+      "bytes": 2660,
+      "sha256": "ff56b4d32beec62117291d2e774c2a800e03c490ecbdb13a6bce675539cbd687"
+    },
+    {
+      "file": "raw/new_daily_01668000_p1.json",
+      "system": "new",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=json&monitoring_location_id=USGS-01668000&parameter_code=00060&statistic_id=00003&time=2014-10-01%2F2024-09-30&limit=10000",
+      "requested_at": "2026-12-28T03:46:29Z",
+      "attempts": 1,
+      "elapsed_seconds": 0.17,
+      "status": 200,
+      "headers": {
+        "Date": "Mon, 28 Dec 2026 03:46:29 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "Content-Length": "118857",
+        "Cache-Control": "public, max-age=3600"
+      },
+      "bytes": 1665823,
+      "sha256": "9a57a1a91652043b109d22422dabd7c6d9cc3454725c7c162b36eb667aebc56a"
+    },
+    {
+      "file": "raw/new_continuous_01668000_00060_p1.json",
+      "system": "new",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?f=json&monitoring_location_id=USGS-01668000&parameter_code=00060&time=2024-03-31T00%3A00%3A00Z%2F2024-05-02T00%3A00%3A00Z&limit=10000",
+      "requested_at": "2026-12-28T03:46:29Z",
+      "attempts": 1,
+      "elapsed_seconds": 1.14,
+      "status": 200,
+      "headers": {
+        "Date": "Mon, 28 Dec 2026 03:46:30 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "Content-Length": "90108",
+        "Cache-Control": "no-cache, no-store, must-revalidate"
+      },
+      "bytes": 1517426,
+      "sha256": "e4bfbbe2f722ea5491257f1bb1974be0e25d7e1280e1c58746c0589229ca8087"
+    },
+    {
+      "file": "raw/new_continuous_01668000_00065_p1.json",
+      "system": "new",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?f=json&monitoring_location_id=USGS-01668000&parameter_code=00065&time=2024-03-31T00%3A00%3A00Z%2F2024-05-02T00%3A00%3A00Z&limit=10000",
+      "requested_at": "2026-12-28T03:46:30Z",
+      "attempts": 1,
+      "elapsed_seconds": 1.04,
+      "status": 200,
+      "headers": {
+        "Date": "Mon, 28 Dec 2026 03:46:31 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "Content-Length": "90055",
+        "Cache-Control": "no-cache, no-store, must-revalidate"
+      },
+      "bytes": 1506231,
+      "sha256": "be30205c96519a43afbab85905c7ed83ec27b0c0d38fc970357004b06f555bb7"
+    },
+    {
+      "file": "raw/new_site_01668000.json",
+      "system": "new",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/monitoring-locations/items/USGS-01668000?f=json",
+      "requested_at": "2026-12-28T03:46:31Z",
+      "attempts": 1,
+      "elapsed_seconds": 0.1,
+      "status": 200,
+      "headers": {
+        "Date": "Mon, 28 Dec 2026 03:46:31 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "Content-Length": "1099",
+        "Cache-Control": "public, max-age=3600"
+      },
+      "bytes": 2796,
+      "sha256": "0bf83fae118887ed087127ed6bff7c28bf377ddec546a7ffafd167c2060da8d2"
+    }
+  ],
+  "outputs": [
+    {
+      "file": "outputs/legacy/daily_flow_summary.csv",
+      "script": "legacy/daily_flow.py",
+      "from": "raw/legacy_dv.json",
+      "rows": 30,
+      "sha256": "6cf5861c8ccab74d7b2c218309f216054ab4718f1421faa3d920c33de45ba9fc"
+    },
+    {
+      "file": "outputs/legacy/continuous_daily_summary.csv",
+      "script": "legacy/continuous.py",
+      "from": "raw/legacy_iv.json",
+      "rows": 186,
+      "sha256": "693144e9e91b4dcf1be0d30dc93bece10023739aac820504db848889c42b1b68"
+    },
+    {
+      "file": "outputs/legacy/site_info.csv",
+      "script": "legacy/site_info.py",
+      "from": "raw/legacy_site.rdb",
+      "rows": 3,
+      "sha256": "ec97a1650828f4edf4708804983bc7dc6f1b4457f5aa5eddedc707d27ad88ae3"
+    }
+  ]
+}

@@ -2,3 +2,5 @@
 *.pdf binary
 *.png binary
 *.jpg binary
+# Saved responses are evidence: keep every byte exactly as received.
+captures/** -text

@@ -22,3 +22,11 @@ regex = '''(?i)[?&](?:api_key|apikey|key|registrationkey|userid|token)=([a-z0-9-
 secretGroup = 1
 entropy = 3.0
 keywords = ["key=", "userid=", "token="]
+
+[[rules]]
+id = "api-key-header"
+description = "API key in an X-Api-Key header, as used by api.data.gov and the USGS Water Data API"
+regex = '''(?i)\bx-api-key["']?\s*(?:=|:|=>|,)\s*["']?([a-z0-9]{20,64})\b'''
+secretGroup = 1
+entropy = 3.0
+keywords = ["x-api-key"]
