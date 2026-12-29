@@ -19,7 +19,6 @@
 <header class="site-header">
 <div class="container header-row">
 <p class="site-name"><a href="index.html">USGS WaterServices migration</a></p>
-<p class="header-link"><a href="https://github.com/quantdt/usgs-waterservice">Source code on GitHub</a></p>
 </div>
 </header>
 <main id="main">
@@ -254,8 +253,8 @@ sha256sum -c SHA256SUMS
 <section class="card section" data-open="false">
 <h2 class="section-title" id="the-metadata-record">The metadata record</h2>
 <div class="section-body" id="the-metadata-record--content">
-<p>The file <a href="https://github.com/quantdt/usgs-waterservice/blob/master/metadata/dcat-us.json"><code>metadata/dcat-us.json</code></a> describes the saved captures in the DCAT-US 3.0 format. DCAT-US is the metadata standard for federal data catalogs, for example data.gov. The record gives the title, contact, coverage in space and time, and license of the data. It has one distribution for each saved file, with its download URL, size and SHA-256 checksum.</p>
-<p>The program <a href="https://github.com/quantdt/usgs-waterservice/blob/master/metadata/build_dcat.py"><code>metadata/build_dcat.py</code></a> makes the record from the manifests of the captures. So the record and the evidence always agree. The program also examines the record against the <a href="https://github.com/GSA/dcat-us">DCAT-US 3.0 JSON Schema</a> from GSA. A copy of the schema is in <a href="https://github.com/quantdt/usgs-waterservice/tree/master/metadata/schema"><code>metadata/schema/</code></a>. The tests fail if the record does not agree with the schema, or if it is not current.</p>
+<p>The file <code>metadata/dcat-us.json</code> describes the saved captures in the DCAT-US 3.0 format. DCAT-US is the metadata standard for federal data catalogs, for example data.gov. The record gives the title, contact, coverage in space and time, and license of the data. It has one distribution for each saved file, with its download URL, size and SHA-256 checksum.</p>
+<p>The program <code>metadata/build_dcat.py</code> makes the record from the manifests of the captures. So the record and the evidence always agree. The program also examines the record against the <a href="https://github.com/GSA/dcat-us">DCAT-US 3.0 JSON Schema</a> from GSA. A copy of the schema is in <code>metadata/schema/</code>. The tests fail if the record does not agree with the schema, or if it is not current.</p>
 <p>To make the record again after a new capture, run this command:</p>
 <pre><code>python -m metadata.build_dcat
 </code></pre>
@@ -278,7 +277,7 @@ sha256sum -c SHA256SUMS
 <div class="container footer-body">
 <p class="footer-name">Quantitative Data Technologies, LLC</p>
 <p>Built by Quantitative Data Technologies (QDT) with public USGS data. Not affiliated with or endorsed by the U.S. Geological Survey.</p>
-<p>The source of this page is <a href="https://github.com/quantdt/usgs-waterservice/blob/master/docs/evidence.md"><code>docs/evidence.md</code></a>. The code is in <a href="https://github.com/quantdt/usgs-waterservice">quantdt/usgs-waterservice</a>, with the Apache License 2.0. The font is Public Sans, with the SIL Open Font License 1.1.</p>
+<p>The code has the Apache License 2.0. The font is Public Sans, with the SIL Open Font License 1.1.</p>
 </div>
 </footer>
 <script src="site.js"></script>

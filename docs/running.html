@@ -19,7 +19,6 @@
 <header class="site-header">
 <div class="container header-row">
 <p class="site-name"><a href="index.html">USGS WaterServices migration</a></p>
-<p class="header-link"><a href="https://github.com/quantdt/usgs-waterservice">Source code on GitHub</a></p>
 </div>
 </header>
 <main id="main">
@@ -187,13 +186,14 @@ docker run --rm -e USGS_API_KEY usgs-waterservice python -m compare.check
 <li><strong>The overview page</strong> shows the main result first: the schedule of the shutdown, four key figures and the sections in tabs. The program calculates the key figures from the reference capture and from <code>checks/latest.json</code>. So the figures always agree with the evidence, and a test makes sure of this.</li>
 <li><strong>The other pages</strong> have a list of the pages on the left. Each <code>##</code> section is a card that opens and closes. The list <code>PAGES</code> in <code>docs/build.py</code> gives the number of sections that are open at the start.</li>
 <li><strong>Without JavaScript,</strong> all the sections and all the tabs are open. A link to a part of a closed section opens that section.</li>
+<li><strong>No links to the source code.</strong> The repositories can become private. So a link in the Markdown to a file or a folder of the repository becomes plain text on the site. The links to the logs of the workflow runs stay.</li>
 </ul>
 </div>
 </section>
 <section class="card section" data-open="false">
 <h2 class="section-title" id="examine-the-text">Examine the text</h2>
 <div class="section-body" id="examine-the-text--content">
-<p>All documents in this repository use ASD-STE100 Simplified Technical English. The rules are in <a href="https://github.com/quantdt/usgs-waterservice/blob/master/STYLE.md"><code>STYLE.md</code></a>. To examine the documents, run this command from the root of the repository:</p>
+<p>All documents in this repository use ASD-STE100 Simplified Technical English. The rules are in <code>STYLE.md</code>. To examine the documents, run this command from the root of the repository:</p>
 <pre><code>.venv/Scripts/python .github/actions/ste-check/ste_check.py .
 </code></pre>
 <p>The <strong>Docs style</strong> workflow does the same check on each push.</p>
@@ -247,7 +247,7 @@ docker run --rm -e USGS_API_KEY usgs-waterservice python -m compare.check
 <div class="container footer-body">
 <p class="footer-name">Quantitative Data Technologies, LLC</p>
 <p>Built by Quantitative Data Technologies (QDT) with public USGS data. Not affiliated with or endorsed by the U.S. Geological Survey.</p>
-<p>The source of this page is <a href="https://github.com/quantdt/usgs-waterservice/blob/master/docs/running.md"><code>docs/running.md</code></a>. The code is in <a href="https://github.com/quantdt/usgs-waterservice">quantdt/usgs-waterservice</a>, with the Apache License 2.0. The font is Public Sans, with the SIL Open Font License 1.1.</p>
+<p>The code has the Apache License 2.0. The font is Public Sans, with the SIL Open Font License 1.1.</p>
 </div>
 </footer>
 <script src="site.js"></script>

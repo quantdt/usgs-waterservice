@@ -19,7 +19,6 @@
 <header class="site-header">
 <div class="container header-row">
 <p class="site-name"><a href="index.html">USGS WaterServices migration</a></p>
-<p class="header-link"><a href="https://github.com/quantdt/usgs-waterservice">Source code on GitHub</a></p>
 </div>
 </header>
 <main id="main">
@@ -156,7 +155,7 @@
 <li>On the same day, save the responses of the new API for the same gages and periods.</li>
 <li>Commit the files to a repository. Then the commit history shows when you saved them.</li>
 </ol>
-<p><a href="evidence.html">The saved evidence</a> tells how this project does these steps. The tool <a href="https://github.com/quantdt/usgs-waterservice/blob/master/capture/capture.py"><code>capture/capture.py</code></a> is an example that you can copy.</p>
+<p><a href="evidence.html">The saved evidence</a> tells how this project does these steps. The tool <code>capture/capture.py</code> is an example that you can copy.</p>
 </div>
 </section>
 <section class="card section" data-open="false">
@@ -343,7 +342,7 @@ values = sorted((f[&quot;properties&quot;][&quot;time&quot;], float(f[&quot;prop
 times = pd.to_datetime([f[&quot;properties&quot;][&quot;time&quot;] for f in readings], utc=True)
 local_dates = times.tz_convert(&quot;America/New_York&quot;).strftime(&quot;%Y-%m-%d&quot;)
 </code></pre>
-<p>The file <a href="https://github.com/quantdt/usgs-waterservice/blob/master/migrated/waterdata.py"><code>migrated/waterdata.py</code></a> adds retries for rate limits and server errors.</p>
+<p>The file <code>migrated/waterdata.py</code> adds retries for rate limits and server errors.</p>
 </div>
 </section>
 <section class="card section" data-open="false">
@@ -433,7 +432,7 @@ local_dates = times.tz_convert(&quot;America/New_York&quot;).strftime(&quot;%Y-%
 </tr>
 </tbody>
 </table></div>
-<p>If other programs read your output, keep the old column names. Write the new values into the old columns, as <a href="https://github.com/quantdt/usgs-waterservice/blob/master/migrated/site_info.py"><code>migrated/site_info.py</code></a> does. Then the other programs do not have to change.</p>
+<p>If other programs read your output, keep the old column names. Write the new values into the old columns, as <code>migrated/site_info.py</code> does. Then the other programs do not have to change.</p>
 </div>
 </section>
 <section class="card section" data-open="false">
@@ -451,7 +450,7 @@ local_dates = times.tz_convert(&quot;America/New_York&quot;).strftime(&quot;%Y-%
 <li>Each difference in the outputs agrees with a written explanation.</li>
 <li>Each person can run the comparison again from the saved files.</li>
 </ul>
-<p>The <a href="comparison.html">comparison report</a> of this project meets these conditions. It found 24 differences, and each has an explanation. The program <a href="https://github.com/quantdt/usgs-waterservice/blob/master/compare/compare.py"><code>compare/compare.py</code></a> makes the report.</p>
+<p>The <a href="comparison.html">comparison report</a> of this project meets these conditions. It found 24 differences, and each has an explanation. The program <code>compare/compare.py</code> makes the report.</p>
 </div>
 </section>
 <section class="card section" data-open="false">
@@ -468,7 +467,7 @@ local_dates = times.tz_convert(&quot;America/New_York&quot;).strftime(&quot;%Y-%
 <h2 class="section-title" id="step-9-keep-the-proof-correct">Step 9: Keep the proof correct</h2>
 <div class="section-body" id="step-9-keep-the-proof-correct--content">
 <p>After the shutdown, the saved legacy outputs are the only reference. Run the migrated scripts again at regular intervals, and compare them with the saved outputs. If the live data changes, USGS changed the data or the API, and you must examine the change.</p>
-<p>The <a href="check.html">Scheduled check</a> of this project does this each Monday with GitHub Actions. The program <a href="https://github.com/quantdt/usgs-waterservice/blob/master/compare/check.py"><code>compare/check.py</code></a> does the check.</p>
+<p>The <a href="check.html">Scheduled check</a> of this project does this each Monday with GitHub Actions. The program <code>compare/check.py</code> does the check.</p>
 </div>
 </section>
 <section class="card section" data-open="false">
@@ -545,7 +544,7 @@ local_dates = times.tz_convert(&quot;America/New_York&quot;).strftime(&quot;%Y-%
 <div class="container footer-body">
 <p class="footer-name">Quantitative Data Technologies, LLC</p>
 <p>Built by Quantitative Data Technologies (QDT) with public USGS data. Not affiliated with or endorsed by the U.S. Geological Survey.</p>
-<p>The source of this page is <a href="https://github.com/quantdt/usgs-waterservice/blob/master/docs/migration-guide.md"><code>docs/migration-guide.md</code></a>. The code is in <a href="https://github.com/quantdt/usgs-waterservice">quantdt/usgs-waterservice</a>, with the Apache License 2.0. The font is Public Sans, with the SIL Open Font License 1.1.</p>
+<p>The code has the Apache License 2.0. The font is Public Sans, with the SIL Open Font License 1.1.</p>
 </div>
 </footer>
 <script src="site.js"></script>

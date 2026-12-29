@@ -40,8 +40,13 @@ if str(REPO) not in sys.path:
 
 from compare import compare  # noqa: E402
 
-REPO_URL = "https://github.com/quantdt/usgs-waterservice"
-BRANCH = "master"
+LICENSE_URL = "https://www.apache.org/licenses/LICENSE-2.0"
+# A link to a file or a folder of the repository, or to a QDT repository on GitHub.
+# The links to the logs of the GitHub Actions runs of this repository are not in this group.
+SOURCE_LINK = re.compile(
+    r'<a href="(?:\.\./[^"]*|https://github\.com/quantdt/(?!usgs-waterservice/actions/runs/)[^"]*)">(.*?)</a>',
+    flags=re.S,
+)
 SITE_NAME = "USGS WaterServices migration, with proof"
 SHORT_NAME = "USGS WaterServices migration"
 NOTICE = (
@@ -109,7 +114,6 @@ HEAD = """<!DOCTYPE html>
 <header class="site-header">
 <div class="container header-row">
 <p class="site-name"><a href="index.html">{short_name}</a></p>
-<p class="header-link"><a href="{repo}">Source code on GitHub</a></p>
 </div>
 </header>
 <main id="main">
@@ -121,7 +125,7 @@ FOOT = """</main>
 <div class="container footer-body">
 <p class="footer-name">Quantitative Data Technologies, LLC</p>
 <p>{notice}</p>
-<p>The source of this page is <a href="{source}"><code>docs/{md}</code></a>. The code is in <a href="{repo}">quantdt/usgs-waterservice</a>, with the Apache License 2.0. The font is Public Sans, with the SIL Open Font License 1.1.</p>
+<p>The code has the Apache License 2.0. The font is Public Sans, with the SIL Open Font License 1.1.</p>
 </div>
 </footer>
 <script src="site.js"></script>
@@ -137,19 +141,17 @@ class Section(NamedTuple):
 
 
 def rewrite_links(body: str) -> str:
-    """Point Markdown links at the HTML pages, and repository paths at GitHub."""
+    """Point Markdown links at the HTML pages, and remove the links to the source code.
 
-    def fix(match: re.Match) -> str:
-        href = match.group(1)
-        if re.match(r"^[\w.-]+\.md(#.*)?$", href):
-            href = re.sub(r"\.md(?=#|$)", ".html", href)
-        elif href.startswith("../"):
-            path = href[3:]
-            kind = "tree" if path.endswith("/") else "blob"  # folders are written with a trailing slash
-            href = f"{REPO_URL}/{kind}/{BRANCH}/{path.rstrip('/')}"
-        return f'href="{href}"'
-
-    return re.sub(r'href="([^"]+)"', fix, body)
+    The site does not link to the source code, because the repositories can
+    become private. A link to a file or a folder of a QDT repository becomes
+    plain text. The links to the logs of the GitHub Actions runs stay, because
+    they are the records of the runs. The link to LICENSE goes to the text of
+    the license.
+    """
+    body = body.replace('href="../LICENSE"', f'href="{LICENSE_URL}"')
+    body = SOURCE_LINK.sub(r"\1", body)
+    return re.sub(r'href="([\w.-]+)\.md(#[^"]*)?"', lambda m: f'href="{m.group(1)}.html{m.group(2) or ""}"', body)
 
 
 def to_html(text: str) -> str:
@@ -426,14 +428,8 @@ def render(md_name: str) -> str:
         description=html.escape(description),
         site_notice=SITE_NOTICE,
         short_name=html.escape(SHORT_NAME),
-        repo=REPO_URL,
     )
-    foot = FOOT.format(
-        notice=NOTICE,
-        source=f"{REPO_URL}/blob/{BRANCH}/docs/{md_name}",
-        md=md_name,
-        repo=REPO_URL,
-    )
+    foot = FOOT.format(notice=NOTICE)
     return head + body + foot
 
 

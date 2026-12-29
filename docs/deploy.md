@@ -7,7 +7,6 @@ This demo does not need a server. GitHub Pages serves the documentation site, an
 | Item | Address |
 | --- | --- |
 | Documentation site | <https://quantdt.github.io/usgs-waterservice/> |
-| Source code | <https://github.com/quantdt/usgs-waterservice> |
 | Demos page on the QDT website | <https://www.quantdt.com/demos/> |
 
 Each push to `master` starts the **Site** workflow. The workflow makes the HTML pages from `docs/`, and it examines their accessibility and scans them for keys. If all the checks pass, it publishes the pages to GitHub Pages. If a check fails, the workflow stops, and the live site does not change.

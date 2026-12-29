@@ -142,7 +142,6 @@ pre code { padding: 0; background: none; font-size: inherit; }
 .site-name { margin: 0; font-size: 1.25rem; font-weight: 700; }
 .site-name a, .site-name a:visited { color: var(--ink); text-decoration: none; }
 .site-name a:hover { text-decoration: underline; }
-.header-link { margin: 0; font-size: 0.9375rem; }
 
 .site-footer { background: var(--base-lighter); font-size: 0.9375rem; }
 .footer-top { background: var(--white); border-top: 1px solid var(--base-lighter); }

@@ -19,7 +19,6 @@
 <header class="site-header">
 <div class="container header-row">
 <p class="site-name"><a href="index.html">USGS WaterServices migration</a></p>
-<p class="header-link"><a href="https://github.com/quantdt/usgs-waterservice">Source code on GitHub</a></p>
 </div>
 </header>
 <main id="main">
@@ -75,52 +74,52 @@
 <tbody>
 <tr>
 <td>Legacy scripts</td>
-<td><a href="https://github.com/quantdt/usgs-waterservice/tree/master/legacy"><code>legacy/</code></a></td>
+<td><code>legacy/</code></td>
 <td>Three Python scripts that use WaterServices as analysts did. They send a request to the old service, read its response, and write a summary in a CSV file. Refer to <a href="legacy-scripts.html">Legacy scripts</a>.</td>
 </tr>
 <tr>
 <td>Capture tool</td>
-<td><a href="https://github.com/quantdt/usgs-waterservice/blob/master/capture/capture.py"><code>capture/capture.py</code></a></td>
+<td><code>capture/capture.py</code></td>
 <td>Sends requests to the old service and to the new service for the same gages and periods. It saves each response exactly as it got it, and it keeps a record of how it got each one. Then it runs the legacy scripts on the saved responses.</td>
 </tr>
 <tr>
 <td>Saved captures</td>
-<td><a href="https://github.com/quantdt/usgs-waterservice/tree/master/captures"><code>captures/</code></a></td>
+<td><code>captures/</code></td>
 <td>One folder for each capture. These files are the evidence. Nobody changes them. Refer to <a href="evidence.html">The saved evidence</a>.</td>
 </tr>
 <tr>
 <td>Tests</td>
-<td><a href="https://github.com/quantdt/usgs-waterservice/tree/master/tests"><code>tests/</code></a></td>
+<td><code>tests/</code></td>
 <td>Prove, without a network connection, that each saved file has no changes. They also prove that the saved responses give exactly the same legacy outputs again.</td>
 </tr>
 <tr>
 <td>Migrated scripts</td>
-<td><a href="https://github.com/quantdt/usgs-waterservice/tree/master/migrated"><code>migrated/</code></a></td>
+<td><code>migrated/</code></td>
 <td>The same three scripts, written again for the USGS Water Data APIs. They write the same output files. Refer to <a href="migrated-scripts.html">Migrated scripts</a>.</td>
 </tr>
 <tr>
 <td>Comparison</td>
-<td><a href="https://github.com/quantdt/usgs-waterservice/blob/master/compare/compare.py"><code>compare/compare.py</code></a></td>
+<td><code>compare/compare.py</code></td>
 <td>Compares each legacy value and each legacy result with its migrated equivalent. It explains each difference with a written rule, and it makes the <a href="comparison.html">Comparison report</a>. If a difference has no explanation, the tests fail.</td>
 </tr>
 <tr>
 <td>Scheduled check</td>
-<td><a href="https://github.com/quantdt/usgs-waterservice/blob/master/compare/check.py"><code>compare/check.py</code></a>, <a href="https://github.com/quantdt/usgs-waterservice/tree/master/checks"><code>checks/</code></a></td>
+<td><code>compare/check.py</code>, <code>checks/</code></td>
 <td>Each Monday, a GitHub Actions job runs the migrated scripts again with the live APIs. It compares the results with the saved legacy outputs and commits the result to <code>checks/</code>. Then it publishes the <a href="check.html">Scheduled check</a> page. So the proof stays correct after WaterServices stops.</td>
 </tr>
 <tr>
 <td>Metadata record</td>
-<td><a href="https://github.com/quantdt/usgs-waterservice/tree/master/metadata"><code>metadata/</code></a></td>
+<td><code>metadata/</code></td>
 <td>A DCAT-US 3.0 record that describes the saved captures, and a program that makes it and examines it against the GSA schema. Refer to <a href="evidence.html">The saved evidence</a>.</td>
 </tr>
 <tr>
 <td>Docker image</td>
-<td><a href="https://github.com/quantdt/usgs-waterservice/blob/master/Dockerfile"><code>Dockerfile</code></a></td>
+<td><code>Dockerfile</code></td>
 <td>Runs the scripts, the tests and the checks the same way on each computer. Refer to <a href="running.html">How to run it</a>.</td>
 </tr>
 <tr>
 <td>Documentation</td>
-<td><a href="https://github.com/quantdt/usgs-waterservice/tree/master/docs"><code>docs/</code></a></td>
+<td><code>docs/</code></td>
 <td>These pages, in Markdown and HTML.</td>
 </tr>
 </tbody>
@@ -214,7 +213,7 @@
 <tr>
 <td>Docs style</td>
 <td>Each push and each pull request</td>
-<td>Examines the Markdown and HTML documents against the STE writing rules in <a href="https://github.com/quantdt/usgs-waterservice/blob/master/STYLE.md"><code>STYLE.md</code></a>. An error stops the workflow.</td>
+<td>Examines the Markdown and HTML documents against the STE writing rules in <code>STYLE.md</code>. An error stops the workflow.</td>
 </tr>
 <tr>
 <td>Docker image</td>
@@ -248,7 +247,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>The shared steps come from the QDT <a href="https://github.com/quantdt/showcase-template">showcase template</a>.</p>
+<p>The shared steps come from the QDT showcase template.</p>
 </div>
 </section>
 </div>
@@ -259,7 +258,7 @@
 <div class="container footer-body">
 <p class="footer-name">Quantitative Data Technologies, LLC</p>
 <p>Built by Quantitative Data Technologies (QDT) with public USGS data. Not affiliated with or endorsed by the U.S. Geological Survey.</p>
-<p>The source of this page is <a href="https://github.com/quantdt/usgs-waterservice/blob/master/docs/how-it-works.md"><code>docs/how-it-works.md</code></a>. The code is in <a href="https://github.com/quantdt/usgs-waterservice">quantdt/usgs-waterservice</a>, with the Apache License 2.0. The font is Public Sans, with the SIL Open Font License 1.1.</p>
+<p>The code has the Apache License 2.0. The font is Public Sans, with the SIL Open Font License 1.1.</p>
 </div>
 </footer>
 <script src="site.js"></script>
