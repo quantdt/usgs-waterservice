@@ -41,7 +41,7 @@ The migration is more than a change to a URL. The [USGS migration guide](https:/
 | --- | --- |
 | Legacy scripts (`/dv`, `/iv`, `/site`), in Python | Complete |
 | Old outputs and new outputs saved on QDT's computer | Complete: capture `2026-12-28-local` |
-| Old outputs and new outputs saved with GitHub Actions | Complete: capture `2026-12-28-actions` ([run log](https://github.com/quantdt/usgs-waterservice/actions/runs/52221686880)) |
+| Old outputs and new outputs saved with GitHub Actions | Complete: capture `2026-12-28-actions` (GitHub Actions run 52221686880) |
 | Migrated scripts | Complete |
 | Comparison report | Complete: all the values agree, and each of the 24 differences in the outputs has an explanation |
 | Migration runbook | Complete: the [Migration guide](migration-guide.md) |

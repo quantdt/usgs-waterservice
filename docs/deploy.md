@@ -74,4 +74,4 @@ The command shows the result, and it stops with an error if the check fails. It 
 
 ## The demo on the QDT website
 
-QDT shows this demo on the [Demos page](https://www.quantdt.com/demos/) of its website. That page gives the problem, the NAICS codes and the PSC code, and the links to the live demo and the source code. It also gives the results, the standards, the data and the technology. When the demo changes, QDT also changes that page.
+QDT shows this demo on the [Demos page](https://www.quantdt.com/demos/) of its website. That page gives the problem, the NAICS codes, the PSC code and a link to the live demo. It also gives the results, the standards, the data and the technology. It does not link to the source code. When the demo changes, QDT also changes that page.

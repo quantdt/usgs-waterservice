@@ -51,11 +51,12 @@ def test_no_relative_link_points_at_a_markdown_file(site):
 
 
 def test_the_site_does_not_link_to_the_source_code(site):
+    # No link to the repository, to a QDT page on GitHub or to the log of a GitHub Actions run.
     for name, text in pages(site).items():
         for href in re.findall(r'href="([^"]+)"', text):
             assert not href.startswith("../"), f"{name}: link to {href}"
-            if href.startswith("https://github.com/quantdt/"):
-                assert href.startswith("https://github.com/quantdt/usgs-waterservice/actions/runs/"), f"{name}: link to {href}"
+            assert not href.startswith("https://github.com/quantdt/"), f"{name}: link to {href}"
+            assert not re.match(r"https?://(www\.)?github\.com/[^/]+/[^/]+/actions\b", href), f"{name}: link to {href}"
 
 
 def test_each_local_link_goes_to_a_page_and_an_id_that_exist(site):

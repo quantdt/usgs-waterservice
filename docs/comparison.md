@@ -1,6 +1,6 @@
 # Comparison report
 
-The program [`compare/compare.py`](../compare/compare.py) makes this page from capture `2026-12-28-actions`. [GitHub Actions](https://github.com/quantdt/usgs-waterservice/actions/runs/52221686880) made this capture at 2026-12-28T04:07:06Z. Do not change this page. To make it again, run `python -m compare.compare --markdown docs/comparison.md`.
+The program [`compare/compare.py`](../compare/compare.py) makes this page from capture `2026-12-28-actions`. GitHub Actions run 52221686880 made this capture at 2026-12-28T04:07:06Z. Do not change this page. To make it again, run `python -m compare.compare --markdown docs/comparison.md`.
 
 **There is an explanation for each of the 24 differences between the legacy outputs and the migrated outputs.**
 

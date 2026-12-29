@@ -23,7 +23,7 @@ There are two captures. Each capture has 15 responses (3 from WaterServices, 12 
 | Capture | Date and time | Location | API key |
 | --- | --- | --- | --- |
 | `2026-12-28-local` | December 28, 2026, 03:45 UTC | QDT's computer | Not used |
-| `2026-12-28-actions` | December 28, 2026, 04:07 UTC | GitHub Actions ([run log](https://github.com/quantdt/usgs-waterservice/actions/runs/52221686880)) | Used. The new API gave a limit of 1,000 requests each hour |
+| `2026-12-28-actions` | December 28, 2026, 04:07 UTC | GitHub Actions (run 52221686880) | Used. The new API gave a limit of 1,000 requests each hour |
 
 ## The manifest
 

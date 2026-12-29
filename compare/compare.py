@@ -251,6 +251,11 @@ def build_report(capture: Path = REFERENCE_CAPTURE) -> dict:
     }
 
 
+def run_id(url: str) -> str:
+    """Give the number of a GitHub Actions run from its address. The pages show the number as plain text."""
+    return url.rstrip("/").rsplit("/", 1)[-1]
+
+
 def fmt(n: int) -> str:
     return f"{n:,}"
 
@@ -262,7 +267,7 @@ def render_markdown(report: dict) -> str:
         if report["unexplained"] == 0
         else f"**{fmt(report['unexplained'])} of the {fmt(report['differences'])} differences do not have an explanation.**"
     )
-    made = f"[GitHub Actions]({report['github_run']}) made this capture at {report['captured_at']}. " if report["github_run"] else ""
+    made = f"GitHub Actions run {run_id(report['github_run'])} made this capture at {report['captured_at']}. " if report["github_run"] else ""
     lines = [
         "# Comparison report",
         "",

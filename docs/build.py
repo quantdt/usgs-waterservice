@@ -41,10 +41,10 @@ if str(REPO) not in sys.path:
 from compare import compare  # noqa: E402
 
 LICENSE_URL = "https://www.apache.org/licenses/LICENSE-2.0"
-# A link to a file or a folder of the repository, or to a QDT repository on GitHub.
-# The links to the logs of the GitHub Actions runs of this repository are not in this group.
+# A link to a file or a folder of the repository, or to a QDT page on GitHub
+# (a repository, its files or the logs of its GitHub Actions runs).
 SOURCE_LINK = re.compile(
-    r'<a href="(?:\.\./[^"]*|https://github\.com/quantdt/(?!usgs-waterservice/actions/runs/)[^"]*)">(.*?)</a>',
+    r'<a href="(?:\.\./[^"]*|https://github\.com/quantdt/[^"]*)">(.*?)</a>',
     flags=re.S,
 )
 SITE_NAME = "USGS WaterServices migration, with proof"

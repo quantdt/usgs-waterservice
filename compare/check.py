@@ -139,7 +139,7 @@ def render_markdown(checks: Path = CHECKS) -> str:
 
     latest = json.loads(latest_path.read_text(encoding="utf-8"))
     verdict = "**Passed.**" if latest["status"] == "pass" else "**Failed.** Read the details below."
-    run = f" ([run log]({latest['run']}))" if latest.get("run") else ""
+    run = f" (GitHub Actions run {compare.run_id(latest['run'])})" if latest.get("run") else ""
     lines += [
         "## Latest result",
         "",
@@ -160,14 +160,14 @@ def render_markdown(checks: Path = CHECKS) -> str:
         "",
         "## History",
         "",
-        "| Time of the check | Result | Same as saved | Differences | With an explanation | Without an explanation | Run |",
+        "| Time of the check | Result | Same as saved | Differences | With an explanation | Without an explanation | GitHub Actions run |",
         "| --- | --- | --- | --- | --- | --- | --- |",
     ]
     for row in reversed(history[-52:]):
-        run_link = f"[log]({row['run']})" if row["run"] else ""
+        run = compare.run_id(row["run"]) if row["run"] else ""
         same = "yes" if row["live_matches_saved"] == "True" else "no"
         lines.append(
-            f"| {row['checked_at']} | {row['status']} | {same} | {row['differences']} | {row['explained']} | {row['unexplained']} | {run_link} |"
+            f"| {row['checked_at']} | {row['status']} | {same} | {row['differences']} | {row['explained']} | {row['unexplained']} | {run} |"
         )
     lines += [""]
     return "\n".join(lines)
@@ -178,7 +178,7 @@ def main() -> int:
     parser.add_argument("--offline", action="store_true", help="use the reference capture's saved responses instead of the live APIs")
     parser.add_argument("--record", action="store_true", help="write the result to checks/")
     parser.add_argument("--markdown", type=Path, help="regenerate the status page")
-    parser.add_argument("--run-url", help="link to the GitHub Actions run, recorded with the result")
+    parser.add_argument("--run-url", help="address of the GitHub Actions run, recorded with the result")
     parser.add_argument("--system-certs", action="store_true", help="trust the operating system's certificates (needs truststore)")
     args = parser.parse_args()
     if args.system_certs:

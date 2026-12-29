@@ -117,7 +117,7 @@ The program adds the layout to the text of the Markdown pages:
 - **The overview page** shows the main result first: the schedule of the shutdown, four key figures and the sections in tabs. The program calculates the key figures from the reference capture and from `checks/latest.json`. So the figures always agree with the evidence, and a test makes sure of this.
 - **The other pages** have a list of the pages on the left. Each `##` section is a card that opens and closes. The list `PAGES` in `docs/build.py` gives the number of sections that are open at the start.
 - **Without JavaScript,** all the sections and all the tabs are open. A link to a part of a closed section opens that section.
-- **No links to the source code.** The repositories can become private. So a link in the Markdown to a file or a folder of the repository becomes plain text on the site. The links to the logs of the workflow runs stay.
+- **No links to the source code.** The repositories can become private. So a link in the Markdown to a file or a folder of the repository becomes plain text on the site. A link to a QDT page on GitHub also becomes plain text. The pages give the number of a GitHub Actions run as plain text, without a link to its log.
 
 ## Examine the text
 
