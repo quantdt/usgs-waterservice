@@ -1,16 +1,20 @@
-# Weekly update checks. In a showcase repository, add an entry for each
-# package ecosystem it uses, such as "pip" or "npm", with its directory.
+# Weekly update checks, on Tuesday. Each repository has its own day.
+# In a showcase repository, add an entry for each package ecosystem it
+# uses, such as "pip" or "npm", with its directory.
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+      day: "tuesday"
   - package-ecosystem: pip
     directory: /
     schedule:
       interval: weekly
+      day: "tuesday"
   - package-ecosystem: docker
     directory: /
     schedule:
       interval: weekly
+      day: "tuesday"

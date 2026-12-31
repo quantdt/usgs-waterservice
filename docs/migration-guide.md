@@ -195,7 +195,7 @@ The [comparison report](comparison.md) of this project meets these conditions. I
 
 After the shutdown, the saved legacy outputs are the only reference. Run the migrated scripts again at regular intervals, and compare them with the saved outputs. If the live data changes, USGS changed the data or the API, and you must examine the change.
 
-The [Scheduled check](check.md) of this project does this each Monday with GitHub Actions. The program [`compare/check.py`](../compare/check.py) does the check.
+The [Scheduled check](check.md) of this project does this each Tuesday with GitHub Actions. The program [`compare/check.py`](../compare/check.py) does the check.
 
 ## Problems that this project found
 

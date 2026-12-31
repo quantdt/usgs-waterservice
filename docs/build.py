@@ -323,7 +323,7 @@ def render_overview(page: Page, h1_id: str, title: str, intro: str, sections: li
             stat("values", "Old values compared", f"{f['old']:,}", f"{f['daily']:,} daily values and {f['readings']:,} 15-minute readings"),
             stat("same", "Identical in the new API", f"{f['identical']:,}", same_note, "stat-good" if f["different"] == 0 else "stat-bad"),
             stat("list", "Differences in the outputs", f"{f['differences']}", diff_note, "stat-good" if f["unexplained"] == 0 else "stat-bad"),
-            stat("calendar", "Weekly check", check_value, f"Last check on {f['check_date']}. The check runs each Monday.", "stat-good" if f["check_passed"] else "stat-bad"),
+            stat("calendar", "Weekly check", check_value, f"Last check on {f['check_date']}. The check runs each Tuesday.", "stat-good" if f["check_passed"] else "stat-bad"),
         ]
     )
 

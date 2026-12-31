@@ -61,7 +61,7 @@
 </nav>
 <div class="content">
 <div class="card intro">
-<p>Each Monday, GitHub Actions runs the three <a href="migrated-scripts.html">migrated scripts</a> again with the live USGS Water Data APIs. Then it does two comparisons:</p>
+<p>Each Tuesday, GitHub Actions runs the three <a href="migrated-scripts.html">migrated scripts</a> again with the live USGS Water Data APIs. Then it does two comparisons:</p>
 <ul>
 <li><strong>It compares the outputs with the legacy outputs.</strong> QDT saved the legacy outputs before WaterServices stopped. Each difference must have a written explanation. The check uses the same rules as the <a href="comparison.html">comparison report</a>.</li>
 <li><strong>It compares the outputs with the saved data from the new system.</strong> The live outputs must be equal to the outputs from the Water Data API responses that QDT saved on the capture day. The data is approved. So a change shows that USGS changed the data or the API.</li>

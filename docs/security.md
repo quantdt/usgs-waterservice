@@ -22,7 +22,7 @@ This repository is public. So each person can read its code, history, workflow l
 
 | Check | When | What it finds |
 | --- | --- | --- |
-| gitleaks, full history | Each push and each pull request, and each week | Keys that a person committed in the history. `.gitleaks.toml` adds rules for federal data API keys, keys in URLs, and keys in `X-Api-Key` headers |
+| gitleaks, full history | Each push and each pull request, and each Tuesday | Keys that a person committed in the history. `.gitleaks.toml` adds rules for federal data API keys, keys in URLs, and keys in `X-Api-Key` headers |
 | Leak check on a capture or a check result | In the Capture job and the Scheduled check job, before the job commits a file | The exact value of `USGS_API_KEY`, as it is or URL-encoded, in a saved file |
 | gitleaks, published site | Before the workflow publishes the documentation site | Text that is similar to a key in the published pages |
 | Tests | On a computer and in CI | A saved URL that contains a key |

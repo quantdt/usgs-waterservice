@@ -10,7 +10,7 @@
 | Tests | [`tests/`](../tests/) | Prove, without a network connection, that each saved file has no changes. They also prove that the saved responses give exactly the same legacy outputs again. |
 | Migrated scripts | [`migrated/`](../migrated/) | The same three scripts, written again for the USGS Water Data APIs. They write the same output files. Refer to [Migrated scripts](migrated-scripts.md). |
 | Comparison | [`compare/compare.py`](../compare/compare.py) | Compares each legacy value and each legacy result with its migrated equivalent. It explains each difference with a written rule, and it makes the [Comparison report](comparison.md). If a difference has no explanation, the tests fail. |
-| Scheduled check | [`compare/check.py`](../compare/check.py), [`checks/`](../checks/) | Each Monday, a GitHub Actions job runs the migrated scripts again with the live APIs. It compares the results with the saved legacy outputs and commits the result to `checks/`. Then it publishes the [Scheduled check](check.md) page. So the proof stays correct after WaterServices stops. |
+| Scheduled check | [`compare/check.py`](../compare/check.py), [`checks/`](../checks/) | Each Tuesday, a GitHub Actions job runs the migrated scripts again with the live APIs. It compares the results with the saved legacy outputs and commits the result to `checks/`. Then it publishes the [Scheduled check](check.md) page. So the proof stays correct after WaterServices stops. |
 | Metadata record | [`metadata/`](../metadata/) | A DCAT-US 3.0 record that describes the saved captures, and a program that makes it and examines it against the GSA schema. Refer to [The saved evidence](evidence.md). |
 | Docker image | [`Dockerfile`](../Dockerfile) | Runs the scripts, the tests and the checks the same way on each computer. Refer to [How to run it](running.md). |
 | Documentation | [`docs/`](../docs/) | These pages, in Markdown and HTML. |
@@ -80,10 +80,10 @@ usgs-waterservice/
 | Tests | Each push and each pull request | Runs the tests that do not need a network connection. They examine the checksums and make the legacy outputs again from the saved responses. They make sure that each difference has an explanation, and that the published report and HTML are current. |
 | Docs style | Each push and each pull request | Examines the Markdown and HTML documents against the STE writing rules in [`STYLE.md`](../STYLE.md). An error stops the workflow. |
 | Docker image | Each push and each pull request | Makes the Docker image and makes sure that it contains no secrets. Then it runs the tests, the comparison, the scheduled check on the saved data, and the check of the metadata record in the image. |
-| Secret scan | Each push and each pull request, and each week | Scans the full git history for API keys with gitleaks |
+| Secret scan | Each push and each pull request, and each Tuesday | Scans the full git history for API keys with gitleaks |
 | SBOM | Each push to `master`, and each release | Writes a software bill of materials |
 | Site | Each push to `master` | Makes these pages, examines their accessibility and scans them for keys. Then it publishes them to GitHub Pages. |
 | Capture | Only when you start it | Makes an official capture on the GitHub servers. The public run log is independent evidence of when and how QDT saved the data. |
-| Scheduled check | Each Monday, or when you start it | Runs the migrated scripts again with the live APIs, and compares their outputs with the saved legacy outputs. It commits the result, and starts the Site workflow to publish it. If the check fails, the run fails. |
+| Scheduled check | Each Tuesday, or when you start it | Runs the migrated scripts again with the live APIs, and compares their outputs with the saved legacy outputs. It commits the result, and starts the Site workflow to publish it. If the check fails, the run fails. |
 
 The shared steps come from the QDT [showcase template](https://github.com/quantdt/showcase-template).

@@ -119,7 +119,7 @@ def render_markdown(checks: Path = CHECKS) -> str:
         "The program [`compare/check.py`](../compare/check.py) makes this page from the files in "
         "[`checks/`](../checks/). Do not change this page.",
         "",
-        "Each Monday, GitHub Actions runs the three [migrated scripts](migrated-scripts.md) again with the live "
+        "Each Tuesday, GitHub Actions runs the three [migrated scripts](migrated-scripts.md) again with the live "
         "USGS Water Data APIs. Then it does two comparisons:",
         "",
         "- **It compares the outputs with the legacy outputs.** QDT saved the legacy outputs before WaterServices "

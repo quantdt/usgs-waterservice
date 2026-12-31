@@ -105,7 +105,7 @@
 <tr>
 <td>Scheduled check</td>
 <td><code>compare/check.py</code>, <code>checks/</code></td>
-<td>Each Monday, a GitHub Actions job runs the migrated scripts again with the live APIs. It compares the results with the saved legacy outputs and commits the result to <code>checks/</code>. Then it publishes the <a href="check.html">Scheduled check</a> page. So the proof stays correct after WaterServices stops.</td>
+<td>Each Tuesday, a GitHub Actions job runs the migrated scripts again with the live APIs. It compares the results with the saved legacy outputs and commits the result to <code>checks/</code>. Then it publishes the <a href="check.html">Scheduled check</a> page. So the proof stays correct after WaterServices stops.</td>
 </tr>
 <tr>
 <td>Metadata record</td>
@@ -222,7 +222,7 @@
 </tr>
 <tr>
 <td>Secret scan</td>
-<td>Each push and each pull request, and each week</td>
+<td>Each push and each pull request, and each Tuesday</td>
 <td>Scans the full git history for API keys with gitleaks</td>
 </tr>
 <tr>
@@ -242,7 +242,7 @@
 </tr>
 <tr>
 <td>Scheduled check</td>
-<td>Each Monday, or when you start it</td>
+<td>Each Tuesday, or when you start it</td>
 <td>Runs the migrated scripts again with the live APIs, and compares their outputs with the saved legacy outputs. It commits the result, and starts the Site workflow to publish it. If the check fails, the run fails.</td>
 </tr>
 </tbody>

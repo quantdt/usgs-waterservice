@@ -2,7 +2,7 @@
 
 The program [`compare/check.py`](../compare/check.py) makes this page from the files in [`checks/`](../checks/). Do not change this page.
 
-Each Monday, GitHub Actions runs the three [migrated scripts](migrated-scripts.md) again with the live USGS Water Data APIs. Then it does two comparisons:
+Each Tuesday, GitHub Actions runs the three [migrated scripts](migrated-scripts.md) again with the live USGS Water Data APIs. Then it does two comparisons:
 
 - **It compares the outputs with the legacy outputs.** QDT saved the legacy outputs before WaterServices stopped. Each difference must have a written explanation. The check uses the same rules as the [comparison report](comparison.md).
 - **It compares the outputs with the saved data from the new system.** The live outputs must be equal to the outputs from the Water Data API responses that QDT saved on the capture day. The data is approved. So a change shows that USGS changed the data or the API.

@@ -134,7 +134,7 @@ The **Docs style** workflow does the same check on each push.
 | Workflow | How to run it |
 | --- | --- |
 | Capture | On `master`, select **Actions → Capture → Run workflow**. The workflow makes a capture on the GitHub servers with the API key, and examines it for the value of the key. Then it runs the tests and commits the capture to `master` |
-| Scheduled check | It runs each Monday at 07:17 UTC. To start it yourself, select **Actions → Scheduled check → Run workflow**. It commits the result to `checks/` and publishes these pages again. If a public repository has no activity for 60 days, GitHub stops its scheduled workflows. If this occurs, start the workflow again on the Actions tab |
+| Scheduled check | It runs each Tuesday at 07:17 UTC. To start it yourself, select **Actions → Scheduled check → Run workflow**. It commits the result to `checks/` and publishes these pages again. If a public repository has no activity for 60 days, GitHub stops its scheduled workflows. If this occurs, start the workflow again on the Actions tab |
 | Site | It runs on each push to `master`, and you can also start it yourself. It publishes these pages at `https://quantdt.github.io/usgs-waterservice/` |
 | Secret scan, SBOM, Docs style, Tests, Docker image | They run automatically. Refer to [How it works](how-it-works.md) |
 

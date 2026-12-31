@@ -45,7 +45,7 @@ The migration is more than a change to a URL. The [USGS migration guide](https:/
 | Migrated scripts | Complete |
 | Comparison report | Complete: all the values agree, and each of the 24 differences in the outputs has an explanation |
 | Migration runbook | Complete: the [Migration guide](migration-guide.md) |
-| Scheduled check | Complete: it runs each Monday. The results are on the [Scheduled check](check.md) page |
+| Scheduled check | Complete: it runs each Tuesday. The results are on the [Scheduled check](check.md) page |
 | DCAT-US 3.0 metadata record | Complete: [`metadata/dcat-us.json`](../metadata/dcat-us.json), examined against the GSA schema |
 | Docker image | Complete: the [`Dockerfile`](../Dockerfile) runs the project the same way on each computer |
 
