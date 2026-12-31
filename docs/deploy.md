@@ -37,7 +37,7 @@ An agency or a partner can deploy a copy of the demo in its own GitHub account. 
 
 | File | What to change |
 | --- | --- |
-| `docs/build.py` | `REPO_URL` and `repo_name`: the address and the name of your repository |
+| `docs/build.py`, `tests/test_docs.py` | The account name `quantdt` in `SOURCE_LINK` and in `test_the_site_does_not_link_to_the_source_code`: the name of your GitHub account. Then the site shows each link to your repository as plain text |
 | `metadata/build_dcat.py` | `REPO`, `RAW`, `SITE` and `CONTACT`: your addresses and your contact |
 | `capture/capture.py`, `migrated/waterdata.py` | The `User-Agent` text that the programs send with each request |
 | `.github/workflows/capture.yml`, `.github/workflows/check.yml` | The `user.name` and `user.email` of the commits that the workflows make |
